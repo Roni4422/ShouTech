@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         ShouTech Visual Identity
+         ================================================================ -->
+
+    <sys:String x:Key="ThemeName">Light</sys:String>
+
+    <!-- ================================================================
+         Primary Visual Identity
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="AccentPrimary" Color="#607D8B"/>
+    <SolidColorBrush x:Key="AccentDark"    Color="#455A64"/>
+    <SolidColorBrush x:Key="AccentLight"   Color="#ECEFF1"/>
+    <SolidColorBrush x:Key="AccentHover"   Color="#CFD8DC"/>
+
+    <!-- Compatibility aliases -->
+    <SolidColorBrush x:Key="PrimaryBrush"            Color="#607D8B"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush"        Color="#455A64"/>
+    <SolidColorBrush x:Key="PrimaryLightBrush"       Color="#ECEFF1"/>
+    <SolidColorBrush x:Key="PrimaryTransparentBrush" Color="#1A607D8B"/>
+
+    <SolidColorBrush x:Key="AccentBrush"      Color="#607D8B"/>
+    <SolidColorBrush x:Key="AccentDarkBrush"  Color="#455A64"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="#ECEFF1"/>
+
+    <!-- ================================================================
+         Secondary Brand
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="SecondaryBrush"      Color="#00B7C3"/>
+    <SolidColorBrush x:Key="SecondaryDarkBrush"  Color="#008A94"/>
+    <SolidColorBrush x:Key="SecondaryLightBrush" Color="#33C8D2"/>
+
+    <!-- ================================================================
+         Neutral Surfaces
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="PanelBackground" Color="#FAF6EC"/>
+    <SolidColorBrush x:Key="FieldBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="FieldBorder"     Color="#CFD8DC"/>
+    <SolidColorBrush x:Key="SideBackground"  Color="#ECEFF1"/>
+
+    <!-- ================================================================
+         Text
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="TextPrimary"        Color="#2B2B2B"/>
+    <SolidColorBrush x:Key="TextSecondary"      Color="#6B6B6B"/>
+    <SolidColorBrush x:Key="TextBrush"          Color="#000000"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#444444"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush"  Color="#888888"/>
+    <SolidColorBrush x:Key="TextDisabledBrush"  Color="#AAAAAA"/>
+    <SolidColorBrush x:Key="TextInverseBrush"   Color="#FFFFFF"/>
+
+    <!-- ================================================================
+         Core Surfaces
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="BackgroundBrush"     Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SurfaceBrush"        Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SurfaceLightBrush"   Color="#FAFAFA"/>
+    <SolidColorBrush x:Key="SurfaceDarkBrush"    Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="SurfaceLighterBrush" Color="#FFFFFF"/>
+
+    <!-- ================================================================
+         Application Shell
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="ShellBackgroundBrush"          Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="ShellMenuBackgroundBrush"      Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="ShellMenuForegroundBrush"      Color="#000000"/>
+    <SolidColorBrush x:Key="ShellToolbarBackgroundBrush"   Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="ShellRibbonBackgroundBrush"    Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="ShellRibbonForegroundBrush"    Color="#000000"/>
+    <SolidColorBrush x:Key="ShellRibbonBorderBrush"        Color="#D0D0D0"/>
+    <SolidColorBrush x:Key="ShellRibbonHoverBrush"         Color="#CFD8DC"/>
+    <SolidColorBrush x:Key="ShellContentBackgroundBrush"   Color="#F4F6F9"/>
+    <SolidColorBrush x:Key="ShellContentBorderBrush"       Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="ShellTitleBarBrush"            Color="#E4E4E4"/>
+    <SolidColorBrush x:Key="ShellStatusBarBackgroundBrush" Color="#607D8B"/>
+    <SolidColorBrush x:Key="ShellStatusBarForegroundBrush" Color="#FFFFFF"/>
+	<SolidColorBrush x:Key="ShellUnifiedLightBrush" 	   Color="#F5F5F7"/>
+	
+	<!-- ================================================================
+         Window Chrome
+         ================================================================ -->
+
+	<SolidColorBrush x:Key="ChromeBackgroundBrush" 		Color="#E4E4E4"/>
+	<SolidColorBrush x:Key="ChromeForegroundBrush" 		Color="#333333"/>
+	<SolidColorBrush x:Key="ChromeCloseHoverBrush" 		Color="#C42B1C"/>
+	<SolidColorBrush x:Key="ChromeClosePressedBrush" 	Color="#8F1F16"/>
+	<SolidColorBrush x:Key="ChromeCloseForegroundBrush"	Color="#FFFFFF"/>
+
+    <!-- ================================================================
+         Borders
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="BorderBrush"       Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="BorderLightBrush"  Color="#DDDDDD"/>
+    <SolidColorBrush x:Key="BorderDarkBrush"   Color="#BBBBBB"/>
+    <SolidColorBrush x:Key="BorderAccentBrush" Color="#607D8B"/>
+
+    <!-- ================================================================
+         Module Workspace
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="ModuleHeaderBackgroundBrush" Color="#607D8B"/>
+    <SolidColorBrush x:Key="ModuleCardBackgroundBrush"   Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ModuleCardBorderBrush"       Color="#E0E0E0"/>
+
+    <!-- ================================================================
+         Semantic Status Colors
+         ================================================================ -->
+
+    <SolidColorBrush x:Key="SuccessBrush"      Color="#28A745"/>
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="#4ADE80"/>
+    <SolidColorBrush x:Key="SuccessDarkBrush"  Color="#1A7A34"/>
+
+    <SolidColorBrush x:Key="WarningBrush"      Color="#FFC107"/>
+    <SolidColorBrush x:Key="WarningLightBrush" Color="#FFD54F"/>
+    <SolidColorBrush x:Key="WarningDarkBrush"  Color="#E6A800"/>
+
+    <SolidColorBrush x:Key="ErrorBrush"      Color="#DC3545"/>
+    <SolidColorBrush x:Key="ErrorLightBrush" Color="#EF5350"/>
+    <SolidColorBrush x:Key="ErrorDarkBrush"  Color="#B71C1C"/>
+
+    <SolidColorBrush x:Key="InfoBrush"      Color="#17A2B8"/>
+    <SolidColorBrush x:Key="InfoLightBrush" Color="#4DD0E1"/>
+    <SolidColorBrush x:Key="InfoDarkBrush"  Color="#00838F"/>
+
+</ResourceDictionary>

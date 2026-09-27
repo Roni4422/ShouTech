@@ -1,0 +1,659 @@
+using System;
+using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using ShouTech.App.Configuration;
+using ShouTech.App.Localization;
+using ShouTech.App.Services;
+using ShouTech.App.Views;
+
+namespace ShouTech.App
+{
+public partial class App : System.Windows.Application
+{
+private IServiceProvider? _serviceProvider;
+
+
+    public ILocSvc Localization { get; } = new LocSvc();
+
+    public static string CurrentLanguageCode { get; private set; } = "en";
+
+    // ====================================================================
+    // APPLICATION LANGUAGE
+    // ====================================================================
+
+    public static void SetApplicationLanguage(string? langCode)
+    {
+        langCode = NormalizeLanguageCode(langCode);
+        CurrentLanguageCode = langCode;
+
+        try
+        {
+            LangDirSv.ApplyCulture(langCode);
+        }
+        catch
+        {
+        }
+
+        try
+        {
+            if (Current is App app)
+                app.Localization.SetLanguage(langCode);
+        }
+        catch
+        {
+        }
+
+        void ApplyUi()
+        {
+            try
+            {
+                LangDirSv.ApplyToAllWindows(langCode);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                UiLoczr.ScheduleApplyToAllWindows();
+            }
+            catch
+            {
+            }
+        }
+
+        try
+        {
+            if (Current?.Dispatcher != null)
+            {
+                Current.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Background,
+                    new Action(ApplyUi));
+            }
+            else
+            {
+                ApplyUi();
+            }
+        }
+        catch
+        {
+            ApplyUi();
+        }
+    }
+
+    // ====================================================================
+    // LANGUAGE NORMALIZATION
+    // ====================================================================
+
+    private static string NormalizeLanguageCode(string? langCode)
+    {
+        var code = (langCode ?? string.Empty)
+            .Trim()
+            .ToLowerInvariant();
+
+        return code switch
+        {
+            "ar" or "ar-sa" or "ar-kw" or "ar-ae" or "ar-eg"
+                => "ar",
+
+            "en" or "en-us" or "en-gb"
+                => "en",
+
+            "fr" or "fr-fr"
+                => "fr",
+
+            "tr" or "tr-tr"
+                => "tr",
+
+            _ => "en"
+        };
+    }
+
+    // ====================================================================
+    // APPLICATION STARTUP
+    // ====================================================================
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+        try
+        {
+            EventManager.RegisterClassHandler(
+                typeof(Window),
+                FrameworkElement.LoadedEvent,
+                new RoutedEventHandler(GlobalWindowLoaded),
+                handledEventsToo: true);
+
+            EventManager.RegisterClassHandler(
+                typeof(Window),
+                FrameworkElement.UnloadedEvent,
+                new RoutedEventHandler(GlobalWindowUnloaded),
+                handledEventsToo: true);
+        }
+        catch
+        {
+        }
+
+        AppDomain.CurrentDomain.UnhandledException +=
+            CurrentDomain_UnhandledException;
+
+        DispatcherUnhandledException +=
+            Dispatcher_UnhandledException;
+
+        TaskScheduler.UnobservedTaskException +=
+            TaskScheduler_UnobservedTaskException;
+
+        var services = new ServiceCollection();
+
+        ConfigureServices(services);
+
+        _serviceProvider = services.BuildServiceProvider();
+
+        AppHost.Initialize();
+
+        try
+        {
+            AppHost.Logging.LogLifecycle(
+                "Application startup",
+                $"Args={e.Args.Length}; BaseDirectory={AppDomain.CurrentDomain.BaseDirectory}");
+        }
+        catch
+        {
+        }
+
+        RunStartupSequence();
+    }
+
+    // ====================================================================
+    // DOMAIN / PROCESS UNHANDLED EXCEPTION
+    // ====================================================================
+
+    private static void CurrentDomain_UnhandledException(
+        object sender,
+        UnhandledExceptionEventArgs args)
+    {
+        try
+        {
+            if (args.ExceptionObject is Exception ex)
+            {
+                AppHost.Logging.LogError(
+                    "Global",
+                    $"Unhandled AppDomain exception. IsTerminating={args.IsTerminating}",
+                    ex);
+
+                AppHost.Logging.LogLifecycle(
+                    "Unhandled exception",
+                    ex.GetType().FullName ?? ex.GetType().Name);
+
+                MessageBox.Show(
+                    ex.Message,
+                    "Unexpected Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            else
+            {
+                AppHost.Logging.LogError(
+                    "Global",
+                    $"Unhandled AppDomain exception object. IsTerminating={args.IsTerminating}");
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    // ====================================================================
+    // UNOBSERVED TASK EXCEPTION
+    // ====================================================================
+
+    private static void TaskScheduler_UnobservedTaskException(
+        object? sender,
+        UnobservedTaskExceptionEventArgs args)
+    {
+        try
+        {
+            AppHost.Logging.LogError(
+                "Global",
+                "Unobserved task exception.",
+                args.Exception);
+
+            args.SetObserved();
+        }
+        catch
+        {
+        }
+    }
+
+    // ====================================================================
+    // GLOBAL WINDOW LOGGING
+    // ====================================================================
+
+    private static void GlobalWindowLoaded(
+        object sender,
+        RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is Window window)
+            {
+                AppHost.Logging.LogLifecycle(
+                    "Window loaded",
+                    $"Type={window.GetType().FullName}; " +
+                    $"Title={window.Title}; " +
+                    $"Main={ReferenceEquals(window, Current?.MainWindow)}");
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    private static void GlobalWindowUnloaded(
+        object sender,
+        RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is Window window)
+            {
+                AppHost.Logging.LogLifecycle(
+                    "Window unloaded",
+                    $"Type={window.GetType().FullName}; Title={window.Title}");
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    // ====================================================================
+    // WPF DISPATCHER EXCEPTION
+    // ====================================================================
+
+    private static void Dispatcher_UnhandledException(
+        object sender,
+        DispatcherUnhandledExceptionEventArgs args)
+    {
+        try
+        {
+            AppHost.Logging.LogError(
+                "Global",
+                "Dispatcher unhandled exception.",
+                args.Exception);
+
+            MessageBox.Show(
+                args.Exception.Message,
+                "Application Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+        catch
+        {
+        }
+
+        args.Handled = true;
+    }
+
+    // ====================================================================
+    // DEPENDENCY INJECTION REGISTRATION
+    // ====================================================================
+
+    private static void ConfigureServices(
+        IServiceCollection services)
+    {
+        services.AddSingleton<ICompanyRegistryService, CoRegSvc>();
+        services.AddSingleton<ICoRegSvc, CoRegSvc>();
+
+        services.AddTransient<Lang>();
+        services.AddTransient<SplWin>();
+        services.AddTransient<ComWin>();
+        services.AddTransient<LogWin>();
+        services.AddTransient<MWin>();
+    }
+
+    // ====================================================================
+    // STARTUP SEQUENCE
+    // ====================================================================
+
+    private void RunStartupSequence()
+    {
+        UsrPref pref;
+
+        try
+        {
+            pref = UsrPref.Load();
+
+            if (string.IsNullOrWhiteSpace(pref.Lang))
+                pref.Lang = "en";
+
+            pref.Lang = NormalizeLanguageCode(pref.Lang);
+        }
+        catch
+        {
+            pref = new UsrPref
+            {
+                Lang = "en",
+                LangSet = false
+            };
+        }
+
+        if (!pref.LangSet)
+        {
+            bool accepted = false;
+            string chosen = "en";
+
+            try
+            {
+                var langWin =
+                    _serviceProvider?.GetService<Lang>()
+                    ?? new Lang();
+
+                accepted = langWin.ShowDialog() == true;
+
+                if (accepted)
+                    chosen = NormalizeLanguageCode(langWin.Selected);
+            }
+            catch
+            {
+                accepted = false;
+            }
+
+            if (!accepted)
+            {
+                try
+                {
+                    Shutdown();
+                }
+                catch
+                {
+                }
+
+                return;
+            }
+
+            pref.Lang = chosen;
+            pref.LangSet = true;
+
+            SetApplicationLanguage(chosen);
+
+            try
+            {
+                pref.Save();
+            }
+            catch
+            {
+            }
+        }
+        else
+        {
+            pref.Lang = NormalizeLanguageCode(pref.Lang);
+
+            try
+            {
+                pref.Save();
+            }
+            catch
+            {
+            }
+
+            SetApplicationLanguage(pref.Lang);
+        }
+
+        try
+        {
+            ShowSplashScreen();
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                MessageBox.Show(
+                    "Startup error: " + ex.Message,
+                    "ShouTech ERP",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                ShowCompanySelection();
+            }
+            catch
+            {
+                try
+                {
+                    ShowLogin();
+                }
+                catch
+                {
+                    Shutdown();
+                }
+            }
+        }
+    }
+
+    // ====================================================================
+    // SPLASH SCREEN
+    // ====================================================================
+
+    public void ShowSplashScreen()
+    {
+        try
+        {
+            var splash =
+                _serviceProvider?.GetService<SplWin>()
+                ?? new SplWin();
+
+            splash.Closed += OnSplashClosed;
+
+            splash.Show();
+            splash.Activate();
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                MessageBox.Show(
+                    "Splash failed: " + ex.Message,
+                    "ShouTech ERP",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+            catch
+            {
+            }
+
+            ShowCompanySelection();
+        }
+    }
+
+    private void OnSplashClosed(
+        object? sender,
+        EventArgs e)
+    {
+        if (sender is Window splash)
+            splash.Closed -= OnSplashClosed;
+
+        ShowCompanySelection();
+    }
+
+    // ====================================================================
+    // COMPANY SELECTION
+    // ====================================================================
+
+    public void ShowCompanySelection()
+    {
+        if (_serviceProvider is null)
+            throw new InvalidOperationException(
+                "The dependency injection container has not been initialized.");
+
+        foreach (Window window in Current.Windows)
+        {
+            if (window is ComWin existing)
+            {
+                if (existing.WindowState == WindowState.Minimized)
+                    existing.WindowState = WindowState.Normal;
+
+                if (!existing.IsVisible)
+                    existing.Show();
+
+                existing.Activate();
+                existing.Focus();
+
+                return;
+            }
+        }
+
+        var companyWindow =
+            _serviceProvider.GetRequiredService<ComWin>();
+
+        companyWindow.Show();
+        companyWindow.Activate();
+        companyWindow.Focus();
+    }
+
+    // ====================================================================
+    // LOGIN
+    // ====================================================================
+
+    public void ShowLogin()
+    {
+        if (_serviceProvider is null)
+            throw new InvalidOperationException(
+                "The dependency injection container has not been initialized.");
+
+        foreach (Window window in Current.Windows)
+        {
+            if (window is LogWin existing)
+            {
+                if (existing.WindowState == WindowState.Minimized)
+                    existing.WindowState = WindowState.Normal;
+
+                if (!existing.IsVisible)
+                    existing.Show();
+
+                existing.Activate();
+                existing.Focus();
+
+                return;
+            }
+        }
+
+        var loginWindow =
+            _serviceProvider.GetRequiredService<LogWin>();
+
+        loginWindow.Show();
+        loginWindow.Activate();
+        loginWindow.Focus();
+    }
+
+    // ====================================================================
+    // MAIN APPLICATION
+    // ====================================================================
+
+    public void ShowMainApp()
+    {
+        if (_serviceProvider is null)
+            throw new InvalidOperationException(
+                "The dependency injection container has not been initialized.");
+
+        foreach (Window window in Current.Windows)
+        {
+            if (window is MWin existing)
+            {
+                if (existing.WindowState == WindowState.Minimized)
+                    existing.WindowState = WindowState.Normal;
+
+                if (!existing.IsVisible)
+                    existing.Show();
+
+                MainWindow = existing;
+
+                existing.Activate();
+                existing.Focus();
+
+                return;
+            }
+        }
+
+        var mainWindow =
+            _serviceProvider.GetRequiredService<MWin>();
+
+        MainWindow = mainWindow;
+
+        mainWindow.Show();
+        mainWindow.Activate();
+        mainWindow.Focus();
+    }
+
+    // ====================================================================
+    // APPLICATION EXIT
+    // ====================================================================
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try
+        {
+            AppHost.Logging.LogLifecycle(
+                "Application exit requested",
+                $"ExitCode={e.ApplicationExitCode}; ShutdownMode={ShutdownMode}");
+        }
+        catch
+        {
+        }
+
+        // ------------------------------------------------------------
+        // Record the final application lifecycle event through the
+        // central AuditService before services are disposed.
+        // ------------------------------------------------------------
+
+        try
+        {
+            AppHost.Audit.LogSystemStopAsync()
+                .GetAwaiter()
+                .GetResult();
+        }
+        catch
+        {
+            // Shutdown must never be interrupted by audit logging.
+        }
+
+        try
+        {
+            AppHost.OnlineCoordinator?.StopCoordinator();
+
+            if (AppHost.OnlineCoordinator is IDisposable disposableCoordinator)
+                disposableCoordinator.Dispose();
+
+            if (_serviceProvider is IDisposable disposableProvider)
+                disposableProvider.Dispose();
+        }
+        catch
+        {
+            // Shutdown must never be interrupted by cleanup errors.
+        }
+
+        try
+        {
+            AppHost.Logging.LogLifecycle(
+                "Application exit completed",
+                $"ExitCode={e.ApplicationExitCode}");
+        }
+        catch
+        {
+        }
+
+        base.OnExit(e);
+    }
+}
+
+
+}

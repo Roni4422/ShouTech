@@ -1,0 +1,46 @@
+﻿# ===== Build outputs =====
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# ===== Packages =====
+packages/
+lib/
+*.nupkg
+
+# ===== Secrets & licenses =====
+*.lic
+*.key
+*.pem
+*.pfx
+*.crt
+tls/
+sec/
+
+# ===== Local configs (تحتوي على connection strings / API keys) =====
+cfg/
+appsettings.*.json
+appsettings.local.json
+*.local.json
+catwin.json
+
+# ===== Logs =====
+log/
+*.log
+
+# ===== Archives =====
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# ===== IDE =====
+.idea/
+.vscode/
+
+# ===== OS =====
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1048 @@
+<Window x:Class="ShouTech.App.Views.MatCard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:ShouTech.App.Localization"
+        loc:LocProps.WindowKey="Inventory.MaterialCard"
+        Title="Material Card"
+        Width="920" Height="620"
+        MinWidth="840" MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AccentLight}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI"
+        FontSize="12"
+        NumberSubstitution.CultureSource="Override"
+        NumberSubstitution.CultureOverride="en-US"
+        NumberSubstitution.Substitution="European"
+        Language="en-US"
+        ResizeMode="CanResizeWithGrip">
+    <!-- FlowDirection is applied from code (ApplyDirection). -->
+
+    <Window.Resources>
+
+        
+        <!-- ===== Field styles ===== -->
+        <Style x:Key="FieldBox" TargetType="TextBox">
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Padding" Value="3,0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+        </Style>
+
+        <!-- Numeric / code field: LTR content, alignment is set in code. -->
+        <Style x:Key="CodeBox" TargetType="TextBox" BasedOn="{StaticResource FieldBox}">
+            <Setter Property="FlowDirection" Value="LeftToRight"/>
+        </Style>
+
+        <Style x:Key="FieldCombo" TargetType="ComboBox">
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Background" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="Lbl" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        </Style>
+
+        <!-- ===== Sidebar button ===== -->
+        <Style x:Key="SecBtn" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background"
+                                        Value="{DynamicResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecBtnOn" TargetType="Button" BasedOn="{StaticResource SecBtn}">
+            <Setter Property="Background" Value="{DynamicResource AccentHover}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentDark}"/>
+        </Style>
+
+        <Style x:Key="FootBtn" TargetType="Button">
+            <Setter Property="MinWidth" Value="72"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Margin" Value="3,0,0,0"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="Background" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SideHeader" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource AccentPrimary}"/>
+            <Setter Property="Padding" Value="8,5"/>
+        </Style>
+
+        <!-- ===== DataGrid ===== -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource PanelBackground}"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="CanUserAddRows" Value="True"/>
+            <Setter Property="CanUserDeleteRows" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionUnit" Value="Cell"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="RowHeight" Value="30"/>
+            <Setter Property="ColumnHeaderHeight" Value="30"/>
+            <Setter Property="Language" Value="en-US"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource AccentLight}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentDark}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="Padding" Value="4,0"/>
+        </Style>
+
+        <Style TargetType="DataGridRowHeader">
+            <Setter Property="Width" Value="0"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="MaxWidth" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridRowHeader">
+                        <Border Width="0" Height="0" Background="Transparent"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="{DynamicResource FieldBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridRow">
+                        <Border x:Name="RowBorder"
+                                Background="{TemplateBinding Background}"
+                                SnapsToDevicePixels="True">
+                            <DataGridCellsPresenter
+                                ItemsPanel="{TemplateBinding ItemsPanel}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="AlternationIndex" Value="1">
+                                <Setter TargetName="RowBorder" Property="Background"
+                                        Value="{DynamicResource PanelBackground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="5,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Language" Value="en-US"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEditing" Value="True">
+                                <Setter Property="Background"  Value="{DynamicResource SurfaceLighterBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== BODY ==================== -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="148"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ================= SIDEBAR ================= -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource SideBackground}"
+                    BorderBrush="{DynamicResource FieldBorder}"
+                    BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource SideHeader}">
+                        <TextBlock Text="Material Sections"
+                                   loc:LocProps.Key="MatCard.Sections"
+                                   FontWeight="SemiBold" FontSize="12" Foreground="White"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Margin="0,2,0,0">
+                        <Button x:Name="NavDesc" Content="Material Description"
+                                loc:LocProps.Key="MatCard.TabGeneral"
+                                Style="{StaticResource SecBtnOn}" Tag="0" Click="NavSection_Click"/>
+                        <Button x:Name="NavUnits" Content="Units &amp; Prices"
+                                loc:LocProps.Key="MatCard.TabUnits"
+                                Style="{StaticResource SecBtn}" Tag="1" Click="NavSection_Click"/>
+                        <Button x:Name="NavStock" Content="Stock"
+                                loc:LocProps.Key="MatCard.TabStock"
+                                Style="{StaticResource SecBtn}" Tag="2" Click="NavSection_Click"/>
+                        <Button x:Name="NavAccounts" Content="Accounts"
+                                loc:LocProps.Key="MatCard.TabAccounts"
+                                Style="{StaticResource SecBtn}" Tag="3" Click="NavSection_Click"/>
+                        <Button x:Name="NavExtra" Content="Specifications &amp; Images"
+                                loc:LocProps.Key="MatCard.TabExtra"
+                                Style="{StaticResource SecBtn}" Tag="4" Click="NavSection_Click"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="2" Style="{StaticResource SideHeader}" Margin="0,8,0,0">
+                        <TextBlock Text="Quick Navigation"
+                                   loc:LocProps.Key="MatCard.GoTo"
+                                   FontWeight="SemiBold" FontSize="12" Foreground="White"/>
+                    </Border>
+
+                    <Grid Grid.Row="3" Margin="6,6,6,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="TxtGoto" Grid.Column="0"
+                                 Style="{StaticResource FieldBox}"
+                                 KeyDown="TxtGoto_KeyDown"/>
+
+                        <Button Grid.Column="1" Content="🔎"
+                                Width="26" Height="22"
+                                Click="Goto_Click" Margin="4,0,0,0"
+                                Background="White"
+                                BorderBrush="{DynamicResource FieldBorder}"
+                                Cursor="Hand" ToolTip="Search"/>
+                    </Grid>
+
+                    <TextBlock Grid.Row="4" x:Name="TxtMeta"
+                               FontSize="10" Margin="6,4,6,4"
+                               VerticalAlignment="Top"
+                               Foreground="{DynamicResource TextSecondary}"
+                               TextWrapping="Wrap"/>
+
+                    <Grid Grid.Row="5" Margin="6,0,6,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="TxtImagePath" Grid.Column="0"
+                                 Style="{StaticResource CodeBox}" FontSize="10"/>
+
+                        <Button Grid.Column="1" Content="..."
+                                Width="26" Height="22"
+                                Click="BrowseImage_Click" Margin="4,0,0,0"
+                                Background="White"
+                                BorderBrush="{DynamicResource FieldBorder}"
+                                Cursor="Hand"/>
+                    </Grid>
+
+                    <Border Grid.Row="6"
+                            BorderBrush="{DynamicResource FieldBorder}"
+                            BorderThickness="1" Background="White"
+                            Margin="6,4,6,6" MinHeight="110" Height="120">
+                        <Grid>
+                            <TextBlock Text="No image"
+                                       loc:LocProps.Key="MatCard.NoImage"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextDisabledBrush}" FontSize="11"/>
+                            <Image x:Name="ImgPreview" Stretch="Uniform" Margin="4"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="7" Style="{StaticResource SideHeader}">
+                        <TextBlock Text="Image"
+                                   loc:LocProps.Key="MatCard.Image"
+                                   FontWeight="SemiBold" FontSize="12" Foreground="White"/>
+                    </Border>
+
+                    <Border Grid.Row="8" Style="{StaticResource SideHeader}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Color"
+                                       loc:LocProps.Key="MatCard.Color"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,6,0"/>
+
+                            <ComboBox x:Name="CmbColor" Grid.Column="1"
+                                      Style="{StaticResource FieldCombo}"
+                                      Height="22" Margin="0"
+                                      SelectionChanged="Color_SelectionChanged"
+                                      HorizontalContentAlignment="Stretch"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ================= CONTENT ================= -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- ===== Title ===== -->
+                <Border Grid.Row="0"
+                        Background="{DynamicResource AccentLight}"
+                        BorderBrush="{DynamicResource FieldBorder}"
+                        BorderThickness="0,0,0,1" Padding="8,6">
+                    <TextBlock Text="Material Card"
+                               loc:LocProps.Key="Inventory.MaterialCard"
+                               FontSize="16" FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource AccentDark}"/>
+                </Border>
+
+                <!-- ===== Header (taller vertically, labels before fields) ===== -->
+                <Border Grid.Row="1"
+                        Background="{DynamicResource PanelBackground}"
+                        BorderBrush="{DynamicResource FieldBorder}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left: field block (Column 0 = label, Column 1 = field) -->
+                        <Grid Grid.Column="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80"/>   <!-- Label -->
+                                <ColumnDefinition Width="*"/>    <!-- Field -->
+                                <ColumnDefinition Width="80"/>   <!-- Label -->
+                                <ColumnDefinition Width="*"/>    <!-- Field -->
+                                <ColumnDefinition Width="Auto"/> <!-- Inactive -->
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Row 0: Code (manual) | Item # (auto) | Inactive -->
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Code"
+                                       loc:LocProps.Key="MatCard.Code"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtCode"
+                                     Grid.Row="0" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}"
+                                     Margin="0,4,14,4"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="2"
+                                       Text="Item #"
+                                       loc:LocProps.Key="MatCard.ItemNo"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtItemNo"
+                                     Grid.Row="0" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"
+                                     IsReadOnly="True"
+                                     Background="{DynamicResource PanelBackground}"
+                                     Margin="0,4,14,4"/>
+
+                            <CheckBox x:Name="ChkInactive"
+                                      Grid.Row="0" Grid.Column="4"
+                                      Content="Inactive"
+                                      loc:LocProps.Key="MatCard.Inactive"
+                                      VerticalAlignment="Center"
+                                      Margin="8,0,0,0"/>
+
+                            <!-- Row 1: Group | Type -->
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="Group"
+                                       loc:LocProps.Key="MatCard.Group"
+                                       Style="{StaticResource Lbl}"/>
+                            <ComboBox x:Name="CmbGroup"
+                                      Grid.Row="1" Grid.Column="1"
+                                      Style="{StaticResource FieldCombo}"
+                                      IsEditable="True"
+                                      Margin="0,4,14,4"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="2"
+                                       Text="Type"
+                                       loc:LocProps.Key="MatCard.Type"
+                                       Style="{StaticResource Lbl}"/>
+                            <ComboBox x:Name="CmbItemType"
+                                      Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2"
+                                      Style="{StaticResource FieldCombo}"
+                                      Margin="0,4,0,4"/>
+
+                            <!-- Row 2: Name -->
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="Name"
+                                       loc:LocProps.Key="MatCard.Name"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtName"
+                                     Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4"
+                                     Style="{StaticResource FieldBox}"
+                                     FontWeight="SemiBold"
+                                     Margin="0,4,0,4"/>
+
+                            <!-- Row 3: Latin Name -->
+                            <TextBlock Grid.Row="3" Grid.Column="0"
+                                       Text="Latin Name"
+                                       loc:LocProps.Key="MatCard.LatinName"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtNameEn"
+                                     Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"
+                                     Style="{StaticResource CodeBox}"
+                                     Margin="0,4,0,4"/>
+                        </Grid>
+
+                        <!-- Navigation buttons -->
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Top"
+                                    Margin="10,0,0,0">
+                            <Button x:Name="BtnNavFirst" Content="|◀"
+                                    Width="28" Height="22" Margin="1"
+                                    Click="NavFirst_Click" Cursor="Hand"/>
+                            <Button x:Name="BtnNavPrev" Content="◀"
+                                    Width="28" Height="22" Margin="1"
+                                    Click="NavPrev_Click" Cursor="Hand"/>
+                            <TextBlock x:Name="TxtNavPos" MinWidth="44"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0" FlowDirection="LeftToRight"/>
+                            <Button x:Name="BtnNavNext" Content="▶"
+                                    Width="28" Height="22" Margin="1"
+                                    Click="NavNext_Click" Cursor="Hand"/>
+                            <Button x:Name="BtnNavLast" Content="▶|"
+                                    Width="28" Height="22" Margin="1"
+                                    Click="NavLast_Click" Cursor="Hand"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ===== Panels ===== -->
+                <Border Grid.Row="2"
+                        Background="{DynamicResource PanelBackground}"
+                        Padding="8,6">
+                    <Grid>
+
+                        <!-- ============ Panel 0: Description ============ -->
+                        <Grid x:Name="PanelDesc">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="115"/>  <!-- Label (wide) -->
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="115"/>  <!-- Label (wide) -->
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
+                                       Text="Material Description"
+                                       loc:LocProps.Key="MatCard.DescHeader"
+                                       FontWeight="SemiBold" FontSize="13"
+                                       Margin="0,0,0,8"
+                                       Foreground="{DynamicResource AccentDark}"/>
+
+                            <!-- Row 1: Category | Brand -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Category"
+                                       loc:LocProps.Key="MatCard.Category"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtCategory" Grid.Row="1" Grid.Column="1"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="Brand"
+                                       loc:LocProps.Key="MatCard.Brand"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtBrand" Grid.Row="1" Grid.Column="3"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,0,2"/>
+
+                            <!-- Row 2: Model | Size / Spec -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Model"
+                                       loc:LocProps.Key="MatCard.Model"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtModel" Grid.Row="2" Grid.Column="1"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="Size / Spec"
+                                       loc:LocProps.Key="MatCard.SizeSpec"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtSizeSpec" Grid.Row="2" Grid.Column="3"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,0,2"/>
+
+                            <!-- Row 3: Manufacturer | Origin -->
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Manufacturer"
+                                       loc:LocProps.Key="MatCard.Manufacturer"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtManufacturer" Grid.Row="3" Grid.Column="1"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="Origin"
+                                       loc:LocProps.Key="MatCard.Origin"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtOriginCountry" Grid.Row="3" Grid.Column="3"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,0,2"/>
+
+                            <!-- Row 4: Source | Alternate Code -->
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Source"
+                                       loc:LocProps.Key="MatCard.Source"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtSource" Grid.Row="4" Grid.Column="1"
+                                     Style="{StaticResource FieldBox}"
+                                     Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="4" Grid.Column="2" Text="Alternate Code"
+                                       loc:LocProps.Key="MatCard.AltCode"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAltCode" Grid.Row="4" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"
+                                     Margin="0,2,0,2"/>
+
+                            <!-- Row 5: GTIN | Supplier Code -->
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="GTIN"
+                                       loc:LocProps.Key="MatCard.Gtin"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtGtin" Grid.Row="5" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}"
+                                     Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="5" Grid.Column="2" Text="Supplier Code"
+                                       loc:LocProps.Key="MatCard.SupplierCode"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtSupplierCode" Grid.Row="5" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"
+                                     Margin="0,2,0,2"/>
+
+                            <!-- Row 6: ABC Class | Status -->
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="ABC Class"
+                                       loc:LocProps.Key="MatCard.Abc"
+                                       Style="{StaticResource Lbl}"/>
+                            <ComboBox x:Name="CmbAbcClass" Grid.Row="6" Grid.Column="1"
+                                      Style="{StaticResource FieldCombo}"
+                                      Margin="0,2,14,2"/>
+                            <TextBlock Grid.Row="6" Grid.Column="2" Text="Status"
+                                       loc:LocProps.Key="MatCard.StatusLabel"
+                                       Style="{StaticResource Lbl}"/>
+                            <ComboBox x:Name="CmbStatus" Grid.Row="6" Grid.Column="3"
+                                      Style="{StaticResource FieldCombo}"
+                                      Margin="0,2,0,2"/>
+
+                            <!-- Row 7: Checkboxes -->
+                            <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="4"
+                                        Orientation="Horizontal" Margin="0,6,0,4">
+                                <CheckBox x:Name="ChkIsStocked"
+                                          Content="Stocked" loc:LocProps.Key="MatCard.Stocked"
+                                          Margin="0,0,12,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkIsPurchased"
+                                          Content="Purchased" loc:LocProps.Key="MatCard.Purchased"
+                                          Margin="0,0,12,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkIsSold"
+                                          Content="Sold" loc:LocProps.Key="MatCard.Sold"
+                                          Margin="0,0,12,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkIsProduced"
+                                          Content="Produced" loc:LocProps.Key="MatCard.Produced"
+                                          Margin="0,0,12,0"/>
+                                <CheckBox x:Name="ChkIsService"
+                                          Content="Service" loc:LocProps.Key="MatCard.Service"/>
+                            </StackPanel>
+
+                            <!-- Row 8: Notes (shorter) -->
+                            <TextBlock Grid.Row="8" Grid.Column="0" Text="Notes"
+                                       loc:LocProps.Key="MatCard.Notes"
+                                       Style="{StaticResource Lbl}"
+                                       VerticalAlignment="Top"/>
+                            <TextBox x:Name="TxtNotes" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="3"
+                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     Height="50"
+                                     Margin="0,2,0,2"
+                                     Background="{DynamicResource FieldBackground}"
+                                     BorderBrush="{DynamicResource FieldBorder}"
+                                     Padding="4"/>
+                        </Grid>
+
+                        <!-- ============ Panel 1: Units & Prices ============ -->
+                        <Grid x:Name="PanelUnits" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="Units &amp; Prices"
+                                       loc:LocProps.Key="MatCard.UnitsHeader"
+                                       FontWeight="SemiBold" FontSize="13"
+                                       Margin="0,0,0,8"
+                                       Foreground="{DynamicResource AccentDark}"/>
+
+                            <Grid Grid.Row="1" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70"/><ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="70"/><ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="70"/><ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Min"
+                                           loc:LocProps.Key="MatCard.MinQty"
+                                           Style="{StaticResource Lbl}"/>
+                                <TextBox x:Name="TxtMinQty" Grid.Row="0" Grid.Column="1"
+                                         Style="{StaticResource CodeBox}" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Max"
+                                           loc:LocProps.Key="MatCard.MaxQty"
+                                           Style="{StaticResource Lbl}"/>
+                                <TextBox x:Name="TxtMaxQty" Grid.Row="0" Grid.Column="3"
+                                         Style="{StaticResource CodeBox}" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Currency"
+                                           loc:LocProps.Key="MatCard.Currency"
+                                           Style="{StaticResource Lbl}"/>
+                                <ComboBox x:Name="CmbPriceCurrency" Grid.Row="0" Grid.Column="5"
+                                          Style="{StaticResource FieldCombo}"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Cost"
+                                           loc:LocProps.Key="MatCard.Cost"
+                                           Style="{StaticResource Lbl}"/>
+                                <TextBox x:Name="TxtCost" Grid.Row="1" Grid.Column="1"
+                                         Style="{StaticResource CodeBox}" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="Method"
+                                           loc:LocProps.Key="MatCard.Method"
+                                           Style="{StaticResource Lbl}"/>
+                                <ComboBox x:Name="CmbCostMethod" Grid.Row="1" Grid.Column="3"
+                                          Style="{StaticResource FieldCombo}" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="4" Text="Tax %"
+                                           loc:LocProps.Key="MatCard.TaxRate"
+                                           Style="{StaticResource Lbl}"/>
+                                <TextBox x:Name="TxtTaxRate" Grid.Row="1" Grid.Column="5"
+                                         Style="{StaticResource CodeBox}"/>
+
+                                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="7"
+                                            Orientation="Horizontal" Margin="0,4,0,0">
+                                    <CheckBox x:Name="ChkHasSerial" Content="Serial"
+                                              loc:LocProps.Key="MatCard.HasSerial" Margin="0,0,10,0"/>
+                                    <CheckBox x:Name="ChkHasExpiry" Content="Expiry"
+                                              loc:LocProps.Key="MatCard.HasExpiry" Margin="0,0,10,0"/>
+                                    <CheckBox x:Name="ChkHasBatch" Content="Batch"
+                                              loc:LocProps.Key="MatCard.HasBatch" Margin="0,0,10,0"/>
+                                    <CheckBox x:Name="ChkIsTaxable" Content="Taxable"
+                                              loc:LocProps.Key="MatCard.Taxable" Margin="0,0,10,0"/>
+                                    <CheckBox x:Name="ChkPriceIncludesTax" Content="Price Includes Tax"
+                                              loc:LocProps.Key="MatCard.PriceIncludesTax" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Shelf Life"
+                                               loc:LocProps.Key="MatCard.ShelfDays"
+                                               Style="{StaticResource Lbl}" Margin="8,0,4,0"/>
+                                    <TextBox x:Name="TxtShelfLifeDays" Width="50"
+                                             Style="{StaticResource CodeBox}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <DataGrid x:Name="DgUnits" Grid.Row="2"
+                                      CanUserAddRows="True" CanUserDeleteRows="True"
+                                      EnableRowVirtualization="True"
+                                      HeadersVisibility="Column"
+                                      Language="en-US"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                      ScrollViewer.CanContentScroll="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="#" Binding="{Binding LineNo}"
+                                                        Width="36" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Unit"
+                                        Binding="{Binding UnitName, UpdateSourceTrigger=LostFocus}" Width="100"/>
+                                    <DataGridTextColumn Header="Factor"
+                                        Binding="{Binding Factor, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="70"/>
+                                    <DataGridTextColumn Header="Sale"
+                                        Binding="{Binding PriceSale, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="80"/>
+                                    <DataGridTextColumn Header="Purchase"
+                                        Binding="{Binding PricePurchase, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="85"/>
+                                    <DataGridTextColumn Header="Wholesale"
+                                        Binding="{Binding PriceWholesale, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="90"/>
+                                    <DataGridTextColumn Header="Retail"
+                                        Binding="{Binding PriceRetail, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="80"/>
+                                    <DataGridTextColumn Header="Special"
+                                        Binding="{Binding PriceSpecial, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="80"/>
+                                    <DataGridTextColumn Header="Export"
+                                        Binding="{Binding PriceExport, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="80"/>
+                                    <DataGridTextColumn Header="Distributor"
+                                        Binding="{Binding PriceDistributor, UpdateSourceTrigger=LostFocus, ConverterCulture=en-US}" Width="95"/>
+                                    <DataGridTextColumn Header="Barcode"
+                                        Binding="{Binding Barcode, UpdateSourceTrigger=LostFocus}" Width="150"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+
+                        <!-- ============ Panel 2: Stock ============ -->
+                        <Grid x:Name="PanelStock" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/><ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="100"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
+                                       Text="Stock" loc:LocProps.Key="MatCard.StockHeader"
+                                       FontWeight="SemiBold" FontSize="13"
+                                       Margin="0,0,0,8"
+                                       Foreground="{DynamicResource AccentDark}"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="On Hand"
+                                       loc:LocProps.Key="MatCard.QtyOnHand"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtQtyOnHand" Grid.Row="1" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="Reorder Qty"
+                                       loc:LocProps.Key="MatCard.ReorderQty"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtReorderQty" Grid.Row="1" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Safety Stock"
+                                       loc:LocProps.Key="MatCard.SafetyStock"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtSafetyStock" Grid.Row="2" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="Default Warehouse"
+                                       loc:LocProps.Key="MatCard.DefaultWarehouse"
+                                       Style="{StaticResource Lbl}"/>
+                            <ComboBox x:Name="CmbDefaultWarehouse" Grid.Row="2" Grid.Column="3"
+                                      Style="{StaticResource FieldCombo}" IsEditable="True"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Shelf / Bin"
+                                       loc:LocProps.Key="MatCard.ShelfBin"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtShelfBin" Grid.Row="3" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="Lead Time"
+                                       loc:LocProps.Key="MatCard.LeadTime"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtLeadTimeDays" Grid.Row="3" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Net Weight"
+                                       loc:LocProps.Key="MatCard.WeightNet"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtWeightNet" Grid.Row="4" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="4" Grid.Column="2" Text="Gross Weight"
+                                       loc:LocProps.Key="MatCard.WeightGross"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtWeightGross" Grid.Row="4" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4"
+                                        Orientation="Horizontal" Margin="0,10,0,0">
+                                <CheckBox x:Name="ChkAllowNegative" Content="Allow Negative"
+                                          loc:LocProps.Key="MatCard.AllowNegative" Margin="0,0,14,0"/>
+                                <CheckBox x:Name="ChkTrackLocation" Content="Track Location"
+                                          loc:LocProps.Key="MatCard.TrackLocation" Margin="0,0,14,0"/>
+                                <CheckBox x:Name="ChkQualityCheck" Content="Quality Check"
+                                          loc:LocProps.Key="MatCard.QualityCheck"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="TxtStockHint"
+                                       Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4"
+                                       Margin="0,12,0,0" FontSize="11"
+                                       loc:LocProps.Key="MatCard.StockHint"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       Text="Actual stock quantities are updated by warehouse transactions."/>
+                        </Grid>
+
+                        <!-- ============ Panel 3: Accounts ============ -->
+                        <Grid x:Name="PanelAccounts" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/><ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="110"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
+                                       Text="Accounting Accounts" loc:LocProps.Key="MatCard.AccHeader"
+                                       FontWeight="SemiBold" FontSize="13"
+                                       Margin="0,0,0,8"
+                                       Foreground="{DynamicResource AccentDark}"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Inventory"
+                                       loc:LocProps.Key="MatCard.AccInventory"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccInventory" Grid.Row="1" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="Sales"
+                                       loc:LocProps.Key="MatCard.AccSales"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccSales" Grid.Row="1" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Sales Return"
+                                       loc:LocProps.Key="MatCard.AccSalesReturn"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccSalesReturn" Grid.Row="2" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="COGS"
+                                       loc:LocProps.Key="MatCard.AccCogs"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccCogs" Grid.Row="2" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Purchase"
+                                       loc:LocProps.Key="MatCard.AccPurchase"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccPurchase" Grid.Row="3" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="Purchase Return"
+                                       loc:LocProps.Key="MatCard.AccPurchaseReturn"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccPurchaseReturn" Grid.Row="3" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Expense"
+                                       loc:LocProps.Key="MatCard.AccExpense"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccExpense" Grid.Row="4" Grid.Column="1"
+                                     Style="{StaticResource CodeBox}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Row="4" Grid.Column="2" Text="WIP"
+                                       loc:LocProps.Key="MatCard.AccWip"
+                                       Style="{StaticResource Lbl}"/>
+                            <TextBox x:Name="TxtAccWip" Grid.Row="4" Grid.Column="3"
+                                     Style="{StaticResource CodeBox}"/>
+
+                            <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4"
+                                        Orientation="Horizontal" Margin="0,10,0,0">
+                                <CheckBox x:Name="ChkAllowSale" Content="Allow Sale"
+                                          loc:LocProps.Key="MatCard.AllowSale"
+                                          Margin="0,0,14,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkAllowPurchase" Content="Allow Purchase"
+                                          loc:LocProps.Key="MatCard.AllowPurchase"
+                                          Margin="0,0,14,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkAllowReturn" Content="Allow Return"
+                                          loc:LocProps.Key="MatCard.AllowReturn"
+                                          Margin="0,0,14,0" IsChecked="True"/>
+                                <CheckBox x:Name="ChkSalesBlocked" Content="Sales Blocked"
+                                          loc:LocProps.Key="MatCard.SalesBlocked"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- ============ Panel 4: Extra ============ -->
+                        <Grid x:Name="PanelExtra" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Additional Specifications"
+                                       loc:LocProps.Key="MatCard.ExtraHeader"
+                                       FontWeight="SemiBold" FontSize="13"
+                                       Margin="0,0,0,6"
+                                       Foreground="{DynamicResource AccentDark}"/>
+
+                            <DataGrid x:Name="DgAttributes" Grid.Row="1"
+                                      CanUserAddRows="True" CanUserDeleteRows="True"
+                                      Language="en-US"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Group"
+                                        Binding="{Binding Group, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                                    <DataGridTextColumn Header="Key"
+                                        Binding="{Binding Key, UpdateSourceTrigger=PropertyChanged}" Width="150"/>
+                                    <DataGridTextColumn Header="Value"
+                                        Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="250"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ============================================================
+             FOOTER
+             Grid.ColumnDefinitions flip automatically in RTL.
+             ============================================================ -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource AccentLight}"
+                BorderBrush="{DynamicResource FieldBorder}"
+                BorderThickness="0,1,0,0" Padding="8,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Print (start side) -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button x:Name="BtnPrintBarcode" Content="Print Barcode"
+                            loc:LocProps.Key="MatCard.BarcodePrint"
+                            Style="{StaticResource FootBtn}"
+                            Click="PrintBarcode_Click"/>
+                </StackPanel>
+
+                <!-- Status center -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="🏢" FontSize="12" VerticalAlignment="Center"
+                               Margin="0,0,4,0" Foreground="{DynamicResource AccentDark}"/>
+                    <TextBlock x:Name="TxtStatusCompany" FontSize="11"
+                               FontWeight="SemiBold" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="  ·  " Foreground="{DynamicResource TextSecondary}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="👤" FontSize="12" VerticalAlignment="Center"
+                               Margin="0,0,4,0" Foreground="{DynamicResource AccentDark}"/>
+                    <TextBlock x:Name="TxtStatusUser" FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                </StackPanel>
+
+                <!-- Actions: New → Save → Edit → Cancel → Delete → Close -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="BtnNew"
+                            Content="New" loc:LocProps.Key="Buttons.Add"
+                            Style="{StaticResource FootBtn}"
+                            Click="New_Click"/>
+                    <Button x:Name="BtnSave"
+                            Content="Save" loc:LocProps.Key="Buttons.Save"
+                            Style="{StaticResource FootBtn}"
+                            FontWeight="SemiBold"
+                            Click="Save_Click"/>
+                    <Button x:Name="BtnEdit"
+                            Content="Edit" loc:LocProps.Key="Common.Edit"
+                            Style="{StaticResource FootBtn}"
+                            Click="Edit_Click"/>
+                    <Button x:Name="BtnCancel"
+                            Content="Cancel" loc:LocProps.Key="Buttons.Cancel"
+                            Style="{StaticResource FootBtn}"
+                            Click="Cancel_Click"/>
+                    <Button x:Name="BtnDelete"
+                            Content="Delete" loc:LocProps.Key="Buttons.Delete"
+                            Style="{StaticResource FootBtn}"
+                            Click="Delete_Click"/>
+                    <Button x:Name="BtnClose"
+                            Content="Close" loc:LocProps.Key="Buttons.Close"
+                            Style="{StaticResource FootBtn}"
+                            Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

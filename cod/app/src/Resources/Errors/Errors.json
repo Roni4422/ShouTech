@@ -1,0 +1,577 @@
+{
+  "SYS-1000": {
+    "type": "System",
+    "name": "UnknownSystemError",
+    "message": "خطأ غير معروف بالنظام."
+  },
+  "SYS-1001": {
+    "type": "System",
+    "name": "UnhandledException",
+    "message": "حدث خطأ برمجي غير متوقع."
+  },
+  "SYS-1002": {
+    "type": "System",
+    "name": "UnobservedTaskException",
+    "message": "فشل بمهمة خلفية لم تتم معالجته."
+  },
+  "SYS-1003": {
+    "type": "System",
+    "name": "DispatcherException",
+    "message": "خطأ غير متوقع بواجهة المستخدم."
+  },
+  "SYS-1004": {
+    "type": "System",
+    "name": "StartupInitializationFailed",
+    "message": "فشل تهيئة النظام أثناء الإقلاع."
+  },
+  "SYS-1010": {
+    "type": "System",
+    "name": "ConfigFileLoadFailed",
+    "message": "تعذر تحميل ملف الإعدادات."
+  },
+  "SYS-1011": {
+    "type": "System",
+    "name": "UserPrefFileLoadFailed",
+    "message": "تعذر تحميل ملف تفضيلات المستخدم."
+  },
+  "SYS-1012": {
+    "type": "System",
+    "name": "ConfigFileWriteFailed",
+    "message": "تعذر حفظ ملف الإعدادات."
+  },
+  "SYS-1013": {
+    "type": "System",
+    "name": "ConfigFileCorrupted",
+    "message": "ملف الإعدادات تالف أو بصيغة غير صحيحة."
+  },
+  "SYS-1014": {
+    "type": "System",
+    "name": "ResourceFileMissing",
+    "message": "ملف موارد مطلوب غير موجود."
+  },
+  "SYS-1020": {
+    "type": "System",
+    "name": "DatabaseConnectionFailed",
+    "message": "تعذر الاتصال بقاعدة البيانات."
+  },
+  "SYS-1021": {
+    "type": "System",
+    "name": "DatabaseQueryFailed",
+    "message": "فشل تنفيذ استعلام بقاعدة البيانات."
+  },
+  "SYS-1022": {
+    "type": "System",
+    "name": "DatabaseIntegrityCheckFailed",
+    "message": "فشل فحص سلامة قاعدة البيانات."
+  },
+  "SYS-1023": {
+    "type": "System",
+    "name": "DatabaseTimeout",
+    "message": "انتهت مهلة الاتصال بقاعدة البيانات."
+  },
+  "SYS-1024": {
+    "type": "System",
+    "name": "DatabaseMigrationFailed",
+    "message": "فشل تحديث بنية قاعدة البيانات."
+  },
+  "SYS-1030": {
+    "type": "System",
+    "name": "BackupFileInvalid",
+    "message": "ملف النسخة الاحتياطية غير صالح."
+  },
+  "SYS-1031": {
+    "type": "System",
+    "name": "BackupSignatureInvalid",
+    "message": "توقيع النسخة الاحتياطية غير صالح - احتمال عبث بالملف."
+  },
+  "SYS-1032": {
+    "type": "System",
+    "name": "RestoreFailed",
+    "message": "تعذر استعادة النسخة الاحتياطية."
+  },
+  "SYS-1033": {
+    "type": "System",
+    "name": "ExportFailed",
+    "message": "تعذر تصدير البيانات المطلوبة."
+  },
+  "SYS-1034": {
+    "type": "System",
+    "name": "ImportFailed",
+    "message": "تعذر استيراد البيانات المطلوبة."
+  },
+  "SYS-1040": {
+    "type": "System",
+    "name": "LicenseFileInvalid",
+    "message": "ملف الترخيص غير صالح أو تالف."
+  },
+  "SYS-1041": {
+    "type": "System",
+    "name": "SecurityIntegrityViolation",
+    "message": "فشل فحص سلامة النظام - احتمال تلاعب بملفات البرنامج."
+  },
+  "SYS-1042": {
+    "type": "System",
+    "name": "LicenseExpired",
+    "message": "انتهت صلاحية ترخيص البرنامج."
+  },
+  "SYS-1043": {
+    "type": "System",
+    "name": "EncryptionKeyMissing",
+    "message": "مفتاح التشفير غير موجود."
+  },
+  "SYS-1044": {
+    "type": "System",
+    "name": "DecryptionFailed",
+    "message": "فشل فك تشفير البيانات."
+  },
+  "SYS-1050": {
+    "type": "System",
+    "name": "WindowLoadFailed",
+    "message": "تعذر فتح الشاشة المطلوبة."
+  },
+  "SYS-1051": {
+    "type": "System",
+    "name": "LanguageResourceLoadFailed",
+    "message": "تعذر تحميل موارد اللغة."
+  },
+  "SYS-1052": {
+    "type": "System",
+    "name": "ThemeResourceMissing",
+    "message": "مورد بصري (لون/نمط) مفقود بالواجهة."
+  },
+  "SYS-1053": {
+    "type": "System",
+    "name": "XamlParseFailed",
+    "message": "فشل تحليل ملف تصميم الواجهة (XAML)."
+  },
+  "SYS-1054": {
+    "type": "System",
+    "name": "NavigationFailed",
+    "message": "تعذر الانتقال للشاشة المطلوبة."
+  },
+  "SYS-1060": {
+    "type": "System",
+    "name": "NetworkUnavailable",
+    "message": "لا يوجد اتصال بالشبكة."
+  },
+  "SYS-1061": {
+    "type": "System",
+    "name": "CloudSyncFailed",
+    "message": "فشلت عملية المزامنة السحابية."
+  },
+  "SYS-1062": {
+    "type": "System",
+    "name": "ApiRequestFailed",
+    "message": "فشل طلب الاتصال بالخادم."
+  },
+  "SYS-1063": {
+    "type": "System",
+    "name": "ApiTimeout",
+    "message": "انتهت مهلة الاتصال بالخادم."
+  },
+  "SYS-1064": {
+    "type": "System",
+    "name": "ServerUnreachable",
+    "message": "تعذر الوصول للخادم."
+  },
+  "SYS-1070": {
+    "type": "System",
+    "name": "ReportGenerationFailed",
+    "message": "تعذر إنشاء التقرير المطلوب."
+  },
+  "SYS-1071": {
+    "type": "System",
+    "name": "ReportTemplateMissing",
+    "message": "قالب التقرير غير موجود."
+  },
+  "SYS-1072": {
+    "type": "System",
+    "name": "PrintSpoolerError",
+    "message": "خطأ بخدمة الطباعة."
+  },
+  "SYS-1073": {
+    "type": "System",
+    "name": "PrinterNotFound",
+    "message": "الطابعة غير موجودة أو غير متصلة."
+  },
+  "SYS-1074": {
+    "type": "System",
+    "name": "PdfExportFailed",
+    "message": "تعذر تصدير الملف بصيغة PDF."
+  },
+  "SYS-1080": {
+    "type": "System",
+    "name": "ScheduledBackupFailed",
+    "message": "فشلت عملية النسخ الاحتياطي المجدولة."
+  },
+  "SYS-1081": {
+    "type": "System",
+    "name": "RestorePointNotFound",
+    "message": "نقطة الاستعادة المطلوبة غير موجودة."
+  },
+  "SYS-1082": {
+    "type": "System",
+    "name": "ArchiveExtractionFailed",
+    "message": "تعذر استخراج ملف الأرشيف."
+  },
+  "SYS-1083": {
+    "type": "System",
+    "name": "BackupTargetPathUnreachable",
+    "message": "مسار حفظ النسخة الاحتياطية غير متاح."
+  },
+  "SYS-1084": {
+    "type": "System",
+    "name": "BackupCreationFailed",
+    "message": "تعذر إنشاء نسخة احتياطية جديدة."
+  },
+  "SYS-1090": {
+    "type": "System",
+    "name": "DependencyInjectionResolutionFailed",
+    "message": "فشل تهيئة أحد مكونات النظام الداخلية."
+  },
+  "SYS-1091": {
+    "type": "System",
+    "name": "ThreadingDeadlockDetected",
+    "message": "تم رصد تعارض بمعالجة العمليات المتوازية."
+  },
+  "SYS-1092": {
+    "type": "System",
+    "name": "DiskSpaceInsufficient",
+    "message": "المساحة المتوفرة على القرص غير كافية."
+  },
+  "SYS-1093": {
+    "type": "System",
+    "name": "FileAccessDenied",
+    "message": "تم رفض الوصول للملف المطلوب."
+  },
+  "SYS-1094": {
+    "type": "System",
+    "name": "TempFileCreationFailed",
+    "message": "تعذر إنشاء ملف مؤقت."
+  },
+  "USR-2000": {
+    "type": "User",
+    "name": "UnknownUserError",
+    "message": "خطأ غير معروف بإدخال المستخدم."
+  },
+  "USR-2001": {
+    "type": "User",
+    "name": "InvalidLogin",
+    "message": "اسم المستخدم أو كلمة المرور غير صحيحة."
+  },
+  "USR-2002": {
+    "type": "User",
+    "name": "SessionExpired",
+    "message": "انتهت صلاحية الجلسة، الرجاء تسجيل الدخول مجدداً."
+  },
+  "USR-2003": {
+    "type": "User",
+    "name": "AccountLocked",
+    "message": "الحساب مقفل مؤقتاً بسبب محاولات دخول فاشلة متكررة."
+  },
+  "USR-2004": {
+    "type": "User",
+    "name": "PasswordExpired",
+    "message": "انتهت صلاحية كلمة المرور، يجب تغييرها."
+  },
+  "USR-2005": {
+    "type": "User",
+    "name": "TooManyFailedAttempts",
+    "message": "عدد محاولات الدخول الفاشلة تجاوز الحد المسموح."
+  },
+  "USR-2006": {
+    "type": "User",
+    "name": "UserInactive",
+    "message": "حساب المستخدم غير مفعّل."
+  },
+  "USR-2007": {
+    "type": "User",
+    "name": "TwoFactorRequired",
+    "message": "مطلوب التحقق بخطوتين لإتمام الدخول."
+  },
+  "USR-2010": {
+    "type": "User",
+    "name": "RequiredFieldMissing",
+    "message": "حقل مطلوب لم يتم تعبئته."
+  },
+  "USR-2011": {
+    "type": "User",
+    "name": "InvalidFieldFormat",
+    "message": "قيمة الحقل بصيغة غير صحيحة."
+  },
+  "USR-2012": {
+    "type": "User",
+    "name": "DuplicateRecord",
+    "message": "السجل موجود مسبقاً (تكرار)."
+  },
+  "USR-2013": {
+    "type": "User",
+    "name": "RecordNotFound",
+    "message": "السجل المطلوب غير موجود."
+  },
+  "USR-2014": {
+    "type": "User",
+    "name": "ValueOutOfRange",
+    "message": "القيمة المدخلة خارج النطاق المسموح."
+  },
+  "USR-2015": {
+    "type": "User",
+    "name": "InvalidDateRange",
+    "message": "نطاق التاريخ المحدد غير صحيح."
+  },
+  "USR-2016": {
+    "type": "User",
+    "name": "InvalidEmailFormat",
+    "message": "صيغة البريد الإلكتروني غير صحيحة."
+  },
+  "USR-2017": {
+    "type": "User",
+    "name": "FieldTooLong",
+    "message": "النص المدخل أطول من الحد المسموح."
+  },
+  "USR-2020": {
+    "type": "User",
+    "name": "PermissionDenied",
+    "message": "لا تملك صلاحية لتنفيذ هذا الإجراء."
+  },
+  "USR-2021": {
+    "type": "User",
+    "name": "ActionBlockedByRole",
+    "message": "هذا الإجراء غير مسموح لدورك الوظيفي."
+  },
+  "USR-2022": {
+    "type": "User",
+    "name": "ModuleAccessDenied",
+    "message": "لا تملك صلاحية الوصول لهذه الوحدة."
+  },
+  "USR-2023": {
+    "type": "User",
+    "name": "CompanyAccessDenied",
+    "message": "لا تملك صلاحية الوصول لبيانات هذه الشركة."
+  },
+  "USR-2024": {
+    "type": "User",
+    "name": "ReadOnlyModeActive",
+    "message": "النظام بوضع القراءة فقط حالياً."
+  },
+  "USR-2025": {
+    "type": "User",
+    "name": "CannotDeleteProtectedRecord",
+    "message": "لا يمكن حذف سجل محمي أو مرتبط بعمليات أخرى."
+  },
+  "USR-2026": {
+    "type": "User",
+    "name": "ApprovalRequired",
+    "message": "هذا الإجراء يحتاج موافقة مسؤول قبل التنفيذ."
+  },
+  "USR-2030": {
+    "type": "User",
+    "name": "InvalidCompanySelection",
+    "message": "الشركة المختارة غير صالحة أو غير مفعّلة."
+  },
+  "USR-2031": {
+    "type": "User",
+    "name": "CompanyCodeAlreadyExists",
+    "message": "رمز الشركة مستخدم مسبقاً."
+  },
+  "USR-2032": {
+    "type": "User",
+    "name": "InvalidTaxNumber",
+    "message": "الرقم الضريبي المدخل غير صحيح."
+  },
+  "USR-2033": {
+    "type": "User",
+    "name": "DatabasePathInvalid",
+    "message": "مسار قاعدة البيانات المحدد غير صالح."
+  },
+  "USR-2034": {
+    "type": "User",
+    "name": "AdminAccountAlreadyExists",
+    "message": "حساب المسؤول لهذه الشركة موجود مسبقاً."
+  },
+  "USR-2035": {
+    "type": "User",
+    "name": "InvalidLicenseKeyEntered",
+    "message": "مفتاح الترخيص المدخل غير صحيح."
+  },
+  "USR-2040": {
+    "type": "User",
+    "name": "UnbalancedJournalEntry",
+    "message": "القيد المحاسبي غير متوازن (مدين ≠ دائن)."
+  },
+  "USR-2041": {
+    "type": "User",
+    "name": "FiscalPeriodClosed",
+    "message": "الفترة المالية مقفلة ولا تقبل تعديلات."
+  },
+  "USR-2042": {
+    "type": "User",
+    "name": "AccountAlreadyExists",
+    "message": "الحساب المحاسبي موجود مسبقاً."
+  },
+  "USR-2043": {
+    "type": "User",
+    "name": "NegativeBalanceNotAllowed",
+    "message": "لا يُسمح برصيد سالب لهذا الحساب."
+  },
+  "USR-2044": {
+    "type": "User",
+    "name": "CurrencyMismatch",
+    "message": "العملة المستخدمة لا تطابق عملة الحساب."
+  },
+  "USR-2045": {
+    "type": "User",
+    "name": "CannotDeletePostedEntry",
+    "message": "لا يمكن حذف قيد تم ترحيله."
+  },
+  "USR-2046": {
+    "type": "User",
+    "name": "InvalidExchangeRate",
+    "message": "سعر الصرف المدخل غير صحيح."
+  },
+  "USR-2050": {
+    "type": "User",
+    "name": "InsufficientStock",
+    "message": "الكمية المطلوبة أكبر من المتوفر بالمخزون."
+  },
+  "USR-2051": {
+    "type": "User",
+    "name": "InvalidItemCode",
+    "message": "كود الصنف المدخل غير صحيح."
+  },
+  "USR-2052": {
+    "type": "User",
+    "name": "DuplicateItemCode",
+    "message": "كود الصنف مستخدم مسبقاً."
+  },
+  "USR-2053": {
+    "type": "User",
+    "name": "NegativeQuantityNotAllowed",
+    "message": "لا يُسمح بكمية سالبة."
+  },
+  "USR-2054": {
+    "type": "User",
+    "name": "WarehouseNotSelected",
+    "message": "لم يتم اختيار المستودع."
+  },
+  "USR-2055": {
+    "type": "User",
+    "name": "UnitConversionInvalid",
+    "message": "معامل تحويل الوحدة غير صحيح."
+  },
+  "USR-2056": {
+    "type": "User",
+    "name": "BarcodeAlreadyAssigned",
+    "message": "الباركود مستخدم بصنف آخر مسبقاً."
+  },
+  "USR-2060": {
+    "type": "User",
+    "name": "InvoiceAlreadyPaid",
+    "message": "الفاتورة مدفوعة بالكامل مسبقاً."
+  },
+  "USR-2061": {
+    "type": "User",
+    "name": "InvalidDiscountValue",
+    "message": "قيمة الخصم المدخلة غير صحيحة."
+  },
+  "USR-2062": {
+    "type": "User",
+    "name": "CustomerCreditLimitExceeded",
+    "message": "تجاوز العميل حد الائتمان المسموح."
+  },
+  "USR-2063": {
+    "type": "User",
+    "name": "CashDrawerMismatch",
+    "message": "يوجد فرق بين رصيد الدرج الفعلي والمتوقع."
+  },
+  "USR-2064": {
+    "type": "User",
+    "name": "ShiftAlreadyOpen",
+    "message": "يوجد وردية مفتوحة مسبقاً على هذا الجهاز."
+  },
+  "USR-2065": {
+    "type": "User",
+    "name": "ShiftNotOpen",
+    "message": "لا توجد وردية مفتوحة لتنفيذ هذه العملية."
+  },
+  "USR-2066": {
+    "type": "User",
+    "name": "ReturnPeriodExpired",
+    "message": "انتهت المدة المسموحة لإرجاع هذا الصنف."
+  },
+  "USR-2070": {
+    "type": "User",
+    "name": "SupplierNotSelected",
+    "message": "لم يتم اختيار المورّد."
+  },
+  "USR-2071": {
+    "type": "User",
+    "name": "PurchaseOrderAlreadyClosed",
+    "message": "أمر الشراء مغلق ولا يقبل تعديلات."
+  },
+  "USR-2072": {
+    "type": "User",
+    "name": "ReceivedQuantityMismatch",
+    "message": "الكمية المستلمة لا تطابق أمر الشراء."
+  },
+  "USR-2073": {
+    "type": "User",
+    "name": "InvalidPurchasePrice",
+    "message": "سعر الشراء المدخل غير صحيح."
+  },
+  "USR-2074": {
+    "type": "User",
+    "name": "DuplicateSupplierInvoiceNumber",
+    "message": "رقم فاتورة المورّد مستخدم مسبقاً."
+  },
+  "USR-2080": {
+    "type": "User",
+    "name": "EmployeeAlreadyExists",
+    "message": "الموظف مسجّل مسبقاً بالنظام."
+  },
+  "USR-2081": {
+    "type": "User",
+    "name": "InvalidNationalId",
+    "message": "الرقم الوطني/الهوية المدخل غير صحيح."
+  },
+  "USR-2082": {
+    "type": "User",
+    "name": "LeaveBalanceInsufficient",
+    "message": "رصيد الإجازات غير كافٍ لتنفيذ الطلب."
+  },
+  "USR-2083": {
+    "type": "User",
+    "name": "PayrollAlreadyProcessed",
+    "message": "تم معالجة رواتب هذا الشهر مسبقاً."
+  },
+  "USR-2084": {
+    "type": "User",
+    "name": "InvalidSalaryStructure",
+    "message": "هيكل الراتب المدخل غير صحيح."
+  },
+  "USR-2090": {
+    "type": "User",
+    "name": "CustomerAlreadyExists",
+    "message": "العميل مسجّل مسبقاً بالنظام."
+  },
+  "USR-2091": {
+    "type": "User",
+    "name": "LeadAlreadyConverted",
+    "message": "العميل المحتمل تم تحويله مسبقاً لعميل فعلي."
+  },
+  "USR-2092": {
+    "type": "User",
+    "name": "DuplicateOpportunity",
+    "message": "الفرصة البيعية مسجّلة مسبقاً."
+  },
+  "USR-2100": {
+    "type": "User",
+    "name": "BomNotDefined",
+    "message": "قائمة المواد (BOM) لهذا المنتج غير معرّفة."
+  },
+  "USR-2101": {
+    "type": "User",
+    "name": "InsufficientRawMaterial",
+    "message": "المواد الخام المتوفرة غير كافية لأمر الإنتاج."
+  }
+}
