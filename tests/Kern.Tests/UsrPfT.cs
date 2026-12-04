@@ -1,0 +1,136 @@
+using System;
+using System.Text.Json;
+using ShouTech.App.Configuration;
+using ShouTech.App.Views;
+using Xunit;
+
+namespace Kern.Tests;
+
+// Startup company choice (owner decision 2026-12-01): the company
+// window stays at startup so the user picks; auto-opening the most
+// recent company is an explicit Options choice only. Legacy
+// preference files stored the old default (on) on every save, so
+// they must migrate to off without the user touching Options,
+// while a choice saved at the current prefs version is honored.
+public class UsrPrefTests
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
+    private static UsrPref FromJson(string json)
+    {
+        var prefs = JsonSerializer.Deserialize<UsrPref>(json, JsonOptions);
+        Assert.NotNull(prefs);
+        prefs!.Normalize();
+        return prefs;
+    }
+
+    [Fact]
+    public void CompanyDatabasePreference_StoresOnlyCompanyAndProvider()
+    {
+        var prefs = new UsrPref();
+        prefs.SetCompanyDatabasePreference("  017  ", "npgsql");
+
+        var saved = Assert.Single(prefs.CompanyDatabases);
+        Assert.Equal("017", saved.CompanyCode);
+        Assert.Equal("PostgreSQL", saved.Provider);
+
+        var json = JsonSerializer.Serialize(prefs, JsonOptions);
+        Assert.Contains("\"CompanyCode\":\"017\"", json);
+        Assert.Contains("\"Provider\":\"PostgreSQL\"", json);
+        Assert.DoesNotContain("Password", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ConnectionString", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Username", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Host", json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void CompanyDatabasePreference_RejectsUnsupportedProvider()
+    {
+        var prefs = new UsrPref();
+        Assert.Throws<ArgumentException>(() =>
+            prefs.SetCompanyDatabasePreference("017", "unknown"));
+        Assert.Empty(prefs.CompanyDatabases);
+    }
+
+    [Fact]
+    public void CompanyDatabasePreference_NormalizeDropsInvalidAndDeduplicates()
+    {
+        var prefs = FromJson("""
+            {
+              "CompanyDatabases": [
+                { "CompanyCode": "017", "Provider": "SQLite" },
+                { "CompanyCode": "017", "Provider": "PostgreSQL" },
+                { "CompanyCode": "018", "Provider": "unknown" }
+              ]
+            }
+            """);
+
+        var saved = Assert.Single(prefs.CompanyDatabases);
+        Assert.Equal("017", saved.CompanyCode);
+        Assert.Equal("PostgreSQL", saved.Provider);
+    }
+
+    [Fact]
+    public void FreshDefaults_CompanyWindowStaysForChoice()
+    {
+        var prefs = new UsrPref();
+        prefs.Normalize();
+
+        Assert.False(prefs.AutoOpenLastCompany);
+        Assert.True(prefs.PrefsVersion >= 1);
+    }
+
+    [Fact]
+    public void LegacySavedTrue_FromOldDefault_MigratesToOff()
+    {
+        // A pre-versioning file: AutoOpenLastCompany was written by
+        // every save under the old default (on).
+        var prefs = FromJson("""{"AutoOpenLastCompany":true}""");
+
+        Assert.False(prefs.AutoOpenLastCompany);
+        Assert.True(prefs.PrefsVersion >= 1);
+    }
+
+    [Fact]
+    public void ExplicitCurrentVersionTrue_IsHonored()
+    {
+        var prefs = FromJson("""{"AutoOpenLastCompany":true,"PrefsVersion":1}""");
+
+        Assert.True(prefs.AutoOpenLastCompany);
+    }
+
+    [Fact]
+    public void ExplicitCurrentVersionFalse_StaysOff()
+    {
+        var prefs = FromJson("""{"AutoOpenLastCompany":false,"PrefsVersion":1}""");
+
+        Assert.False(prefs.AutoOpenLastCompany);
+    }
+
+    [Fact]
+    public void OptionsChoice_RoundTripsThroughSaveFormat()
+    {
+        // The Options save path: load (migrates), set the checkbox
+        // value, serialize; the next load must keep the choice.
+        var prefs = FromJson("""{"AutoOpenLastCompany":true}""");
+        Assert.False(prefs.AutoOpenLastCompany);
+
+        prefs.AutoOpenLastCompany = true;
+        var saved = JsonSerializer.Serialize(prefs, JsonOptions);
+        var reloaded = FromJson(saved);
+
+        Assert.True(reloaded.AutoOpenLastCompany);
+    }
+
+    [Fact]
+    public void AutoOpenDecision_OnlyStartupWithRecentCompany()
+    {
+        Assert.True(ComWin.CanAutoOpenLastCompany(ComWinMode.Startup, 2, 1));
+        Assert.False(ComWin.CanAutoOpenLastCompany(ComWinMode.Startup, 0, 1));
+        Assert.False(ComWin.CanAutoOpenLastCompany(ComWinMode.Startup, 2, 0));
+        Assert.False(ComWin.CanAutoOpenLastCompany(ComWinMode.Management, 2, 1));
+    }
+}

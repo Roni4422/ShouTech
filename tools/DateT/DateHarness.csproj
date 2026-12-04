@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- DateHarness: headless proof for keyboard-arrow date control
+       (owner directive 2026-12-02). Exercises the REAL segment core
+       (ShouTech.Domain.DateSeg): token order for every Options date
+       format, caret-to-segment mapping, stepping with rollover and
+       clamping, RTL segment movement, parse/format round-trips, and
+       a census proving the central DatePicker class-handler
+       registration covers every date-field construction site. On
+       Linux the WindowsDesktop framework entry is stripped from the
+       generated runtimeconfig before execution; on Windows it runs
+       as-is. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DateHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+
+</Project>

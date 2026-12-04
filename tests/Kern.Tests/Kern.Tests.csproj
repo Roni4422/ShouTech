@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(DatabaseOnly)' != 'true'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(DatabaseOnly)' == 'true'">net10.0</TargetFramework>
+    <UseWPF Condition="'$(DatabaseOnly)' != 'true'">true</UseWPF>
+    <EnableWindowsTargeting Condition="'$(DatabaseOnly)' != 'true'">true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Phase 4: the svc webhook signer is a standalone file; compile it
+         directly so its HMAC vectors are covered by this test project. -->
+    <Compile Include="..\..\svc\WebSig.cs" Link="WebhookSigner.cs" Condition="'$(DatabaseOnly)' != 'true'" />
+    <Compile Remove="**\*.cs" Condition="'$(DatabaseOnly)' == 'true'" />
+    <Compile Include="OpsSvT.cs" Condition="'$(DatabaseOnly)' == 'true'" />
+    <Compile Include="MntT.cs" Condition="'$(DatabaseOnly)' == 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" Condition="'$(DatabaseOnly)' != 'true'" />
+    <ProjectReference Include="..\..\src\App\App.csproj" Condition="'$(DatabaseOnly)' == 'true'" />
+    <ProjectReference Include="..\..\src\Infra\Infra.csproj" />
+    <ProjectReference Include="..\..\tools\SqlMig\SqlMigrator.csproj" ReferenceOutputAssembly="false" Condition="'$(DatabaseOnly)' != 'true'" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DatabaseOnly)' != 'true'">
+    <None Include="..\..\app\Resources\COA\**\*" Link="Resources\COA\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\app\Resources\Currencies\**\*" Link="Resources\Currencies\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopySqlMigratorForIntegrationTests" AfterTargets="Build" Condition="'$(DatabaseOnly)' != 'true'">
+    <ItemGroup>
+      <SqlMigratorOutput Include="$(MSBuildProjectDirectory)\..\..\tools\SqlMig\bin\$(Configuration)\net10.0\**\*" />
+    </ItemGroup>
+    <Copy
+      SourceFiles="@(SqlMigratorOutput)"
+      DestinationFiles="@(SqlMigratorOutput->'$(OutDir)tools\SqlMigrator\bin\$(Configuration)\net10.0\%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true" />
+  </Target>
+</Project>

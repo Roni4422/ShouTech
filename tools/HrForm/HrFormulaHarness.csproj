@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- HrFormulaHarness: headless proof for the HR formula engine
+       (owner directive 2026-12-02: upgrade, compare first, choose
+       the best). Exercises the REAL bounded formula evaluator,
+       slab tables, divisor settings, run generation with overtime,
+       posting, and the generic bank CSV against a migrated SQLite
+       database. On Linux the WindowsDesktop framework entry is
+       stripped from the generated runtimeconfig before execution;
+       on Windows it runs as-is. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>HrFormulaHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+
+</Project>

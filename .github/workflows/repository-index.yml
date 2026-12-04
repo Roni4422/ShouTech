@@ -1,0 +1,52 @@
+name: Repository Engineering Index
+
+on:
+  push:
+    branches:
+      - reduce
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-index-reduce
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Generate engineering inventory
+        run: python tools/gen_index.py
+
+      - name: Generate Roslyn and XAML semantic graph
+        run: dotnet run --project tools/RepoG/RepoGraph.csproj --configuration Release
+
+      - name: Commit updated inventory
+        shell: bash
+        run: |
+          if git diff --quiet -- docs/FILE_INDEX.md docs/FILE_DEPENDENCIES.json docs/FILE_SEMANTIC_DEPENDENCIES.json docs/FILE_IMPACT_REPORT.md; then
+            echo "Engineering index is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/FILE_INDEX.md docs/FILE_DEPENDENCIES.json docs/FILE_SEMANTIC_DEPENDENCIES.json docs/FILE_IMPACT_REPORT.md
+          git commit -m "chore: refresh engineering file index [skip ci]"
+          git push origin HEAD:reduce

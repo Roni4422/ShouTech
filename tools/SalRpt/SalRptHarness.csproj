@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Sales report catalog harness: seeds posted sales documents,
+       returns with reasons, a contract, and a serial movement into a
+       fresh migrated SQLite company, then asserts the new reports
+       reconcile with each other and the invoice-list status filter
+       separates posted/draft/cancelled. On Linux the WindowsDesktop
+       framework entry is stripped from the generated runtimeconfig
+       before execution (the exercised code paths load no WPF types). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SalRptHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+</Project>

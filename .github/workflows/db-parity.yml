@@ -1,0 +1,70 @@
+name: Database Parity Check
+
+on:
+  pull_request:
+    branches: [ "main", "reduce" ]
+  push:
+    branches: [ "reduce" ]
+
+jobs:
+  test-parity:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        db-provider: ['sqlite', 'postgresql']
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET 10 SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Start PostgreSQL (if matrix is postgresql)
+      if: matrix.db-provider == 'postgresql'
+      run: |
+        docker run -d --name shoutech-pg -e POSTGRES_USER=shoutech -e POSTGRES_PASSWORD=shoutech -e POSTGRES_DB=shoutech_test -p 5432:5432 postgres:15
+        sleep 10 # Wait for DB to be ready
+
+    - name: Set Environment Variables
+      run: |
+        if [ "${{ matrix.db-provider }}" == "postgresql" ]; then
+          connection="Host=localhost;Port=5432;Database=shoutech_test;Username=shoutech;Password=shoutech"
+          echo "SHOUTECH_DB_PROVIDER=postgresql" >> $GITHUB_ENV
+          echo "SHOUTECH_DB_CONNECTION=$connection" >> $GITHUB_ENV
+          echo "SHOUTECH_TEST_POSTGRES=$connection" >> $GITHUB_ENV
+        else
+          echo "SHOUTECH_DB_PROVIDER=sqlite" >> $GITHUB_ENV
+          echo "SHOUTECH_DB_CONNECTION=Data Source=:memory:" >> $GITHUB_ENV
+        fi
+
+    - name: Restore and Build
+      run: |
+        dotnet restore build/ShouTech.sln
+        dotnet build build/ShouTech.sln --configuration Release --no-restore
+        dotnet build tools/StDbConv/StDbConv.csproj --configuration Release
+
+    - name: Apply PostgreSQL migrations
+      if: matrix.db-provider == 'postgresql'
+      run: |
+        dotnet run --project tools/SqlMig/SqlMigrator.csproj --configuration Release --no-build -- --provider postgresql --connection "$SHOUTECH_DB_CONNECTION"
+
+    - name: Create fully migrated SQLite source
+      if: matrix.db-provider == 'postgresql'
+      run: |
+        source_db="$RUNNER_TEMP/shoutech_conversion_source.db"
+        rm -f "$source_db"
+        dotnet run --project tools/SqlMig/SqlMigrator.csproj --configuration Release --no-build -- --provider sqlite --connection "Data Source=$source_db"
+        test -s "$source_db"
+        echo "SHOUTECH_CONV_SOURCE=$source_db" >> $GITHUB_ENV
+
+    - name: Run real SQLite to PostgreSQL conversion preflight
+      if: matrix.db-provider == 'postgresql'
+      run: |
+        dotnet run --project tools/StDbConv/StDbConv.csproj --configuration Release --no-build -- --check \
+          --src-provider sqlite --src "Data Source=$SHOUTECH_CONV_SOURCE;Mode=ReadOnly" \
+          --dst-provider postgresql --dst "$SHOUTECH_DB_CONNECTION"
+
+    - name: Run Tests
+      run: |
+        dotnet test tests/Kern.Tests/Kern.Tests.csproj --configuration Release -p:DatabaseOnly=true --verbosity normal

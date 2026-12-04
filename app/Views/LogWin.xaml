@@ -1,0 +1,294 @@
+<Window x:Class="ShouTech.App.Views.LogWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:ShouTech.App.Converters"
+        xmlns:loc="clr-namespace:ShouTech.App.Localization"
+        xmlns:local="clr-namespace:ShouTech.App.Views"
+        Title="{Binding WindowTitle}"
+        Width="440" Height="370"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource ApplicationFontFamily}"
+        FontSize="{DynamicResource StartupDialogFontSize}"
+        FlowDirection="{DynamicResource AppFlowDirection}"
+        KeyboardNavigation.TabNavigation="Cycle"
+        AutomationProperties.Name="Login">
+    <Window.Style>
+        <Style TargetType="Window" BasedOn="{StaticResource VisuWindowStyle}">
+            <Setter Property="Height" Value="370"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HideUsernameField}" Value="True">
+                    <Setter Property="Height" Value="320"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Style>
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility"/>
+        <conv:InverseBooleanConverter x:Key="InverseBoolean"/>
+        <conv:NullToVisibilityConverter x:Key="NullToVisibility"/>
+
+        <Style x:Key="LoginTextBoxStyle" TargetType="TextBox"
+               BasedOn="{StaticResource AppTextBoxStyle}">
+            <Setter Property="Background" Value="{DynamicResource FieldBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,2"/>
+            <Setter Property="FontSize" Value="{DynamicResource StartupDialogFontSize}"/>
+            <Setter Property="Height" Value="{StaticResource StartupFieldHeight}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource FieldBackgroundBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LoginPasswordBoxStyle" TargetType="PasswordBox"
+               BasedOn="{StaticResource AppPasswordBoxStyle}">
+            <Setter Property="Background" Value="{DynamicResource FieldBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,2"/>
+            <Setter Property="FontSize" Value="{DynamicResource StartupDialogFontSize}"/>
+            <Setter Property="Height" Value="{StaticResource StartupFieldHeight}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource FieldBackgroundBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FieldValidationTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource StartupDialogFontSize}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="TextAlignment" Value="{DynamicResource FieldTextAlignment}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid Margin="18,10,18,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="{Binding SignInLabel}"
+                       FontSize="{DynamicResource StartupDialogTitleFontSize}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBrush}"
+                       HorizontalAlignment="Stretch"
+                       TextAlignment="{DynamicResource FieldTextAlignment}"
+                       Margin="0,0,0,4"/>
+
+            <Border Grid.Row="1"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="0">
+                <StackPanel HorizontalAlignment="Stretch">
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   FontSize="{DynamicResource StartupDialogFontSize}"
+                                   Margin="0,0,0,2"
+                                   HorizontalAlignment="Stretch"
+                                   TextAlignment="{DynamicResource FieldTextAlignment}"
+                                   AutomationProperties.LiveSetting="Polite">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock"
+                                       BasedOn="{StaticResource VisuTextStyle}">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <TextBlock Text="{Binding CompanyName}"
+                                   Style="{StaticResource VisuTextStyle}"
+                                   FontSize="{DynamicResource StartupDialogFontSize}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   HorizontalAlignment="Stretch"
+                                   TextAlignment="{DynamicResource FieldTextAlignment}"
+                                   Margin="0,0,0,2"
+                                   Visibility="{Binding CompanyName, Converter={StaticResource NullToVisibility}}"/>
+
+                        <StackPanel Visibility="{Binding UsernameSectionVisibility}">
+                            <TextBlock Text="{Binding UsernameLabel}"
+                                       FontSize="{DynamicResource StartupDialogFontSize}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       HorizontalAlignment="Stretch"
+                                       TextAlignment="{DynamicResource FieldTextAlignment}"
+                                       local:FlowAlign.AlignStart="True"
+                                       Margin="0,0,0,2"/>
+                            <TextBox x:Name="txtUsername"
+                                     HorizontalAlignment="Stretch"
+                                     Padding="10,2"
+                                     Style="{StaticResource LoginTextBoxStyle}"
+                                     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"
+                                     TabIndex="1"
+                                     AutomationProperties.Name="Username"
+                                     AutomationProperties.HelpText="Enter username"/>
+                            <TextBlock Text="{Binding UsernameError}"
+                                       Style="{StaticResource FieldValidationTextStyle}"
+                                       Visibility="{Binding UsernameError, Converter={StaticResource NullToVisibility}}"
+                                       AutomationProperties.Name="Username error"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding PasswordLabel}"
+                                   FontSize="{DynamicResource StartupDialogFontSize}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   HorizontalAlignment="Stretch"
+                                   TextAlignment="{DynamicResource FieldTextAlignment}"
+                                   local:FlowAlign.AlignStart="True"
+                                   Margin="0,2,0,2"/>
+                        <!-- Eye toggle in its own end-side column: Grid
+                             columns mirror with FlowDirection, so the
+                             eye sits opposite the text start (right in
+                             LTR, left in RTL) and never covers dots. -->
+                        <Grid Height="{StaticResource StartupFieldHeight}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <PasswordBox x:Name="txtPassword"
+                                        
+                                         HorizontalAlignment="Stretch"
+                                         Style="{StaticResource LoginPasswordBoxStyle}"
+                                             Visibility="{Binding PasswordFieldVisibility}"
+                                             IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"
+                                             PasswordChanged="PasswordBox_PasswordChanged"
+                                             TabIndex="2"
+                                             AutomationProperties.Name="Password"
+                                             AutomationProperties.HelpText="Enter password"/>
+                            <TextBox x:Name="txtPasswordVisible"
+                                     HorizontalAlignment="Stretch"
+                                     Padding="10,2"
+                                     Style="{StaticResource LoginTextBoxStyle}"
+                                         Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                         Visibility="{Binding PasswordTextVisibility}"
+                                         IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"
+                                         TabIndex="2"
+                                         AutomationProperties.Name="Password visible"/>
+                            <ToggleButton Grid.Column="2"
+                                          Width="{StaticResource StartupFieldHeight}"
+                                          Height="{StaticResource StartupFieldHeight}"
+                                          Style="{DynamicResource VisuPasswordEyeToggleStyle}"
+                                          VerticalAlignment="Center"
+                                          IsChecked="{Binding IsPasswordVisible, Mode=TwoWay}"
+                                          IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"
+                                          TabIndex="3"
+                                          loc:LocProps.ToolTipKey="Login.ShowHidePassword"
+                                          AutomationProperties.Name="Show password"/>
+                        </Grid>
+
+                        <TextBlock Text="{Binding PasswordError}"
+                                   Style="{StaticResource FieldValidationTextStyle}"
+                                   Visibility="{Binding PasswordError, Converter={StaticResource NullToVisibility}}"
+                                   AutomationProperties.Name="Password error"/>
+
+                        <CheckBox Content="{Binding HideUsernameOptionLabel}"
+                                  IsChecked="{Binding HideUsernameOnNextLaunch, Mode=TwoWay}"
+                                  Margin="0,2,0,0"
+                                  FontSize="{DynamicResource StartupDialogFontSize}"
+                                  Foreground="{DynamicResource TextSecondaryBrush}"
+                                  HorizontalAlignment="Stretch"
+                                  local:FlowAlign.AlignStart="True"
+                                  IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"/>
+
+                        <CheckBox Content="{Binding AutoOpenLastCompanyLabel}"
+                                  IsChecked="{Binding AutoOpenLastCompany, Mode=TwoWay}"
+                                  Margin="0,2,0,0"
+                                  FontSize="{DynamicResource StartupDialogFontSize}"
+                                  Foreground="{DynamicResource TextSecondaryBrush}"
+                                  HorizontalAlignment="Stretch"
+                                  local:FlowAlign.AlignStart="True"
+                                  IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"/>
+
+                        <Grid x:Name="btnBar"
+                              local:FlowAlign.AlignEnd="True"
+                              Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="btnOk"
+                                    Grid.Column="0"
+                                    Content="{Binding SignInLabel}"
+                                    MinWidth="96"
+                                    Height="30"
+                                    FontSize="{DynamicResource StartupDialogFontSize}"
+                                    FontWeight="SemiBold"
+                                    Style="{DynamicResource PrimaryButtonStyle}"
+                                    Command="{Binding LoginCommand}"
+                                    IsDefault="True"
+                                    TabIndex="4"
+                                    AutomationProperties.Name="Sign in"/>
+                            <Button x:Name="btnCancel"
+                                    Grid.Column="2"
+                                    Content="{Binding CancelLabel}"
+                                    MinWidth="88"
+                                    Height="30"
+                                    FontSize="{DynamicResource StartupDialogFontSize}"
+                                    Style="{DynamicResource SecondaryButtonStyle}"
+                                    Command="{Binding CancelCommand}"
+                                    IsCancel="True"
+                                    TabIndex="5"
+                                    AutomationProperties.Name="Cancel"/>
+                        </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Loading overlay -->
+        <Border Background="{DynamicResource OverlayBrush}"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}"
+                AutomationProperties.Name="Loading">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <ProgressBar Width="220"
+                             Height="4"
+                             IsIndeterminate="True"
+                             Foreground="{DynamicResource PrimaryBrush}"
+                             Background="{DynamicResource SurfaceDarkBrush}"
+                             BorderThickness="0"/>
+                <TextBlock Text="Verifying..."
+                           Margin="0,14,0,0"
+                           FontSize="{DynamicResource StartupDialogTitleFontSize}"
+                           Foreground="{DynamicResource TextBrush}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

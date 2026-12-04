@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Gulf e-invoicing harness: runs the REAL generation/validation/
+       submission code (EinvSvc, EinvXml, InvRepo) against a
+       SqlMigrator-built SQLite database with TEMPLATE data (clearly
+       marked template VAT/TRN values, a template certificate and a
+       fake HTTP transport — no live submission). On Linux the
+       WindowsDesktop framework entry is stripped from the generated
+       runtimeconfig before execution. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EinvHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+
+</Project>

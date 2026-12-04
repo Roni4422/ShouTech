@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Financial-reports headless harness: posts real journal entries
+       (JournalService) and a real taxed purchase invoice (InvRepo)
+       into a fresh migrated SQLite company, then asserts the trial
+       balance, balance sheet and tax report all read the same posted
+       journal lines and reconcile. On Linux the WindowsDesktop
+       framework entry is stripped from the generated runtimeconfig
+       before execution (the exercised code paths load no WPF types);
+       on Windows it runs as-is. See docs/FINANCIAL_REPORTS_STUDY.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FinHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+
+</Project>

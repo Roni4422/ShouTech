@@ -1,0 +1,246 @@
+// Financial reports on posted lines — executed headless harness (SQLite).
+// Posts real entries through JournalService and a real taxed purchase
+// invoice through InvRepo into a fresh migrated company, then asserts:
+//   * trial balance debits == credits per period, opening/closing
+//     carried across periods, reversed pair nets to zero;
+//   * balance sheet assets == liabilities + equity + current earnings,
+//     reconciling to the trial balance closing balances;
+//   * tax report base totals == posted tax-account journal lines,
+//     every register row backed by a posted journal, and the invoice
+//     reversal nets the tax report to zero;
+//   * a tax snapshot with no posted journal behind it never appears.
+using System.Globalization;
+using Microsoft.Data.Sqlite;
+using ShouTech.App;
+using ShouTech.App.Configuration;
+using ShouTech.App.Reporting.Invoices;
+using ShouTech.App.Services;
+using ShouTech.Application.Services;
+using ShouTech.Domain.Entities;
+using ShouTech.Infrastructure;
+
+const string Actor = "fin-harness";
+const string CompanyCode = "FIN";
+
+var root = Path.Combine(Path.GetTempPath(), "fin-harness-" + Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(root);
+var dbPath = Path.Combine(root, "fin.db");
+var cs = $"Data Source={dbPath};";
+var companyId = Guid.NewGuid();
+
+var pass = 0;
+var fail = 0;
+void Check(string name, bool condition, string detail = "")
+{
+    Console.WriteLine($"{(condition ? "PASS" : "FAIL")} - {name}{(condition || detail.Length == 0 ? "" : " | " + detail)}");
+    if (condition) pass++; else fail++;
+}
+
+void Exec(string sql)
+{
+    using var connection = new SqliteConnection(cs);
+    connection.Open();
+    using var cmd = connection.CreateCommand();
+    cmd.CommandText = sql;
+    cmd.ExecuteNonQuery();
+}
+
+decimal Scalar(string sql)
+{
+    using var connection = new SqliteConnection(cs);
+    connection.Open();
+    using var cmd = connection.CreateCommand();
+    cmd.CommandText = sql;
+    var value = cmd.ExecuteScalar();
+    return value is null or DBNull ? 0m : Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+}
+
+decimal Dec(object? value) => value is null ? 0m : Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+decimal Row(IReadOnlyList<IReadOnlyDictionary<string, object?>> rows, string code, string key)
+    => Dec(rows.Single(r => (string)r["Code"]! == code)[key]);
+
+// ---------------------------------------------------------------- setup
+var migration = await SchemaMigrator.ApplyAllAsync("SQLite", dbPath);
+Check("schema migrates", migration.Success, migration.Message);
+
+var settings = AppCfgSvc.Current;
+settings.ConnectionStrings["Default"] = new ConnectionStringSettings { Provider = "SQLite", ConnectionString = dbPath };
+settings.Database ??= new DatabaseSettings();
+settings.Database.DefaultProvider = "SQLite";
+AppState.SetCompany(CompanyCode, "Fin Harness Co", "Fin Harness Co");
+((PermServ)AppHost.Permissions).GrantAllCatalogPermissions(Actor);
+
+Exec($"INSERT INTO companies (company_id, company_code, company_name_ar, company_name_en) VALUES ('{companyId:D}', '{CompanyCode}', 'Fin Co', 'Fin Co');");
+Exec($"""
+    INSERT INTO company_tax_settings(company_code, country_code, tax_enabled, tax_scheme) VALUES ('{CompanyCode}', 'SA', 1, 'VAT');
+    INSERT INTO company_tax_rules (company_code, country_code, tax_code, tax_name, tax_type, tax_treatment, rate, calculation_mode, is_recoverable, output_account_code, input_account_code, effective_from, is_default, is_active)
+      VALUES ('{CompanyCode}', 'SA', 'FIN-VAT15', 'Standard VAT', 'VAT', 'Standard', 15, 'Exclusive', 1, '2205', '1205', '2026-01-01', 1, 1);
+    INSERT INTO company_tax_rules (company_code, country_code, tax_code, tax_name, tax_type, tax_treatment, rate, calculation_mode, is_recoverable, output_account_code, input_account_code, effective_from, is_default, is_active, is_withholding, withholding_account_code, withholding_threshold_amount, withholding_threshold_mode)
+      VALUES ('{CompanyCode}', 'SA', 'WHT5', 'Withholding 5%', 'WITHHOLDING', 'Withholding', 5, 'Exclusive', 0, '', '2215', '2026-01-01', 0, 1, 1, '2215', NULL, 'PerDocument');
+    """);
+
+var structure = new AccountingStructureRepository("SQLite", cs);
+await structure.CreateFiscalYearAsync(companyId, 2026, Actor);
+
+foreach (var (code, name, type) in new[]
+{
+    ("131", "Cash", "ASSET"), ("1205", "Input VAT", "ASSET"),
+    ("2201", "Payable", "LIABILITY"), ("2205", "Output VAT", "LIABILITY"),
+    ("2215", "Withholding Tax Payable", "LIABILITY"), ("31", "Capital", "EQUITY"),
+    ("51", "Sales", "REVENUE"), ("402", "Purchases", "EXPENSE"), ("61", "Rent", "EXPENSE")
+})
+    Exec($"INSERT INTO chart_of_accounts (account_id, company_id, account_code, account_name, account_type, is_postable, is_active, is_deleted) VALUES ('{Guid.NewGuid():D}', '{companyId:D}', '{code}', '{name}', '{type}', 1, 1, 0);");
+
+Exec($"INSERT INTO materials (material_id, company_id, code, name, is_stocked, avg_cost, is_deleted) VALUES (42, '{CompanyCode}', 'MAT-42', 'Item', 1, 40, 0);");
+Exec($"INSERT INTO warehouses (warehouse_id, company_id, warehouse_code, warehouse_name_ar, warehouse_name_en, is_deleted) VALUES (1, '{CompanyCode}', 1, 'Main', 'Main', 0);");
+Exec($"INSERT INTO material_stock_balances (company_id, warehouse_id, material_id, available_qty, average_cost, last_cost) VALUES ('{CompanyCode}', 1, 42, 1000, 40, 40);");
+
+var partyRepo = new MasterCardRepository("SQLite", cs);
+var supplier = new Party { Kind = "S", Code = "SUP-FIN", NameEn = "Harness Party", CreditLimit = 1000000m };
+await partyRepo.SavePartyAsync(CompanyCode, supplier, Actor);
+
+// ------------------------------------------------- journal postings (Jan/Feb)
+var store = new JournalRepository("SQLite", cs);
+var journal = new JournalService(store);
+var cash = await store.ResolveAccountIdAsync(companyId, "131");
+var sales = await store.ResolveAccountIdAsync(companyId, "51");
+var rent = await store.ResolveAccountIdAsync(companyId, "61");
+
+var sale = await journal.CreateDraftAsync(companyId, new DateOnly(2026, 1, 10), "Sale", Actor,
+    new[] { new JournalLineRequest(cash, 1000m, 0m), new JournalLineRequest(sales, 0m, 1000m) },
+    documentNumber: "JV-FIN-1");
+await journal.PostAsync(sale, Actor);
+
+var rentEntry = await journal.CreateDraftAsync(companyId, new DateOnly(2026, 1, 11), "Rent", Actor,
+    new[] { new JournalLineRequest(rent, 250m, 0m), new JournalLineRequest(cash, 0m, 250m) },
+    documentNumber: "JV-FIN-2");
+await journal.PostAsync(rentEntry, Actor);
+
+var feb = await journal.CreateDraftAsync(companyId, new DateOnly(2026, 2, 5), "Feb sale", Actor,
+    new[] { new JournalLineRequest(cash, 400m, 0m), new JournalLineRequest(sales, 0m, 400m) },
+    documentNumber: "JV-FIN-3");
+await journal.PostAsync(feb, Actor);
+await journal.ReverseAsync(feb, Actor);
+
+// ------------------------------------------------------------ trial balance
+var jan = await RptQuery.TrialBalanceAsync(new DateTime(2026, 1, 1), new DateTime(2026, 1, 31), CancellationToken.None);
+Check("TB Jan debits == credits (1,250)", jan.Sum(r => Dec(r["Debit"])) == 1250m && jan.Sum(r => Dec(r["Credit"])) == 1250m,
+    $"{jan.Sum(r => Dec(r["Debit"]))}/{jan.Sum(r => Dec(r["Credit"]))}");
+Check("TB Jan cash closing 750", Row(jan, "131", "Balance") == 750m, Row(jan, "131", "Balance").ToString(CultureInfo.InvariantCulture));
+Check("TB Jan opening all zero", jan.All(r => Dec(r["Opening"]) == 0m));
+
+var febTb = await RptQuery.TrialBalanceAsync(new DateTime(2026, 2, 1), new DateTime(2026, 2, 28), CancellationToken.None);
+Check("TB Feb opening carries Jan closing (cash 750, sales -1,000)",
+    Row(febTb, "131", "Opening") == 750m && Row(febTb, "51", "Opening") == -1000m);
+Check("TB Feb reversed pair nets to zero (cash closing still 750)",
+    Row(febTb, "131", "Balance") == 750m && Row(febTb, "51", "Balance") == -1000m,
+    $"{Row(febTb, "131", "Balance")}/{Row(febTb, "51", "Balance")}");
+Check("TB Feb debits == credits", febTb.Sum(r => Dec(r["Debit"])) == febTb.Sum(r => Dec(r["Credit"])));
+Check("TB Feb closing nets to zero", febTb.Sum(r => Dec(r["Balance"])) == 0m);
+
+// ------------------------------------------------------------- balance sheet
+var bs = await RptQuery.BalanceSheetAsync(new DateTime(2026, 2, 28), CancellationToken.None);
+var assets = Row(bs, "131", "Amount");
+var earnings = Row(bs, "EARNINGS", "Amount");
+Check("BS Feb cash 750", assets == 750m, assets.ToString(CultureInfo.InvariantCulture));
+Check("BS Feb current earnings 750 (1,000 sales - 250 rent)", earnings == 750m, earnings.ToString(CultureInfo.InvariantCulture));
+Check("BS Feb balances: assets == liabilities + equity + earnings",
+    assets == bs.Where(r => (string)r["Code"]! != "131").Sum(r => Dec(r["Amount"])));
+Check("BS Feb reconciles to TB closing (cash)",
+    assets == Row(febTb, "131", "Balance"));
+
+// ------------------------------------------------------------- taxed invoice
+var doc = new InvDoc
+{
+    Kind = InvDocKind.PurchaseInvoice,
+    DocNo = InvRepo.NextDocNo(InvDocKind.PurchaseInvoice),
+    DocDate = new DateTime(2026, 3, 10),
+    PartyId = supplier.LedgerId,
+    PartyCode = supplier.Code,
+    PartyName = "Harness Party",
+    WarehouseId = 1,
+    CurrencyCode = "SAR",
+    Lines = { new InvLine { LineNo = 1, MaterialId = 42, MaterialCode = "MAT-42", Qty = 1m, UnitPrice = 10000m, TaxCode = "FIN-VAT15", TaxRate = 15m, WarehouseId = 1 } }
+};
+InvRepo.SaveDraft(doc);
+Exec($"UPDATE purchase_documents SET withholding_tax_code = 'WHT5' WHERE doc_id = {doc.DocId};");
+InvRepo.Post(doc.DocId, InvDocKind.PurchaseInvoice, Actor);
+
+var marTb = await RptQuery.TrialBalanceAsync(new DateTime(2026, 3, 1), new DateTime(2026, 3, 31), CancellationToken.None);
+Check("TB Mar debits == credits", marTb.Sum(r => Dec(r["Debit"])) == marTb.Sum(r => Dec(r["Credit"])),
+    $"{marTb.Sum(r => Dec(r["Debit"]))}/{marTb.Sum(r => Dec(r["Credit"]))}");
+Check("TB Mar input VAT closing 1,500", Row(marTb, "1205", "Balance") == 1500m);
+Check("TB Mar withholding closing -500", Row(marTb, "2215", "Balance") == -500m);
+
+var bsMar = await RptQuery.BalanceSheetAsync(new DateTime(2026, 3, 31), CancellationToken.None);
+var bsAssets = Row(bsMar, "131", "Amount") + Row(bsMar, "1205", "Amount");
+var bsLiabEquityEarnings = Row(bsMar, "2201", "Amount") + Row(bsMar, "2215", "Amount") + Row(bsMar, "EARNINGS", "Amount");
+Check("BS Mar balances (assets 2,250 == L+E+earnings)", bsAssets == 2250m && bsAssets == bsLiabEquityEarnings,
+    $"{bsAssets}/{bsLiabEquityEarnings}");
+
+// ---------------------------------------------------------------- tax report
+var taxRows = TaxReportingSvc.LoadPeriod(new DateTime(2026, 3, 1), new DateTime(2026, 3, 31));
+var vatRow = taxRows.Single(r => r.TaxType == "VAT");
+var whtRow = taxRows.Single(r => r.TaxType == "WITHHOLDING");
+Check("Tax Mar input VAT base 1,500", vatRow.BaseTaxAmount == 1500m, vatRow.BaseTaxAmount.ToString(CultureInfo.InvariantCulture));
+Check("Tax Mar withholding base 500", whtRow.BaseTaxAmount == 500m, whtRow.BaseTaxAmount.ToString(CultureInfo.InvariantCulture));
+
+decimal GlNet(string account, bool creditPositive) => Scalar($"""
+    SELECT COALESCE(SUM({(creditPositive ? "l.credit - l.debit" : "l.debit - l.credit")}), 0)
+    FROM journal_entry_lines l
+    JOIN chart_of_accounts a ON a.account_id = l.account_id AND a.company_id = '{companyId:D}'
+    JOIN journal_entries e ON e.journal_entry_id = l.journal_entry_id
+    WHERE a.account_code = '{account}' AND e.company_id = '{companyId:D}' AND e.status IN (1, 2)
+      AND e.entry_date >= '2026-03-01' AND e.entry_date < '2026-04-01'
+    """);
+Check("Tax VAT total == posted 1205 journal lines", vatRow.BaseTaxAmount == GlNet("1205", false),
+    $"{vatRow.BaseTaxAmount}/{GlNet("1205", false)}");
+Check("Tax withholding total == posted 2215 journal lines", whtRow.BaseTaxAmount == GlNet("2215", true),
+    $"{whtRow.BaseTaxAmount}/{GlNet("2215", true)}");
+
+var register = TaxReportingSvc.LoadRegister(new DateTime(2026, 3, 1), new DateTime(2026, 3, 31));
+Check("Tax register rows all carry a posted journal number",
+    register.Count > 0 && register.All(r => r.JournalNumber.Length > 0
+        && Scalar($"SELECT COUNT(*) FROM journal_entries WHERE company_id = '{companyId:D}' AND document_number = '{r.JournalNumber}' AND entry_date = '{r.DocumentDate:yyyy-MM-dd}' AND status IN (1, 2)") == 1));
+
+// An orphan snapshot (no posted journal behind it) must never appear.
+Exec($"""
+    INSERT INTO tax_transactions
+        (company_code, country_code, source_doc_kind, source_doc_id, source_doc_no,
+         line_no, tax_code, tax_type, tax_treatment, tax_rate, taxable_amount,
+         tax_amount, is_recoverable, tax_direction, tax_account_code, currency_code,
+         exchange_rate, base_tax_amount, journal_doc_no, created_by, document_date)
+    VALUES
+        ('{CompanyCode}', 'SA', 'PUR', 999999, 'ORPHAN', 1, 'FIN-VAT15', 'VAT', 'Standard', 15, 1000,
+         150, 1, 'INPUT', '1205', 'SAR', 1, 150, 'JV-MISSING', '{Actor}', '2026-03-15');
+    """);
+var taxAfterOrphan = TaxReportingSvc.LoadPeriod(new DateTime(2026, 3, 1), new DateTime(2026, 3, 31));
+Check("Tax orphan snapshot excluded (VAT still 1,500)",
+    taxAfterOrphan.Single(r => r.TaxType == "VAT").BaseTaxAmount == 1500m);
+
+// ------------------------------------------------------------- tax reversal
+InvRepo.ReversePostedInvoice(doc.DocId, InvDocKind.PurchaseInvoice, "Fin harness reversal", Actor);
+// The reversal document is dated today (a later period), so the
+// netting is asserted over March..December.
+var taxAfterReversal = TaxReportingSvc.LoadPeriod(new DateTime(2026, 3, 1), new DateTime(2026, 12, 31));
+Check("Tax reversal nets VAT to zero",
+    taxAfterReversal.Where(r => r.TaxType == "VAT").Sum(r => r.BaseTaxAmount) == 0m,
+    taxAfterReversal.Where(r => r.TaxType == "VAT").Sum(r => r.BaseTaxAmount).ToString(CultureInfo.InvariantCulture));
+Check("Tax reversal nets withholding to zero",
+    taxAfterReversal.Where(r => r.TaxType == "WITHHOLDING").Sum(r => r.BaseTaxAmount) == 0m);
+decimal GlNetAll(string account, bool creditPositive) => Scalar($"""
+    SELECT COALESCE(SUM({(creditPositive ? "l.credit - l.debit" : "l.debit - l.credit")}), 0)
+    FROM journal_entry_lines l
+    JOIN chart_of_accounts a ON a.account_id = l.account_id AND a.company_id = '{companyId:D}'
+    JOIN journal_entries e ON e.journal_entry_id = l.journal_entry_id
+    WHERE a.account_code = '{account}' AND e.company_id = '{companyId:D}' AND e.status IN (1, 2)
+    """);
+Check("Tax after reversal == posted journal lines (1205 net 0)",
+    GlNetAll("1205", false) == 0m && GlNetAll("2215", true) == 0m);
+
+var bsAfter = await RptQuery.BalanceSheetAsync(new DateTime(2026, 12, 31), CancellationToken.None);
+Check("BS after reversal balances again (cash 750 == earnings 750)",
+    Row(bsAfter, "131", "Amount") == 750m && Row(bsAfter, "EARNINGS", "Amount") == 750m);
+
+Console.WriteLine($"FIN HARNESS: {pass} PASS / {fail} FAIL");
+return fail == 0 ? 0 : 1;

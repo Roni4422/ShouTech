@@ -1,0 +1,402 @@
+using System;
+using System.Buffers;
+using System.Collections.Generic;
+
+namespace ShouTech.App.Interaction;
+
+/// <summary>
+/// Pure cell-advance computation behind the Excel-style Enter navigation of
+/// <see cref="DataGridTableBehavior"/>. Kept free of any WPF type so the
+/// navigation rules can be unit-tested directly.
+///
+/// Columns are supplied in logical reading order (the grid's DisplayIndex
+/// order). DisplayIndex order is the reading order in both layout directions:
+/// under a RightToLeft FlowDirection WPF mirrors the visual placement, but
+/// the first column in DisplayIndex order is still the first column read
+/// (it appears at the right edge). "Forward" therefore always means "next in
+/// reading order" and no left/right knowledge is needed here.
+///
+/// Rows and columns are addressed by index. As the current position, Column
+/// may be -1 ("before the first column") or columnEditable.Count ("after the
+/// last column") so callers can express "no current column" for a row.
+/// </summary>
+public static class GridCellNavigator
+{
+    /// <summary>A cell address: item row index + ordered-column index.</summary>
+    public readonly record struct CellPosition(int Row, int Column);
+
+    /// <summary>
+    /// Moves in one arrow-key direction without wrapping. Read-only columns
+    /// are skipped; if no editable cell exists before the grid edge, returns null.
+    /// rowStep and columnStep must each be -1, 0, or +1 and cannot both be nonzero.
+    /// </summary>
+    public static CellPosition? MoveDirectional(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        CellPosition current,
+        int rowStep,
+        int columnStep)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+        if (columnEditable.Count == 0 || rowCount <= 0 ||
+            current.Row < 0 || current.Row >= rowCount ||
+            current.Column < 0 || current.Column >= columnEditable.Count ||
+            Math.Abs(rowStep) + Math.Abs(columnStep) != 1)
+            return null;
+
+        var row = current.Row + rowStep;
+        var column = current.Column + columnStep;
+        while (row >= 0 && row < rowCount &&
+               column >= 0 && column < columnEditable.Count)
+        {
+            if (columnEditable[column])
+                return new CellPosition(row, column);
+
+            row += rowStep;
+            column += columnStep;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Computes the next cell to move to.
+    /// </summary>
+    /// <param name="columnEditable">
+    /// One flag per visible column, in reading (DisplayIndex) order: true when
+    /// the column may receive the move (an editable column in an entry grid;
+    /// every visible column in a read-only browse grid).
+    /// </param>
+    /// <param name="rowCount">Number of item rows in the grid.</param>
+    /// <param name="current">The cell the key was pressed in.</param>
+    /// <param name="direction">+1 forward (Enter), -1 backward (Shift+Enter).</param>
+    /// <returns>
+    /// The target cell, or null when there is no further cell in that
+    /// direction — the caller then stays where it is.
+    /// </returns>
+    public static CellPosition? Advance(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        CellPosition current,
+        int direction)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+
+        if (columnEditable.Count == 0 || rowCount <= 0)
+            return null;
+
+        if (current.Row < 0 || current.Row >= rowCount)
+            return null;
+
+        if (current.Column < -1 || current.Column > columnEditable.Count)
+            return null;
+
+        if (direction >= 0)
+        {
+            // Rest of the current row, in reading order.
+            for (var col = current.Column + 1; col < columnEditable.Count; col++)
+                if (columnEditable[col])
+                    return new CellPosition(current.Row, col);
+
+            // Then the first reachable cell of each following row.
+            for (var row = current.Row + 1; row < rowCount; row++)
+                for (var col = 0; col < columnEditable.Count; col++)
+                    if (columnEditable[col])
+                        return new CellPosition(row, col);
+
+            return null;
+        }
+
+        // Backward: rest of the current row, against reading order.
+        for (var col = current.Column - 1; col >= 0; col--)
+            if (columnEditable[col])
+                return new CellPosition(current.Row, col);
+
+        // Then the last reachable cell of each preceding row.
+        for (var row = current.Row - 1; row >= 0; row--)
+            for (var col = columnEditable.Count - 1; col >= 0; col--)
+                if (columnEditable[col])
+                    return new CellPosition(row, col);
+
+        return null;
+    }
+
+    /// <summary>
+    /// Excel Ctrl+arrow: jump to the farthest reachable cell in one
+    /// direction (the data edge of the row or column). Returns null when
+    /// the current cell already sits at that edge.
+    /// </summary>
+    public static CellPosition? JumpToEdge(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        CellPosition current,
+        int rowStep,
+        int columnStep)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+        if (columnEditable.Count == 0 || rowCount <= 0 ||
+            current.Row < 0 || current.Row >= rowCount ||
+            current.Column < 0 || current.Column >= columnEditable.Count ||
+            Math.Abs(rowStep) + Math.Abs(columnStep) != 1)
+            return null;
+
+        if (columnStep != 0)
+        {
+            CellPosition? edge = null;
+            for (var col = current.Column + columnStep;
+                 col >= 0 && col < columnEditable.Count;
+                 col += columnStep)
+            {
+                if (columnEditable[col])
+                    edge = new CellPosition(current.Row, col);
+            }
+            return edge;
+        }
+
+        if (!columnEditable[current.Column])
+            return null;
+
+        var targetRow = rowStep > 0 ? rowCount - 1 : 0;
+        return targetRow == current.Row
+            ? null
+            : new CellPosition(targetRow, current.Column);
+    }
+
+    /// <summary>Home/End: first (or last) reachable cell of the row.</summary>
+    public static CellPosition? RowEdge(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        CellPosition current,
+        bool toEnd)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+        if (columnEditable.Count == 0 || rowCount <= 0 ||
+            current.Row < 0 || current.Row >= rowCount)
+            return null;
+
+        if (toEnd)
+        {
+            for (var col = columnEditable.Count - 1; col >= 0; col--)
+                if (columnEditable[col])
+                    return col == current.Column ? null : new CellPosition(current.Row, col);
+        }
+        else
+        {
+            for (var col = 0; col < columnEditable.Count; col++)
+                if (columnEditable[col])
+                    return col == current.Column ? null : new CellPosition(current.Row, col);
+        }
+        return null;
+    }
+
+    /// <summary>Ctrl+Home/Ctrl+End: first (or last) reachable cell overall.</summary>
+    public static CellPosition? GridCorner(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        bool toEnd)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+        if (columnEditable.Count == 0 || rowCount <= 0)
+            return null;
+
+        if (toEnd)
+        {
+            for (var col = columnEditable.Count - 1; col >= 0; col--)
+                if (columnEditable[col])
+                    return new CellPosition(rowCount - 1, col);
+        }
+        else
+        {
+            for (var col = 0; col < columnEditable.Count; col++)
+                if (columnEditable[col])
+                    return new CellPosition(0, col);
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// PageUp/PageDown: move by a page of rows, clamped to the grid; when
+    /// the current column is not reachable the nearest reachable column
+    /// of the target row is used (searching outward from the current one).
+    /// </summary>
+    public static CellPosition? PageMove(
+        IReadOnlyList<bool> columnEditable,
+        int rowCount,
+        CellPosition current,
+        int pageSize,
+        int direction)
+    {
+        ArgumentNullException.ThrowIfNull(columnEditable);
+        if (columnEditable.Count == 0 || rowCount <= 0 ||
+            current.Row < 0 || current.Row >= rowCount ||
+            current.Column < 0 || current.Column >= columnEditable.Count ||
+            pageSize <= 0 || direction == 0)
+            return null;
+
+        var targetRow = Math.Clamp(
+            current.Row + Math.Sign(direction) * pageSize, 0, rowCount - 1);
+        if (targetRow == current.Row)
+            return null;
+
+        if (columnEditable[current.Column])
+            return new CellPosition(targetRow, current.Column);
+
+        for (var distance = 1; distance < columnEditable.Count; distance++)
+        {
+            var forward = current.Column + distance;
+            if (forward < columnEditable.Count && columnEditable[forward])
+                return new CellPosition(targetRow, forward);
+            var backward = current.Column - distance;
+            if (backward >= 0 && columnEditable[backward])
+                return new CellPosition(targetRow, backward);
+        }
+        return null;
+    }
+
+    /// <summary>A normalized rectangular cell selection (inclusive bounds).</summary>
+    public readonly record struct CellRange(
+        int TopRow, int LeftColumn, int BottomRow, int RightColumn);
+
+    /// <summary>Normalizes anchor/active corners into a selection range.</summary>
+    public static CellRange NormalizeSelection(CellPosition anchor, CellPosition active) =>
+        new(
+            Math.Min(anchor.Row, active.Row),
+            Math.Min(anchor.Column, active.Column),
+            Math.Max(anchor.Row, active.Row),
+            Math.Max(anchor.Column, active.Column));
+
+    /// <summary>Every cell of a range, row-major (reading order).</summary>
+    public static IReadOnlyList<CellPosition> SelectionCells(CellRange range)
+    {
+        var cells = new List<CellPosition>();
+        for (var row = range.TopRow; row <= range.BottomRow; row++)
+            for (var col = range.LeftColumn; col <= range.RightColumn; col++)
+                cells.Add(new CellPosition(row, col));
+        return cells;
+    }
+
+    /// <summary>
+    /// Fill-down plan (Excel Ctrl+D): for each column of the range, the
+    /// top-row cell is the source and every cell below it a target.
+    /// </summary>
+    public static IReadOnlyList<(CellPosition Source, CellPosition Target)> FillDownPlan(
+        CellRange range)
+    {
+        var plan = new List<(CellPosition, CellPosition)>();
+        for (var col = range.LeftColumn; col <= range.RightColumn; col++)
+        {
+            var source = new CellPosition(range.TopRow, col);
+            for (var row = range.TopRow + 1; row <= range.BottomRow; row++)
+                plan.Add((source, new CellPosition(row, col)));
+        }
+        return plan;
+    }
+
+    /// <summary>
+    /// Serializes cell text as TSV (tab-separated, one row per line),
+    /// quoting cells that contain tabs, line breaks, or quotes the way
+    /// Excel does, so the text round-trips through ParseTsv.
+    /// </summary>
+    private static readonly SearchValues<char> TsvSpecialChars =
+        SearchValues.Create("\t\n\r\"");
+
+    public static string SerializeTsv(IReadOnlyList<IReadOnlyList<string>> rows)
+    {
+        ArgumentNullException.ThrowIfNull(rows);
+        var lines = new List<string>(rows.Count);
+        foreach (var row in rows)
+        {
+            var cells = new List<string>(row.Count);
+            foreach (var cell in row)
+            {
+                var text = cell ?? string.Empty;
+                cells.Add(text.AsSpan().IndexOfAny(TsvSpecialChars) >= 0
+                    ? "\"" + text.Replace("\"", "\"\"") + "\""
+                    : text);
+            }
+            lines.Add(string.Join("\t", cells));
+        }
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>
+    /// Parses TSV clipboard text (Excel copy format, quoted cells
+    /// supported) into rows of cell text. A single trailing empty line
+    /// from the final newline is dropped; blank interior cells are kept.
+    /// </summary>
+    public static List<List<string>> ParseTsv(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var rows = new List<List<string>>();
+        var row = new List<string>();
+        var cell = new System.Text.StringBuilder();
+        var inQuotes = false;
+        var cellQuoted = false;
+
+        void EndCell()
+        {
+            row.Add(cellQuoted ? cell.ToString() : cell.ToString().TrimEnd('\r'));
+            cell.Clear();
+            cellQuoted = false;
+        }
+
+        void EndRow()
+        {
+            EndCell();
+            rows.Add(row);
+            row = new List<string>();
+        }
+
+        for (var i = 0; i < text.Length; i++)
+        {
+            var ch = text[i];
+            if (inQuotes)
+            {
+                if (ch == '"')
+                {
+                    if (i + 1 < text.Length && text[i + 1] == '"')
+                    {
+                        cell.Append('"');
+                        i++;
+                    }
+                    else
+                    {
+                        inQuotes = false;
+                    }
+                }
+                else
+                {
+                    cell.Append(ch);
+                }
+                continue;
+            }
+
+            switch (ch)
+            {
+                case '"' when cell.Length == 0:
+                    inQuotes = true;
+                    cellQuoted = true;
+                    break;
+                case '\t':
+                    EndCell();
+                    break;
+                case '\n':
+                    EndRow();
+                    break;
+                case '\r':
+                    break;
+                default:
+                    cell.Append(ch);
+                    break;
+            }
+        }
+
+        if (cell.Length > 0 || row.Count > 0 || cellQuoted)
+            EndRow();
+
+        while (rows.Count > 0 && rows[^1].Count == 1 && rows[^1][0].Length == 0)
+            rows.RemoveAt(rows.Count - 1);
+
+        return rows;
+    }
+}

@@ -1,0 +1,276 @@
+tab	key	label	route	target	verdict
+TabFile	Menu.New	New	MainShVM-system	(action)	b-routed-command-not-window
+TabFile	Menu.Open	Open	MainShVM-system	(action)	b-routed-command-not-window
+TabFile	Menu.Import	Import data	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabFile	Menu.Export	Export data	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabFile	Tools.Backup	Backup	MainShVM-system	-	b-routed-target-needs-resolution
+TabFile	Menu.RestoreBackup	Restore backup	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabFile	Menu.Exit	Exit	MainShVM-system	-	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialCard	Material card	MWin-case	(named/key case)	b-routed-target-needs-resolution
+TabInventory	Inventory.CategoryCard	Category card	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabInventory	Inventory.WarehouseCard	Warehouse card	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialGroups	Material Groups	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabInventory	Inventory.GenerateBarcode	Generate barcode	RptNav	BcdGenWin	a-window-class-found
+TabInventory	Inventory.DesignBarcode	Design and print barcode	RptNav	BcdDesWin	a-window-class-found
+TabInventory	Inventory.CreateBarcode	Create barcode	RptNav	-	b-routed-target-needs-resolution
+TabInventory	Inventory.PriceList	Price list	RptNav	PriceListWin	a-window-class-found
+TabInventory	Inventory.EndOfPeriod	End of period stock	RibbonNav	EndOfPeriodWin	a-window-class-found
+TabInventory	Inventory.ShortageList	Shortage list	RptNav	ShortListWin	a-window-class-found
+TabInventory	Inventory.TransferMaterial	Transfer material movement	MWin-case	(named/key case)	b-routed-target-needs-resolution
+TabInventory	Inventory.InventoryAdjustment	Inventory adjustment	MWin-case	(named/key case)	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialTree	Material Tree	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabInventory	Inventory.SearchMaterial	Search materials	RptNav	MatListWin	a-window-class-found
+TabInventory	Inventory.WarehouseInventory	Warehouse inventory	RptNav	-	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialMovement	Material movement	RptNav	-	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialMovementChart	Material movement chart	RibbonNav	MatMoveChartWin	a-window-class-found
+TabInventory	Inventory.ExpiredMaterials	Expired materials	RibbonNav	ExpiredWin	a-window-class-found
+TabInventory	Inventory.InvoiceAge	Invoice aging	RibbonNav	InvoiceAgeWin	a-window-class-found
+TabInventory	Inventory.MaterialProfits	Material profits	RibbonReportRouter	ItemProfitWin	a-window-class-found
+TabInventory	Inventory.MaterialPriceHistory	Material price history	RibbonNav	PriceHistoryWin	a-window-class-found
+TabInventory	Inventory.ServiceMaterials	Service materials reports	RibbonNav	ServiceMatWin	a-window-class-found
+TabInventory	Inventory.MaterialStatistics	Material statistics	RibbonNav	MatStatsWin	a-window-class-found
+TabInventory	Inventory.StagnantMaterials	Stagnant materials	RibbonNav	StagnantWin	a-window-class-found
+TabInventory	Inventory.MostActiveMaterials	Most active materials	RibbonNav	MostActiveWin	a-window-class-found
+TabInventory	Inventory.MaterialComparison	Material comparison	RibbonNav	MatCompareWin	a-window-class-found
+TabInventory	Inventory.MaterialList	Material list	RptNav	-	b-routed-target-needs-resolution
+TabInventory	Inventory.MaterialGroupMovementReport	Material and group movement report	RibbonReportRouter	GroupMoveWin	a-window-class-found
+TabInventory	Inventory.NegativeOutput	Negative output	RibbonNav	NegativeStockWin	a-window-class-found
+TabInventory	Inventory.Customers	Customers and material intersection	RibbonNav	InvCustomersWin	a-window-class-found
+TabInventory	Inventory.SerialNumbersReport	Serial numbers report	RibbonNav	-	b-routed-target-needs-resolution
+TabInventory	Inventory.EditSerialNumber	Edit serial number	RibbonNav	SerWin	a-window-class-found
+TabInventory	Inventory.BranchMaterials	Branch materials	RibbonNav	BranchMatWin	a-window-class-found
+TabInventory	Inventory.SalesReport	Sales report	RibbonReportRouter	SalListWin	a-window-class-found
+TabInventory	Inventory.EditMaterialSpecs	Edit material specs	RibbonNav	DefManagerWin:MaterialSpecs	a-definition-window-class-found
+TabInventory	Inventory.MaterialDiscounts	Material discounts	RibbonNav	DefManagerWin:MaterialDiscounts	a-definition-window-class-found
+TabAccounts	Accounts.ChartOfAccounts	Chart of accounts	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabAccounts	AccountCard	Account card	MWin-named	(named-button case)	b-routed-target-needs-resolution
+TabAccounts	Accounts.CostCenter	Cost center	RibbonNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.CostCenterCard	Cost center card	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.LinkWithAccounts	Link to accounts	RibbonNav	CcListWin	a-window-class-found
+TabAccounts	Assets.Assets	Fixed assets	RptNav	AssetWin	a-window-class-found
+TabAccounts	Accounts.CostCenterReport	Cost center report	RibbonNav	CostCenterRptWin	a-window-class-found
+TabAccounts	Accounts.CostCenterMaterialMovement	Cost center material movement	RptNav	MatMoveWin	a-window-class-found
+TabAccounts	Accounts.CostCenterBalance	Cost center trial balance	RibbonNav	CostCenterTrialWin	a-window-class-found
+TabAccounts	Accounts.TaxConfiguration	Tax configuration	RibbonNav	TaxSetupWin	a-window-class-found
+TabAccounts	Accounts.TaxReport	Tax period report	RibbonNav	TaxReportWin	a-window-class-found
+TabAccounts	Accounts.TaxPrograms	Tax programs	RibbonNav	TaxProgWin	a-window-class-found
+TabAccounts	Accounts.DefineCurrency	Define currency	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.CurrencyRates	Currency rates bulletin	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.AverageCurrencyRate	Average currency rates	RibbonNav	AvgRateWin	a-window-class-found
+TabAccounts	Accounts.ExchangeRateDifferences	Exchange rate differences	RibbonNav	ExchangeDiffWin	a-window-class-found
+TabAccounts	Accounts.Ledger	General ledger	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.CustomerStatement	Customer statement	RptNav	CustStmtWin	a-window-class-found
+TabAccounts	Accounts.GeneralJournal	General journal	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.DailyReport	Daily report	RibbonReportRouter	JrnListWin	a-window-class-found
+TabAccounts	Accounts.AccountMovementChart	Account movement chart	RibbonNav	AccMoveChartWin	a-window-class-found
+TabAccounts	Accounts.AccountBalance	Account balance	RptNav	AccBalWin	a-window-class-found
+TabAccounts	Accounts.BranchAccountMovement	Branch account movement	RibbonNav	BranchAccMoveWin	a-window-class-found
+TabAccounts	Accounts.TrialBalance	Trial balance	RptNav	-	b-routed-target-needs-resolution
+TabAccounts	Accounts.Operations	Operations	RibbonNav	ClosingAccountsWin	a-window-class-found
+TabAccounts	Accounts.Trading	Trading	RibbonNav	ClosingAccountsWin	a-window-class-found
+TabAccounts	Accounts.ProfitLoss	Profit and loss	RibbonNav	IncStmtWin	a-window-class-found
+TabAccounts	Accounts.BalanceSheet	Balance sheet	RptNav	BalSheetWin	a-window-class-found
+TabAccounts	Accounts.IncomeStatement	Income statement	RptNav	IncStmtWin	a-window-class-found
+TabAccounts	Accounts.CashFlowStatement	Cash flow statement	RibbonNav	CashFlowWin	a-window-class-found
+TabAccounts	Accounts.DormantAccounts	Inactive accounts	RibbonNav	DormantWin	a-window-class-found
+TabAccounts	Accounts.AgingReceivables	Receivables aging	RibbonReportRouter	CustAgingWin	a-window-class-found
+TabAccounts	Accounts.PaymentReconciliation	Payment reconciliation	RptNav	PayRecWin	a-window-class-found
+TabAccounts	Accounts.CollectionRates	Collection ratios	RibbonNav	CollectionRatesWin	a-window-class-found
+TabAccounts	Accounts.AccountComparison	Account comparison	RibbonNav	AccCompareWin	a-window-class-found
+TabAccounts	Accounts.FinancialAnalysis	Local financial analysis	RibbonNav	FinancialAnalysisWin	a-window-class-found
+TabAccounts	Accounts.FinancialAnalysis	AI financial analysis	RibbonNav	FinancialAnalysisWin	a-window-class-found
+TabBonds	Bonds.JournalVoucher	Journal voucher	RptNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.ReceiptVoucher	Receipt voucher	RptNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.PaymentVoucher	Payment voucher	RptNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.JournalVoucher	Daily voucher	RptNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.CashJournal	Cash journal	RibbonNav	CashJournalWin	a-window-class-found
+TabBonds	Bonds.DefineVoucherTypes	Define voucher patterns	RibbonNav	DefManagerWin:VoucherTypes	a-definition-window-class-found
+TabBonds	Bonds.Installment	Installments	RibbonNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.SearchInstallment	Search installments	RibbonNav	InstallmentsWin	a-window-class-found
+TabBonds	Bonds.ReceiptCheque	Incoming check	RptNav	ChqWin	a-window-class-found
+TabBonds	Bonds.PaymentCheque	Outgoing check	RptNav	ChqWin	a-window-class-found
+TabBonds	Bonds.DefineSecurities	Define negotiable instruments	RibbonNav	DefManagerWin:SecurityTypes	a-definition-window-class-found
+TabBonds	Bonds.SearchSecurities	Search negotiable instruments	RibbonNav	ChqListWin	a-window-class-found
+TabBonds	Bonds.PaymentTypes	Payment patterns	RibbonNav	-	b-routed-target-needs-resolution
+TabBonds	Bonds.DefinePaymentTypes	Define payment patterns	RibbonNav	DefManagerWin:PaymentTypes	a-definition-window-class-found
+TabBonds	Bonds.MonitorVouchers	Monitor and edit vouchers	RibbonNav	JrnListWin	a-window-class-found
+TabInvoices	Invoices.Transfer	Transfer	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.OpeningStock	Opening stock invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.MaterialEntry	Material in invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.MaterialExit	Material out invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.PurchaseInvoice	Purchase invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.PurchaseReturn	Purchase return invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Purchasing.ReturnGoodsReceipt	Return goods receipt	RptNav	PurchaseReceiptReturnWin	a-window-class-found
+TabInvoices	Purchasing.MatchPolicy	Three-way match policy	RptNav	PurchaseMatchPolicyWin	a-window-class-found
+TabInvoices	Invoices.SalesInvoice	Sales invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.SalesReturn	Sales return invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.RmaRequests	RMA requests	RibbonNav	RmaWin	a-window-class-found
+TabInvoices	Invoices.Warranty	Warranties	RibbonNav	WarrantyWin	a-window-class-found
+TabInvoices	Invoices.InventoryCount	Inventory count invoice	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.PrintBarcode	Print Barcode	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.DefineInvoices	Define invoices	RibbonNav	DefManagerWin:InvoiceDefinitions	a-definition-window-class-found
+TabInvoices	Invoices.SearchInvoices	Search invoices	RibbonNav	DocSearchWin	a-window-class-found
+TabInvoices	Invoices.CashSales	Cash sales invoices	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.Quotation	Quotation	RptNav	-	b-routed-target-needs-resolution
+TabInvoices	Invoices.SearchQuotations	Search quotations	RibbonNav	DocSearchWin	a-window-class-found
+TabInvoices	Invoices.InvoiceProfits	Invoice profits	RibbonNav	InvoiceProfitsWin	a-window-class-found
+TabInvoices	Invoices.PackingList	Packing list	RibbonNav	PackingListWin	a-window-class-found
+TabInvoices	Invoices.InvoiceDesigner	Invoice designer	RibbonNav	PrnDesWin	a-window-class-found
+TabInvoices	Invoices.CompressInvoices	Compress invoices	RibbonNav	CompressInvoicesWin	a-window-class-found
+TabInvoices	Invoices.RepostInvoices	Repost invoices	RibbonNav	RepostWin	a-window-class-found
+TabPOS	POS.OpenCashier	Open POS Cashier	RptNav	PosWin	a-window-class-found
+TabPOS	POS.Sessions	POS sessions	RibbonNav	PosSessionWin	a-window-class-found
+TabPOS	POS.SessionSales	Session sales	RibbonNav	PosSalesWin	a-window-class-found
+TabPOS	POS.ZReport	Session Z report	RibbonNav	PosZReportWin	a-window-class-found
+TabPOS	POS.Points	Points	RibbonNav	LoyaltyWin	a-window-class-found
+TabPOS	POS.DefinePOS	Define POS	RibbonNav	PosTermWin	a-window-class-found
+TabPOS	POS.POSCashReport	POS cash report	RibbonNav	PosCashRptWin	a-window-class-found
+TabPOS	POS.Performance	POS performance	RibbonNav	PosPerfRptWin	a-window-class-found
+TabPOS	POS.POSDiscounts	POS discounts	RibbonNav	DefManagerWin:PosDiscounts	a-definition-window-class-found
+TabPOS	POS.SyncPOS	POS sync	RibbonNav	PosSyncWin	a-window-class-found
+TabPOS	POS.AdjustPrice	Edit material price	RibbonNav	PriceListWin	a-window-class-found
+TabPOS	POS.AdjustQuantity	Edit material quantity	RibbonNav	(action)	b-routed-command-not-window
+TabPOS	POS.DeleteMaterial	Delete material	RibbonNav	MatDirWin	a-window-class-found
+TabOrders	Orders.PurchaseOrder	Purchase order	RptNav	-	b-routed-target-needs-resolution
+TabOrders	Orders.PurchaseRequisitions	Purchase requisitions	RibbonNav	PurchaseRequisitionWin	a-window-class-found
+TabOrders	Orders.LandedCosts	Landed costs	RibbonNav	PurchaseLandedCostWin	a-window-class-found
+TabOrders	Orders.RequestForQuotation	Request for quotation	RptNav	-	b-routed-target-needs-resolution
+TabOrders	Orders.SalesOrder	Sales order	RptNav	-	b-routed-target-needs-resolution
+TabOrders	Projects.Projects	Projects	RptNav	ProjWin	a-window-class-found
+TabOrders	Orders.DefineOrders	Define orders	RibbonNav	DefManagerWin:OrderDefinitions	a-definition-window-class-found
+TabOrders	Orders.OrderReceiptDelivery	Order receive/deliver invoices	RibbonNav	SalesDeliveryWin	a-window-class-found
+TabOrders	Orders.TrackOrders	Order tracking	RibbonNav	OrderTrackWin	a-window-class-found
+TabOrders	Orders.OrderPayments	Order payments	RibbonNav	OrderPaymentsWin	a-window-class-found
+TabOrders	Orders.SearchOrders	Search orders	RibbonNav	DocSearchWin	a-window-class-found
+TabOrders	Orders.RecurringSchedules	Recurring schedules	RibbonNav	RecurWin	a-window-class-found
+TabCustomers	Customers.CustomerCard	Customer card	RptNav	-	b-routed-target-needs-resolution
+TabCustomers	Customers.CustomerPrices	Customer prices	RibbonNav	DefManagerWin:CustomerPrices	a-definition-window-class-found
+TabCustomers	Customers.CustomerDiscounts	Customer discounts	RibbonNav	DefManagerWin:CustomerDiscounts	a-definition-window-class-found
+TabCustomers	Customers.Areas	Regions	RibbonNav	DefManagerWin:Areas	a-definition-window-class-found
+TabCustomers	Customers.AssignTargets	Assign customer targets	RibbonNav	DefManagerWin:PartyTargets	a-definition-window-class-found
+TabCustomers	Customers.TargetsReport	Customer targets report	RibbonNav	TargetsRptWin	a-window-class-found
+TabCustomers	Customers.SearchCustomers	Search customers	RibbonNav	PartySearchWin	a-window-class-found
+TabCustomers	Customers.CustomerDue	Customer due	RibbonNav	-	b-routed-target-needs-resolution
+TabCustomers	Customers.LinkPayments	Link customer payments	RibbonNav	-	b-routed-target-needs-resolution
+TabCustomers	Customers.SearchDues	Search dues	RibbonNav	CustomerDueWin	a-window-class-found
+TabCustomers	CRM.Leads	CRM leads	RibbonNav	CrmLeadWin	a-window-class-found
+TabCustomers	CRM.Pipeline	CRM pipeline	RibbonNav	CrmPipelineWin	a-window-class-found
+TabCustomers	CRM.Opportunities	CRM opportunities	RibbonNav	CrmOppWin	a-window-class-found
+TabCustomers	CRM.Activities	CRM activities	RibbonNav	CrmActivitiesWin	a-window-class-found
+TabCustomers	CRM.Campaigns	CRM campaigns	RibbonNav	CrmCampaignWin	a-window-class-found
+TabCustomers	Reports.CrmFunnel	CRM funnel	RptNav	CrmFunnelWin	a-window-class-found
+TabCustomers	Customers.CustomerBalance	Customer balances	RptNav	-	b-routed-target-needs-resolution
+TabCustomers	Customers.BalanceAccounts	Settle customer accounts	RibbonNav	PayRecWin	a-window-class-found
+TabCustomers	Customers.EditCustomers	Edit customers	RibbonNav	PartyManagerWin	a-window-class-found
+TabCustomers	Customers.CustomerGroups	Customer groups	RibbonNav	GroupManagerWin	a-window-class-found
+TabCustomers	Customers.CustomerReports	Customer reports	RibbonNav	CustBalWin	a-window-class-found
+TabSalesRep	SalesRep.SalesRepCard	Sales rep card	RptNav	-	b-routed-target-needs-resolution
+TabSalesRep	SalesRep.SalesRepGroups	Sales rep groups	RibbonNav	GroupManagerWin	a-window-class-found
+TabSalesRep	SalesRep.AssignSalesRepTargets	Assign sales rep targets	RibbonNav	DefManagerWin:RepTargets	a-definition-window-class-found
+TabSalesRep	SalesRep.SalesRepTargetsReport	Sales rep targets report	RibbonNav	TargetsRptWin	a-window-class-found
+TabSalesRep	SalesRep.Commissions	Sales commissions	RibbonNav	CommWin	a-window-class-found
+TabSalesRep	SalesRep.Contracts	Sales contracts	RibbonNav	ContractWin	a-window-class-found
+TabSalesRep	SalesRep.SearchCustomers	Search customers	RibbonNav	PartySearchWin	a-window-class-found
+TabSalesRep	SalesRep.SalesRepMovement	Sales rep movement	RibbonNav	RepMovementWin	a-window-class-found
+TabSalesRep	SalesRep.SalesRepCollections	Sales rep collections	RibbonNav	RepCollectionsWin	a-window-class-found
+TabSalesRep	SalesRep.HandheldDevices	Handheld device cards	RibbonNav	DefManagerWin:Devices	a-definition-window-class-found
+TabSalesRep	SalesRep.DeviceRoutes	Handheld device routes	RibbonNav	DefManagerWin:DeviceRoutes	a-definition-window-class-found
+TabManufacturing	Manufacturing.ManufacturingModels	Manufacturing templates	RptNav	BomWin	a-window-class-found
+TabManufacturing	Manufacturing.ManufacturingProcess	Manufacturing operation	RptNav	-	b-routed-target-needs-resolution
+TabManufacturing	Manufacturing.Planning	Production planning	RptNav	MfgPlanWin	a-window-class-found
+TabManufacturing	Manufacturing.ManufacturingFeasibility	Manufacturing capability	RibbonNav	MfgFeasibilityWin	a-window-class-found
+TabManufacturing	Manufacturing.SearchManufacturing	Search manufacturing	RibbonNav	MfgListWin	a-window-class-found
+TabManufacturing	Manufacturing.WorkCenters	Work centers	RibbonNav	WcWin	a-window-class-found
+TabManufacturing	Manufacturing.JobCards	Job cards	RibbonNav	JobCardWin	a-window-class-found
+TabManufacturing	Manufacturing.ManufacturingCostVariance	Finished goods cost variance	RibbonNav	MfgVarianceWin	a-window-class-found
+TabManufacturing	Manufacturing.RawMaterialCostVariance	Raw material cost variance	RibbonNav	MfgVarianceWin	a-window-class-found
+TabManufacturing	Manufacturing.AdditionalCostVariance	Overhead cost variance	RibbonNav	MfgVarianceWin	a-window-class-found
+TabManufacturing	Manufacturing.ManufacturedMaterialCostVariance	Finished goods overhead variance	RibbonNav	MfgVarianceWin	a-window-class-found
+TabManufacturing	Manufacturing.ManufacturedMaterialCosts	Manufactured materials costs	RibbonNav	MfgCostsWin	a-window-class-found
+TabManufacturing	Manufacturing.RepostManufacturing	Repost manufacturing operations	RibbonNav	RepostWin	a-window-class-found
+TabManufacturing	Manufacturing.OperationsReport	Operations report	RibbonNav	MfgOpsRptWin	a-window-class-found
+TabHR	HR.Employees	Employees	RibbonNav	HrEmployeeWin	a-window-class-found
+TabHR	HR.Departments	Departments	RibbonNav	HrDeptWin	a-window-class-found
+TabHR	HR.Designations	Designations	RibbonNav	HrDesigWin	a-window-class-found
+TabHR	HR.Attendance	Attendance	RibbonNav	HrAttendanceWin	a-window-class-found
+TabHR	HR.Leave	Leave	RibbonNav	HrLeaveWin	a-window-class-found
+TabHR	HR.Structures	Salary structures	RibbonNav	HrStructureWin	a-window-class-found
+TabHR	HR.Payroll	Payroll runs	RibbonNav	HrPayrollWin	a-window-class-found
+TabHR	HR.PayrollSummary	Payroll summary	RibbonNav	HrPayrollSummaryWin	a-window-class-found
+TabHR	HR.PayslipReport	Payslip	RibbonNav	HrPayslipWin	a-window-class-found
+TabHR	HR.AttendanceSummary	Attendance summary	RibbonNav	HrAttendanceSummaryWin	a-window-class-found
+TabHR	HR.LeaveBalances	Leave balances	RibbonNav	HrLeaveBalanceWin	a-window-class-found
+TabBanks	Banks.DefineBanks	Define banks	RptNav	-	b-routed-target-needs-resolution
+TabBanks	Banks.BankEstimate	Estimated bank statement	RibbonNav	BankEstimateWin	a-window-class-found
+TabBanks	Banks.BankReconciliation	Bank reconciliation	RibbonNav	BankRecWin	a-window-class-found
+TabBanks	Banks.BankBalances	Bank balances	RibbonNav	BankBalancesWin	a-window-class-found
+TabReports	Accounts.TrialBalance	Trial balance	RptNav	-	b-routed-target-needs-resolution
+TabReports	Reports.AccountStatement	Account statement	RptNav	AccStmtWin	a-window-class-found
+TabReports	Accounts.GeneralJournal	General journal	RptNav	-	b-routed-target-needs-resolution
+TabReports	Reports.CustomerAging	Customer aging	RptNav	CustAgingWin	a-window-class-found
+TabReports	Reports.SupplierAging	Supplier aging	RptNav	SupAgingWin	a-window-class-found
+TabReports	Reports.CurrencyBalances	Currency balances	RptNav	CurrencyBalWin	a-window-class-found
+TabReports	Reports.StockBalances	Stock balances	RptNav	-	b-routed-target-needs-resolution
+TabReports	Reports.MaterialMoves	Material movements	RptNav	-	b-routed-target-needs-resolution
+TabReports	Reports.StockAdjustment	Stock movements	RptNav	StkAdjRptWin	a-window-class-found
+TabReports	Reports.ItemProfitability	Item profitability	RptNav	-	b-routed-target-needs-resolution
+TabReports	Customers.CustomerBalance	Customer balances	RptNav	-	b-routed-target-needs-resolution
+TabReports	Reports.SupplierBalances	Supplier balances	RptNav	SupBalWin	a-window-class-found
+TabReports	Reports.SalesInvoiceList	Sales invoices	RptNav	SalListWin	a-window-class-found
+TabReports	Reports.PurchaseInvoiceList	Purchase invoices	RptNav	PurListWin	a-window-class-found
+TabReports	Reports.GoodsReceivedNotInvoiced	Goods received not invoiced	RptNav	GrniWin	a-window-class-found
+TabReports	Reports.SalesChainExceptions	Sales chain exceptions	RptNav	SalExceptWin	a-window-class-found
+TabReports	Reports.SupplierStatement	Supplier statement	RptNav	SupStatementWin	a-window-class-found
+TabReports	Reports.NewCustomers	New customers	RptNav	NewCustWin	a-window-class-found
+TabReports	Reports.SalesByPeriod	Sales by period	RptNav	SalPeriodWin	a-window-class-found
+TabReports	Reports.SalesByCustomer	Sales by customer	RptNav	SalByCustWin	a-window-class-found
+TabReports	Reports.SalesByWarehouse	Sales by warehouse	RptNav	SalByWhWin	a-window-class-found
+TabReports	Reports.SalesReturns	Sales returns	RptNav	SalReturnsWin	a-window-class-found
+TabReports	Reports.ContractFulfillment	Contract fulfillment	RptNav	ContractFulWin	a-window-class-found
+TabReports	Reports.SerialMovement	Serial movement	RptNav	SerialMoveWin	a-window-class-found
+TabReports	Reports.Statistics	Statistics	RptNav	TrialBalanceWin	a-window-class-found
+TabReports	Reports.CustomReports	Custom reports	RibbonNav	-	b-routed-target-needs-resolution
+TabReports	Reports.CustomizeReports	Customize reports	RibbonNav	CustomReportsWin	a-window-class-found
+TabTools	Tools.Home	Tools Center	RibbonNav	ToolsWin	a-window-class-found
+TabTools	Tools.Calculator	Calculator	RibbonNav	CalculatorWin	a-window-class-found
+TabTools	Tools.Keyboard	Keyboard	RibbonNav	(action)	b-routed-command-not-window
+TabTools	Tools.Options	Options	MWin-case	(named/key case)	b-routed-target-needs-resolution
+TabTools	Tools.MaintenanceWizard	Maintenance wizard	RibbonNav	MaintenanceWin	a-window-class-found
+TabTools	Tools.Backup	Backup	MainShVM-system	-	b-routed-target-needs-resolution
+TabTools	Tools.Arabic	Arabic	RibbonNav	(action)	b-routed-command-not-window
+TabTools	Tools.English	English	RibbonNav	(action)	b-routed-command-not-window
+TabTools	Tools.French	Français	RibbonNav	(action)	b-routed-command-not-window
+TabTools	Tools.Turkish	Türkçe	RibbonNav	(action)	b-routed-command-not-window
+TabTools	Tools.ChangePassword	Change password	RibbonNav	ChangePasswordWin	a-window-class-found
+TabTools	Tools.ActivityLog	Activity log	RibbonNav	ActivityLogWin	a-window-class-found
+TabTools	Tools.Addons	Program add-ons	RibbonNav	AddonsWin	a-window-class-found
+TabTools	OtherTools.Rotation	Rollover	RibbonNav	RolloverWin	a-window-class-found
+TabTools	OtherTools.PeriodClose	Period close	RibbonNav	PeriodCloseWin	a-window-class-found
+TabTools	OtherTools.Permissions	Permissions	RibbonNav	PrmWin	a-window-class-found
+TabTools	OtherTools.PermissionTemplates	Permission templates	RibbonNav	PermTplWin	a-window-class-found
+TabTools	OtherTools.CustomFields	Custom fields	RibbonNav	DefManagerWin:CustomFields	a-definition-window-class-found
+TabTools	RestoreCompany.Restore	Restore company	RibbonNav	RestoreCoWin	a-window-class-found
+TabTools	OtherTools.UnitsOfMeasure	Define units of measure	RibbonNav	DefManagerWin:UnitsOfMeasure	a-definition-window-class-found
+TabTools	OtherTools.PaymentMethods	Define payment methods	RibbonNav	DefManagerWin:PaymentMethods	a-definition-window-class-found
+TabTools	OtherTools.MaterialSpecs	Define material specs	RibbonNav	DefManagerWin:MaterialSpecs	a-definition-window-class-found
+TabTools	OtherTools.DriverCard	Driver card	RibbonNav	DefManagerWin:Drivers	a-definition-window-class-found
+TabTools	OtherTools.DeliveryPrices	Delivery prices	RibbonNav	DefManagerWin:DeliveryPrices	a-definition-window-class-found
+TabTools	OtherTools.PickupRequests	Receipt requests	RibbonNav	-	b-routed-target-needs-resolution
+TabTools	OtherTools.SearchDelivery	Search delivery	RibbonNav	-	b-routed-target-needs-resolution
+TabTools	OtherTools.CloseDriverCash	Close driver cash	RibbonNav	DeliveryDeskWin	a-window-class-found
+TabView	View.ChartOfAccounts	Account tree	RibbonNav	(action)	b-routed-command-not-window
+TabView	View.MaterialTree	Material tree	RibbonNav	(action)	b-routed-command-not-window
+TabView	View.ManufacturingTree	Manufacturing tree	RibbonNav	MfgListWin	a-window-class-found
+TabView	View.CostCenterTree	Cost center tree	RibbonNav	CcListWin	a-window-class-found
+TabView	View.InfoWindow	Info window	RibbonNav	(action)	b-routed-command-not-window
+TabExit	Exit.ScreenSaver	Lock screen	RibbonNav	(action)	b-routed-command-not-window
+TabExit	Exit.SwitchCompany	Switch company	RibbonNav	ComWin	a-window-class-found
+TabExit	Exit.Title	Exit	RibbonNav	(action)	b-routed-command-not-window
+TabExit	Exit.ExitAndShutdown	Exit and shutdown	MainShVM-system	-	b-routed-target-needs-resolution
+TabHelp	Help.CheckUpdates	Check for updates	RibbonNav	UpdatesWin	a-window-class-found
+TabHelp	Help.UpdateFromFile	Update from file	RibbonNav	UpdatesWin	a-window-class-found
+TabHelp	Help.Instructions	Help documentation	RibbonNav	HelpWin	a-window-class-found
+TabHelp	Help.TechnicalSupport	Technical support	RibbonNav	SupportWin	a-window-class-found
+TabHelp	Help.Suggestions	Feedback	RibbonNav	SupportWin	a-window-class-found
+TabHelp	Help.RenewLicense	Renew license	RibbonNav	LicenseWin	a-window-class-found
+TabHelp	Help.About	About	MainShVM-system	-	b-routed-target-needs-resolution

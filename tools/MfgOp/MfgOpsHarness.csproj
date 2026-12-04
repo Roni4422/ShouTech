@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Manufacturing operations harness (migration 147): drives the
+       real staged chain (BOM routing -> Confirm generates job cards
+       -> start/record time/complete -> Issue -> Finish values
+       finished goods including operation cost -> Close) plus the
+       refusal paths (MFG-1007/1008/1009/1010) and staged cancel
+       reversing MFG-OPER GL, against a SchemaMigrator-built SQLite
+       database. On Linux the WindowsDesktop framework entry is
+       stripped from the generated runtimeconfig before execution. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MfgOpsHarness</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShouTech.ERP.csproj" />
+  </ItemGroup>
+
+</Project>

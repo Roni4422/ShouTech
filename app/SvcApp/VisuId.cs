@@ -1,0 +1,1526 @@
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Controls.Ribbon;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shell;
+using ShouTech.App.Configuration;
+using ShouTech.App.Views;
+
+using ShouTech.Domain;
+namespace ShouTech.App.Services
+{
+    /// <summary>
+    /// Central ShouTech ERP visual identity and window manager.
+    ///
+    /// Normal ShouTech windows:
+    ///
+    ///     InitializeComponent();
+    ///     VisuId.ApplyWindow(this);
+    ///
+    /// Visual definitions are stored centrally in:
+    ///
+    ///     Themes/VisuId.xaml
+    ///
+    /// This class contains centralized:
+    /// - visual identity loading
+    /// - window styling
+    /// - rendering behavior
+    /// - WindowChrome behavior
+    /// - accent management
+    /// - common window commands
+    ///
+    /// IMPORTANT:
+    /// RibbonWindow instances such as MWin are treated as
+    /// application shells. Their own visual tree is preserved.
+    /// VisuWindowStyle must never replace the MWin visual tree.
+    /// </summary>
+    public sealed class VisuId
+    {
+        private const string VisuIdUri =
+            "pack://application:,,,/Themes/VisuId.xaml";
+
+        /// <summary>CompactMode density: central sizes shrink when
+        /// the user enables compact mode in Options.</summary>
+        private static double DensityFactor => UsrPref.Load().CompactMode ? 0.88 : 1.0;
+
+        /// <summary>
+        /// Owner type scale (2026-12-02): app content at 11, titles
+        /// at 13. Code-built windows ask for a size by role: content
+        /// requests resolve to ContentFontSize, heading requests to
+        /// TitleFontSize. The POS touch surface keeps its readable
+        /// touch sizing as the named exception.
+        /// </summary>
+        public static double ResolveFontSize(double fallback)
+        {
+            if (IsPosTouchCaller())
+                return fallback * DensityFactor;
+            return ResolveMetric(fallback >= 15 ? "TitleFontSize" : "ContentFontSize",
+                fallback >= 15 ? 13 : 11);
+        }
+
+        private static bool IsPosTouchCaller()
+        {
+            var frames = new System.Diagnostics.StackTrace().GetFrames();
+            if (frames is null)
+                return false;
+            foreach (var frame in frames)
+            {
+                var name = frame.GetMethod()?.DeclaringType?.Name;
+                if (name is "PosWin" or "PosCheckoutWin")
+                    return true;
+            }
+            return false;
+        }
+
+        public static FontFamily ResolveFontFamily(string key, string fallback) =>
+            System.Windows.Application.Current?.TryFindResource(key) as FontFamily
+            ?? new FontFamily(fallback);
+
+        public static Brush ResolveBrushResource(string key, string fallbackHex) =>
+            System.Windows.Application.Current?.TryFindResource(key) as Brush
+            ?? new SolidColorBrush((Color)ColorConverter.ConvertFromString(fallbackHex));
+
+        // ============================================================
+        // PROPORTION STANDARD (docs/WINDOW_PROPORTIONS.md)
+        // Code-built windows read every size from these accessors so a
+        // size lives in exactly one place: the tokens in
+        // Themes/VisuId.xaml. Never hardcode a control height, a button
+        // width, or a field width in a window again.
+        // ============================================================
+
+        /// <summary>Resolves a Double size token from the central theme.</summary>
+        public static double ResolveMetric(string key, double fallback) =>
+            (System.Windows.Application.Current?.TryFindResource(key) is double configured
+                ? configured
+                : fallback) * DensityFactor;
+
+        /// <summary>Standard height for buttons and chrome controls (32).</summary>
+        public static double ControlHeight => ResolveMetric("ControlHeight", 32);
+
+        /// <summary>Standard height for single-line input fields in every window (22).</summary>
+        public static double FieldHeight => ResolveMetric("FieldHeight", 22);
+
+        /// <summary>App content font size (11).</summary>
+        public static double ContentFontSize => ResolveMetric("ContentFontSize", 11);
+
+        /// <summary>Title/heading font size (13).</summary>
+        public static double TitleFontSize => ResolveMetric("TitleFontSize", 13);
+
+        /// <summary>Form field and label font size (11).</summary>
+        public static double FieldFontSize => ResolveMetric("FieldFontSize", 11);
+
+        /// <summary>MWin shell base font size (11).</summary>
+        public static double StartupShellFontSize => ResolveMetric("StartupShellFontSize", 11);
+
+        /// <summary>MWin shell title font size (13).</summary>
+        public static double StartupShellTitleFontSize => ResolveMetric("StartupShellTitleFontSize", 13);
+
+        /// <summary>ComWin/LogWin dialog base font size (13).</summary>
+        public static double StartupDialogFontSize => ResolveMetric("StartupDialogFontSize", 13);
+
+        /// <summary>ComWin/LogWin dialog title font size (16).</summary>
+        public static double StartupDialogTitleFontSize => ResolveMetric("StartupDialogTitleFontSize", 16);
+
+        /// <summary>Standard startup-window input height (32).</summary>
+        public static double StartupFieldHeight => ResolveMetric("StartupFieldHeight", 32);
+
+        /// <summary>Standard minimum width of a command-bar button (88).</summary>
+        public static double ButtonMinWidth => ResolveMetric("ButtonMinWidth", 88);
+
+        /// <summary>Minimum width of the primary action (Save/Post/OK) (100).</summary>
+        public static double PrimaryButtonMinWidth => ResolveMetric("PrimaryButtonMinWidth", 100);
+
+        /// <summary>Width of the side-label column in every form grid (108).</summary>
+        public static double FormLabelWidth => ResolveMetric("FormLabelWidth", 108);
+
+        /// <summary>Non-grid field width classes (filter bars, search boxes).</summary>
+        public static double FieldWidthTiny => ResolveMetric("FieldWidthTiny", 56);
+        public static double FieldWidthShort => ResolveMetric("FieldWidthShort", 84);
+        public static double FieldWidthMedium => ResolveMetric("FieldWidthMedium", 128);
+        public static double FieldWidthLong => ResolveMetric("FieldWidthLong", 176);
+        public static double FieldWidthWide => ResolveMetric("FieldWidthWide", 288);
+
+        /// <summary>Standard height of a multi-line (notes/address) field (36).</summary>
+        public static double MultilineFieldHeight => ResolveMetric("MultilineFieldHeight", 36);
+
+        private string _accentKey = "slate";
+
+        // ============================================================
+        // ACCENT PALETTES
+        // ============================================================
+
+        private static readonly Dictionary<string, AccentPalette> Palettes =
+            new(StringComparer.OrdinalIgnoreCase)
+            {
+                ["slate"] =
+                    new(
+                        "#51708E",
+                        "#3D576E",
+                        "#E8EEF3",
+                        "#D3DEE8",
+                        "Blue Gray"),
+
+                ["win11"] =
+                    new(
+                        "#0067C0",
+                        "#005A9E",
+                        "#E5F1FB",
+                        "#D6EBF9",
+                        "Windows 11"),
+
+                ["gray"] =
+                    new(
+                        "#607D8B",
+                        "#455A64",
+                        "#ECEFF1",
+                        "#CFD8DC",
+                        "Gray"),
+
+                ["blue"] =
+                    new(
+                        "#3498DB",
+                        "#21618C",
+                        "#D6EAF8",
+                        "#AED6F1",
+                        "Blue"),
+
+                ["green"] =
+                    new(
+                        "#27AE60",
+                        "#1E8449",
+                        "#D5F5E3",
+                        "#A9DFBF",
+                        "Green"),
+
+                ["red"] =
+                    new(
+                        "#E74C3C",
+                        "#B03A2E",
+                        "#FADBD8",
+                        "#F5B7B1",
+                        "Red"),
+
+                ["purple"] =
+                    new(
+                        "#8E44AD",
+                        "#6C3483",
+                        "#E8DAEF",
+                        "#D2B4DE",
+                        "Purple"),
+
+                ["teal"] =
+                    new(
+                        "#16A085",
+                        "#117864",
+                        "#D1F2EB",
+                        "#A3E4D7",
+                        "Teal"),
+
+                ["amber"] =
+                    new(
+                        "#F39C12",
+                        "#B9770E",
+                        "#FCF3CF",
+                        "#F9E79F",
+                        "Amber"),
+
+                ["orange"] =
+                    new(
+                        "#E67E22",
+                        "#D35400",
+                        "#F5E6D3",
+                        "#F5D5B8",
+                        "Orange"),
+
+                ["pink"] =
+                    new(
+                        "#E91E63",
+                        "#AD1457",
+                        "#FCE4EC",
+                        "#F8BBD0",
+                        "Pink")
+            };
+
+        // ============================================================
+        // EVENTS
+        // ============================================================
+
+        public event EventHandler<string>? AccentChanged;
+
+        // ============================================================
+        // PUBLIC ACCENT INFORMATION
+        // ============================================================
+
+        public static IReadOnlyList<AccentInfo> AvailableAccents =>
+            Palettes
+                .Select(x => new AccentInfo
+                {
+                    Key = x.Key,
+                    Display = x.Value.Display,
+                    Primary = x.Value.Primary
+                })
+                .ToList();
+
+        public string GetCurrentAccent()
+        {
+            return _accentKey;
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+
+        /// <summary>
+        /// Loads the central visual identity and restores
+        /// the saved accent.
+        /// </summary>
+        public void Initialize()
+        {
+            LoadVisuId();
+            ApplySavedAccent();
+            RegisterGlobalWindowCoverage();
+        }
+
+        // ============================================================
+        // GLOBAL WINDOW COVERAGE (new look, full windows)
+        //
+        // BaseWin windows and constructor-ApplyWindow windows are
+        // covered at construction. Plain "new Window" dialogs are
+        // covered here: one class handler applies the same central
+        // window treatment at Loaded, so no window family keeps a
+        // pre-refresh chrome. Transparent windows (splash, toasts)
+        // and the RibbonWindow shell are skipped: the splash keeps
+        // its transparent form on central tokens, and MWin keeps
+        // its own shell template on central shell tokens.
+        // ============================================================
+
+        private static bool _globalWindowCoverageRegistered;
+
+        private static void RegisterGlobalWindowCoverage()
+        {
+            if (_globalWindowCoverageRegistered)
+                return;
+            _globalWindowCoverageRegistered = true;
+            EventManager.RegisterClassHandler(
+                typeof(Window),
+                FrameworkElement.LoadedEvent,
+                new RoutedEventHandler(OnAnyWindowLoaded),
+                handledEventsToo: true);
+        }
+
+        private static void OnAnyWindowLoaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Window window)
+                return;
+            try
+            {
+                if (window is RibbonWindow || window.AllowsTransparency)
+                    return;
+                lock (WindowBehaviorLock)
+                {
+                    if (AttachedWindows.Contains(window))
+                        return;
+                }
+                ApplyWindow(window);
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, ex, "VisuId.OnAnyWindowLoaded");
+                // Coverage must never prevent a window from opening.
+            }
+        }
+
+        /// <summary>
+        /// Loads Themes/VisuId.xaml as the central application
+        /// visual identity dictionary.
+        ///
+        /// Existing visual identity dictionaries are removed first.
+        /// </summary>
+        public static void LoadVisuId()
+        {
+            var app = System.Windows.Application.Current;
+
+            if (app == null)
+                return;
+
+            var merged = app.Resources.MergedDictionaries;
+
+            ResourceDictionary? current = null;
+
+            foreach (var dictionary in merged)
+            {
+                if (dictionary.Contains("ThemeName"))
+                {
+                    current = dictionary;
+                    break;
+                }
+            }
+
+            if (current != null)
+                merged.Remove(current);
+
+            merged.Insert(
+                0,
+                CreateVisuIdDictionary());
+        }
+
+        /// <summary>
+        /// Creates the central visual identity resource dictionary.
+        /// </summary>
+        private static ResourceDictionary CreateVisuIdDictionary()
+        {
+            return new ResourceDictionary
+            {
+                Source = new Uri(
+                    VisuIdUri,
+                    UriKind.Absolute)
+            };
+        }
+
+        // ============================================================
+        // CENTRAL WINDOW ENTRY POINT
+        // ============================================================
+
+        /// <summary>
+        /// Applies the centralized ShouTech visual identity
+        /// and common window behavior.
+        ///
+        /// Normal window example:
+        ///
+        ///     public DatWin()
+        ///     {
+        ///         InitializeComponent();
+        ///         VisuId.ApplyWindow(this);
+        ///     }
+        ///
+        /// RibbonWindow instances such as MWin are handled
+        /// differently so their application shell is preserved.
+        /// </summary>
+        public static void ApplyWindow(Window window)
+		{
+			ArgumentNullException.ThrowIfNull(window);
+
+			EnsureVisualIdentityLoaded();
+
+			// Windows 11 DWM chrome (rounded corners + Mica), best effort.
+			Win11Chrome.Apply(window);
+
+			// Every child window inherits the main application language direction.
+			LangDirSv.ApplyToWindow(window, ShellContext.LanguageCode);
+
+			ApplyWindowStyle(window);
+			ApplyWindowRendering(window);
+			ApplyWindowChrome(window);
+			AttachWindowBehavior(window);
+
+			// Re-apply direction AFTER the style/template is applied so the
+			// inherited FlowDirection reaches the chrome's visual tree.
+			// (The chrome template must NOT pin FlowDirection locally — see
+			//  VisuId.xaml — otherwise this call cannot fix the title bar.)
+			LangDirSv.ApplyToWindow(window, ShellContext.LanguageCode);
+
+			// Confirm again once the visual tree is built, to cover
+			// the case where the user changes language after opening.
+			window.Dispatcher.BeginInvoke(
+				System.Windows.Threading.DispatcherPriority.Loaded,
+				new Action(() =>
+				{
+					try
+					{
+						LangDirSv.ApplyToWindow(window, ShellContext.LanguageCode);
+						ApplyTextAlignment(window);
+					}
+					catch (Exception exL278) {
+						AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL278, "VisuId.ApplyWindow"); }
+				}));
+		}
+
+        // ============================================================
+        // VISUAL IDENTITY LOADING
+        // ============================================================
+
+        private static void EnsureVisualIdentityLoaded()
+        {
+            var app = System.Windows.Application.Current;
+
+            if (app == null)
+                return;
+
+            bool exists =
+                app.Resources.MergedDictionaries
+                    .Any(x => x.Contains("ThemeName"));
+
+            if (exists)
+                return;
+
+            app.Resources.MergedDictionaries.Insert(
+                0,
+                CreateVisuIdDictionary());
+        }
+
+        // ============================================================
+        // CENTRAL WINDOW STYLE
+        // ============================================================
+
+        private static void ApplyWindowStyle(Window window)
+        {
+            /*
+             * IMPORTANT:
+             *
+             * MWin is a RibbonWindow and owns the complete
+             * application shell:
+             *
+             * - title bar
+             * - menu
+             * - toolbar
+             * - ribbon
+             * - content
+             * - status bar
+             *
+             * Applying VisuWindowStyle to it would replace its
+             * ControlTemplate and therefore replace its entire
+             * visual tree.
+             *
+             * Therefore RibbonWindow instances receive only the
+             * central visual properties and keep their own template.
+             */
+
+            if (window is RibbonWindow)
+            {
+                ApplyShellVisualProperties(window);
+                return;
+            }
+
+            /*
+             * Normal ShouTech windows receive the complete
+             * centralized VisuWindowStyle. A window-local Style
+             * (set in XAML or code, e.g. ComWin/LogWin) is
+             * respected; every other window — implicit style or
+             * none — takes the central template so the whole
+             * program shares one window chrome.
+             */
+
+            var styleSource = DependencyPropertyHelper.GetValueSource(
+                window, FrameworkElement.StyleProperty);
+            if (styleSource.BaseValueSource != BaseValueSource.Local &&
+                window.TryFindResource("VisuWindowStyle") is Style)
+            {
+                window.SetResourceReference(
+                    FrameworkElement.StyleProperty, "VisuWindowStyle");
+            }
+
+            ApplyShellVisualProperties(window);
+        }
+
+        // ============================================================
+        // CENTRAL BASIC VISUAL PROPERTIES
+        // ============================================================
+
+        private static void ApplyShellVisualProperties(Window window)
+        {
+            /*
+             * Central typography — governed by Options -> Font
+             * (OPTWIN_SECTIONS §3.1): the stored per-user family and
+             * size apply to EVERY window through this single point;
+             * the theme resources remain the fallback when no family
+             * is chosen. A preference-load failure degrades to the
+             * historic resource behaviour, never to a broken window.
+             */
+
+            string? prefFamily = null;
+            var prefSize = 0d;
+            try
+            {
+                var pref = UsrPref.Load();
+                prefFamily = pref.FontFamily;
+                prefSize = pref.FontSize;
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "VisuId.ApplyShellVisualProperties.Prefs");
+            }
+
+            if (!string.IsNullOrWhiteSpace(prefFamily))
+            {
+                window.FontFamily = new FontFamily(prefFamily);
+            }
+            else if (window.FontFamily == null)
+            {
+                window.FontFamily =
+                    FindResource(
+                        window,
+                        "ApplicationFontFamily",
+                        new FontFamily("Segoe UI"));
+            }
+
+            // The historic stored default (13) predates the owner's
+            // 11pt content scale: treat it as "no explicit choice"
+            // and use the token; a size the user actually picked in
+            // Options (any other stored value) still governs.
+            // ComWin/LogWin/MWin name the startup token explicitly;
+            // it carries the same 11pt base size.
+            if (IsStartupDialogWindow(window))
+            {
+                window.FontSize =
+                    FindResource(
+                        window,
+                        "StartupDialogFontSize",
+                        13d);
+            }
+            else if (prefSize > 0 && Math.Abs(prefSize - 13d) > 0.01)
+            {
+                window.FontSize = prefSize;
+            }
+            else if (IsStartupShellWindow(window))
+            {
+                window.FontSize =
+                    FindResource(
+                        window,
+                        "StartupShellFontSize",
+                        11d);
+            }
+            else
+            {
+                window.FontSize =
+                    FindResource(
+                        window,
+                        "ApplicationFontSize",
+                        11d);
+            }
+
+            /*
+             * Do not overwrite explicitly assigned
+             * window background/foreground values.
+             */
+
+            HookCompactFields(window);
+
+            if (window.Background == null)
+            {
+                window.Background =
+                    FindResource(
+                        window,
+                        "BackgroundBrush",
+                        Brushes.White);
+            }
+
+            if (window.Foreground == null)
+            {
+                window.Foreground =
+                    FindResource(
+                        window,
+                        "TextPrimary",
+                        Brushes.Black);
+            }
+        }
+
+        // ============================================================
+        // CENTRAL COMPACT FIELDS (non-BaseWin windows)
+        // ============================================================
+
+        /// <summary>
+        /// Startup-chain windows (LogWin, StpWiz, ComWin, Lang) do
+        /// not derive from BaseWin, so BaseWin's compact-field pass
+        /// never reaches their window-local field styles. This pass
+        /// applies the same contract centrally at Loaded: FieldHeight
+        /// (MultilineFieldHeight for multi-line fields), FieldFontSize
+        /// and tight inside padding on every input outside a
+        /// DataGrid. BaseWin windows already ran the identical pass;
+        /// re-applying it is idempotent. The POS touch surface is
+        /// the named exception.
+        /// </summary>
+        private static readonly HashSet<Window> CompactFieldHookedWindows = new();
+
+        private static void HookCompactFields(Window window)
+        {
+            var name = window.GetType().Name;
+            if (name is "PosWin" or "PosCheckoutWin")
+                return;
+            if (window.IsLoaded)
+            {
+                ApplyCompactFields(window);
+                return;
+            }
+            lock (CompactFieldHookedWindows)
+            {
+                if (!CompactFieldHookedWindows.Add(window))
+                    return;
+            }
+            RoutedEventHandler? handler = null;
+            handler = (_, _) =>
+            {
+                window.Loaded -= handler;
+                lock (CompactFieldHookedWindows)
+                {
+                    CompactFieldHookedWindows.Remove(window);
+                }
+                ApplyCompactFields(window);
+            };
+            window.Loaded += handler;
+        }
+
+        private static bool IsStartupDialogWindow(Window window) =>
+            window.GetType().Name is "ComWin" or "LogWin" or "Lang";
+
+        private static bool IsStartupShellWindow(Window window) =>
+            window.GetType().Name is "ComWin" or "LogWin" or "MWin";
+
+        private static void ApplyCompactFields(Window window)
+        {
+            var startupFields = IsStartupDialogWindow(window);
+            var pending = new Stack<(DependencyObject Node, bool InsideDataGrid)>();
+            pending.Push((window, false));
+            while (pending.Count > 0)
+            {
+                var (current, insideDataGrid) = pending.Pop();
+                var childInsideDataGrid = insideDataGrid || current is DataGrid;
+                if (!insideDataGrid &&
+                    current is FrameworkElement element &&
+                    element.TemplatedParent == null &&
+                    element is TextBox or ComboBox or DatePicker or PasswordBox)
+                {
+                    element.ClearValue(FrameworkElement.MinHeightProperty);
+                    element.ClearValue(FrameworkElement.MaxHeightProperty);
+                    var multiline = element is TextBox textBox && textBox.AcceptsReturn;
+                    element.SetResourceReference(FrameworkElement.HeightProperty,
+                        startupFields
+                            ? multiline ? "StartupMultilineFieldHeight" : "StartupFieldHeight"
+                            : multiline ? "MultilineFieldHeight" : "FieldHeight");
+                    var grandTotal = element.Style is not null &&
+                        ReferenceEquals(element.Style, window.TryFindResource("VisuGrandTotalStyle"));
+                    element.SetResourceReference(Control.FontSizeProperty,
+                        grandTotal ? "TitleFontSize" : startupFields ? "StartupDialogFontSize" : "FieldFontSize");
+                    if (element is Control control)
+                        control.Padding = startupFields
+                            ? element is DatePicker
+                                ? new Thickness(8, 0, 2, 0)
+                                : new Thickness(10, 2, 10, 2)
+                            : element is DatePicker
+                                ? new Thickness(3, 0, 1, 0)
+                                : new Thickness(3, 0, 3, 0);
+                }
+                var childCount = VisualTreeHelper.GetChildrenCount(current);
+                for (var i = childCount - 1; i >= 0; i--)
+                    pending.Push((VisualTreeHelper.GetChild(current, i), childInsideDataGrid));
+            }
+        }
+
+        // ============================================================
+        // CENTRAL TEXT ALIGNMENT
+        //
+        // Owner defect (2026-12-02): Arabic labels and field text did
+        // not consistently stick to the reading-start edge even
+        // though the central styles consume the LangDirSv alignment
+        // resources. The styles remain the contract for popups and
+        // templates; this pass makes the same contract hold on the
+        // live window tree by binding start alignment to the
+        // window's FlowDirection. The binding re-evaluates on a live
+        // language switch. Deliberate centered values, LTR-content
+        // fields, and numeric right alignment inside schedules are
+        // preserved; a local Left value in an RTL window is rebound
+        // because it is the direction/alignment conflict itself.
+        // ============================================================
+
+        private sealed class TextStartAlignmentConverter : IMultiValueConverter, IValueConverter
+        {
+            public static readonly TextStartAlignmentConverter Instance = new();
+
+            public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+            {
+                var windowFlow = values.Length > 0 && values[0] is FlowDirection wf
+                    ? wf : FlowDirection.LeftToRight;
+                var elementFlow = values.Length > 1 && values[1] is FlowDirection ef
+                    ? ef : windowFlow;
+
+                // If an element keeps LTR coordinates inside an RTL window,
+                // start-side visual alignment on screen is TextAlignment.Right.
+                // Otherwise WPF already mirrors Left to visual RIGHT under RTL.
+                return windowFlow == FlowDirection.RightToLeft && elementFlow == FlowDirection.LeftToRight
+                    ? TextAlignment.Right
+                    : TextAlignment.Left;
+            }
+
+            public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+                throw new NotSupportedException();
+
+            public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                TextAlignment.Left;
+
+            public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                throw new NotSupportedException();
+        }
+
+        private sealed class ContentStartAlignmentConverter : IMultiValueConverter, IValueConverter
+        {
+            public static readonly ContentStartAlignmentConverter Instance = new();
+
+            public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+            {
+                var windowFlow = values.Length > 0 && values[0] is FlowDirection wf
+                    ? wf : FlowDirection.LeftToRight;
+                var elementFlow = values.Length > 1 && values[1] is FlowDirection ef
+                    ? ef : windowFlow;
+
+                return windowFlow == FlowDirection.RightToLeft && elementFlow == FlowDirection.LeftToRight
+                    ? HorizontalAlignment.Right
+                    : HorizontalAlignment.Left;
+            }
+
+            public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+                throw new NotSupportedException();
+
+            public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                HorizontalAlignment.Left;
+
+            public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                throw new NotSupportedException();
+        }
+
+        public static void ApplyTextAlignment(Window window)
+        {
+            ArgumentNullException.ThrowIfNull(window);
+
+            // Traverse BOTH trees: the visual tree alone misses
+            // collapsed panels, not-yet-realized tab content and
+            // code-built logical children, which is how an RTL window
+            // kept LTR-aligned text in surfaces the pass never reached.
+            var visited = new HashSet<DependencyObject>();
+            var pending = new Stack<(DependencyObject Node, bool InsideDataGrid)>();
+            pending.Push((window, false));
+            while (pending.Count > 0)
+            {
+                var (current, insideDataGrid) = pending.Pop();
+                if (!visited.Add(current))
+                    continue;
+                var childInsideDataGrid = insideDataGrid || current is DataGrid;
+
+                if (current is FrameworkElement element &&
+                    (element.TemplatedParent == null ||
+                     (insideDataGrid && element is TextBlock or TextBox)))
+                {
+                    switch (element)
+                    {
+                        case TextBlock textBlock:
+                            BindStartTextAlignment(textBlock, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case TextBox textBox:
+                            BindStartTextAlignment(textBox, TextBox.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case PasswordBox passwordBox:
+                            BindStartContentAlignment(passwordBox, window, insideDataGrid);
+                            break;
+                        case ComboBox comboBox:
+                            BindStartContentAlignment(comboBox, window, insideDataGrid);
+                            BindStartTextAlignment(comboBox, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case DatePicker datePicker:
+                            BindStartContentAlignment(datePicker, window, insideDataGrid);
+                            break;
+                        case CheckBox checkBox:
+                            BindStartContentAlignment(checkBox, window, insideDataGrid);
+                            BindStartTextAlignment(checkBox, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case RadioButton radioButton:
+                            BindStartContentAlignment(radioButton, window, insideDataGrid);
+                            BindStartTextAlignment(radioButton, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case Label label:
+                            BindStartContentAlignment(label, window, insideDataGrid);
+                            break;
+                        case DataGridColumnHeader header:
+                            BindStartContentAlignment(header, window, insideDataGrid);
+                            BindStartTextAlignment(header, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case DataGridCell cell:
+                            BindStartTextAlignment(cell, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                        case ListBoxItem or ListViewItem or TreeViewItem or ComboBoxItem or MenuItem or TabItem or System.Windows.Controls.Primitives.StatusBarItem:
+                            StretchItemContent(element);
+                            BindStartTextAlignment(element, TextBlock.TextAlignmentProperty, window, insideDataGrid);
+                            break;
+                    }
+                }
+
+                foreach (var child in AlignmentChildren(current))
+                    pending.Push((child, childInsideDataGrid));
+            }
+        }
+
+        private static IEnumerable<DependencyObject> AlignmentChildren(DependencyObject current)
+        {
+            var seen = new HashSet<DependencyObject>();
+            if (current is Visual or System.Windows.Media.Media3D.Visual3D)
+            {
+                var childCount = VisualTreeHelper.GetChildrenCount(current);
+                for (var i = childCount - 1; i >= 0; i--)
+                {
+                    var child = VisualTreeHelper.GetChild(current, i);
+                    if (seen.Add(child))
+                        yield return child;
+                }
+            }
+
+            foreach (var child in LogicalTreeHelper.GetChildren(current))
+            {
+                if (child is DependencyObject dependencyObject && seen.Add(dependencyObject))
+                    yield return dependencyObject;
+            }
+        }
+
+        private static void BindStartTextAlignment(FrameworkElement element, DependencyProperty property, Window window, bool insideDataGrid)
+        {
+            if (!ShouldBindStartAlignment(element, property, window, insideDataGrid))
+                return;
+
+            var multi = new MultiBinding { Converter = TextStartAlignmentConverter.Instance };
+            multi.Bindings.Add(new Binding(nameof(FrameworkElement.FlowDirection)) { Source = window });
+            multi.Bindings.Add(new Binding(nameof(FrameworkElement.FlowDirection)) { Source = element });
+            element.SetBinding(property, multi);
+        }
+
+        private static void BindStartContentAlignment(FrameworkElement element, Window window, bool insideDataGrid)
+        {
+            if (!ShouldBindStartAlignment(element, Control.HorizontalContentAlignmentProperty, window, insideDataGrid))
+                return;
+
+            var multi = new MultiBinding { Converter = ContentStartAlignmentConverter.Instance };
+            multi.Bindings.Add(new Binding(nameof(FrameworkElement.FlowDirection)) { Source = window });
+            multi.Bindings.Add(new Binding(nameof(FrameworkElement.FlowDirection)) { Source = element });
+            element.SetBinding(Control.HorizontalContentAlignmentProperty, multi);
+        }
+
+        private static void StretchItemContent(FrameworkElement element)
+        {
+            var source = DependencyPropertyHelper.GetValueSource(
+                element, Control.HorizontalContentAlignmentProperty);
+            if (source.BaseValueSource != BaseValueSource.Local)
+                element.SetValue(Control.HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch);
+        }
+
+        private static bool ShouldBindStartAlignment(FrameworkElement element, DependencyProperty property, Window window, bool insideDataGrid)
+        {
+            if (string.Equals(window.GetType().Name, "CalcW", StringComparison.Ordinal))
+                return false;
+
+            if (element.Name is "WindowChromeTitleText" or "PART_WindowTitle")
+                return false;
+
+            if (LangDirSv.GetPreserveLtr(element))
+                return false;
+
+            var value = element.GetValue(property);
+            if (value is TextAlignment.Center or HorizontalAlignment.Center or HorizontalAlignment.Stretch)
+                return false;
+
+            // Direction-neutral numeric cells inside a DataGrid keep their
+            // centered/right schedule alignment via FlowAlign.LtrContent.
+            if (insideDataGrid && FlowAlign.GetLtrContent(element))
+                return false;
+
+            // Schedule numbers stay non-start-aligned in both directions.
+            if (insideDataGrid && value is TextAlignment.Right or HorizontalAlignment.Right)
+                return false;
+
+            var source = DependencyPropertyHelper.GetValueSource(element, property);
+            if (source.BaseValueSource == BaseValueSource.Local)
+            {
+                // Under RTL, a local Right value on an RTL-flowing element
+                // double-mirrors onto the visual LEFT edge, and a local Left
+                // value on an LTR-content element stays on the visual LEFT edge.
+                // Rebind both to reading-start (visual RIGHT in Arabic).
+                if (window.FlowDirection == FlowDirection.RightToLeft)
+                {
+                    return element.FlowDirection == FlowDirection.LeftToRight
+                        ? value is TextAlignment.Left or HorizontalAlignment.Left
+                        : value is TextAlignment.Right or HorizontalAlignment.Right;
+                }
+
+                return false;
+            }
+
+            if (window.FlowDirection != FlowDirection.RightToLeft &&
+                value is TextAlignment.Right or HorizontalAlignment.Right)
+                return false;
+
+            return true;
+        }
+
+        // ============================================================
+        // CENTRAL WINDOW RENDERING
+        // ============================================================
+
+        private static void ApplyWindowRendering(Window window)
+        {
+            window.UseLayoutRounding = true;
+            window.SnapsToDevicePixels = true;
+
+            RenderOptions.SetBitmapScalingMode(
+                window,
+                BitmapScalingMode.HighQuality);
+        }
+
+        // ============================================================
+        // CENTRAL WINDOW CHROME
+        // ============================================================
+
+        private static void ApplyWindowChrome(Window window)
+        {
+            /*
+             * MWin owns its own shell/chrome.
+             *
+             * Do not attach another WindowChrome to RibbonWindow.
+             *
+             * This prevents the central WindowChrome from fighting
+             * with MWin's existing title bar and shell layout.
+             */
+
+            if (window is RibbonWindow)
+                return;
+
+            /*
+             * Normal windows receive WindowChrome from
+             * VisuWindowStyle in VisuId.xaml.
+             */
+
+            var existingChrome =
+                WindowChrome.GetWindowChrome(window);
+
+            if (existingChrome != null)
+            {
+                existingChrome.UseAeroCaptionButtons = false;
+                return;
+            }
+
+            /*
+             * Fallback for a normal window which does not yet
+             * have WindowChrome from its central style.
+             */
+
+            var chrome = new WindowChrome
+            {
+                CaptionHeight =
+                    FindResource(
+                        window,
+                        "ChromeHeight",
+                        36d),
+
+                ResizeBorderThickness =
+                    FindResource(
+                        window,
+                        "ChromeResizeBorderThickness",
+                        new Thickness(6)),
+
+                CornerRadius =
+                    FindResource(
+                        window,
+                        "ChromeCornerRadius",
+                        new CornerRadius(8)),
+
+                GlassFrameThickness =
+                    new Thickness(0),
+
+                UseAeroCaptionButtons = false
+            };
+
+            WindowChrome.SetWindowChrome(
+                window,
+                chrome);
+        }
+
+        // ============================================================
+        // CENTRAL WINDOW BEHAVIOR
+        // ============================================================
+
+        private static readonly HashSet<Window> AttachedWindows = new();
+
+        private static readonly object WindowBehaviorLock = new();
+
+        private static void AttachWindowBehavior(Window window)
+        {
+            lock (WindowBehaviorLock)
+            {
+                if (AttachedWindows.Contains(window))
+                    return;
+
+                AttachedWindows.Add(window);
+            }
+
+            window.Closed += Window_Closed;
+            window.StateChanged += Window_StateChanged;
+            window.PreviewKeyDown += Window_PreviewKeyDown;
+
+            AttachChromeCommands(window);
+        }
+
+        /// <summary>
+        /// The custom title bar in VisuWindowStyle uses the WPF SystemCommands
+        /// (close / minimize / maximize / restore). Those commands do nothing
+        /// unless the window handles them, so bind them here once for every
+        /// window that goes through VisuId.ApplyWindow.
+        /// </summary>
+        private static void AttachChromeCommands(Window window)
+        {
+            window.CommandBindings.Add(new CommandBinding(
+                SystemCommands.CloseWindowCommand,
+                (_, _) => SystemCommands.CloseWindow(window)));
+
+            window.CommandBindings.Add(new CommandBinding(
+                SystemCommands.MinimizeWindowCommand,
+                (_, _) => SystemCommands.MinimizeWindow(window)));
+
+            window.CommandBindings.Add(new CommandBinding(
+                SystemCommands.MaximizeWindowCommand,
+                (_, _) => SystemCommands.MaximizeWindow(window)));
+
+            window.CommandBindings.Add(new CommandBinding(
+                SystemCommands.RestoreWindowCommand,
+                (_, _) => SystemCommands.RestoreWindow(window)));
+        }
+
+        private static void Window_Closed(
+            object? sender,
+            EventArgs e)
+        {
+            if (sender is not Window window)
+                return;
+
+            window.StateChanged -= Window_StateChanged;
+            window.PreviewKeyDown -= Window_PreviewKeyDown;
+            window.Closed -= Window_Closed;
+
+            lock (WindowBehaviorLock)
+            {
+                AttachedWindows.Remove(window);
+            }
+        }
+
+        private static void Window_StateChanged(
+            object? sender,
+            EventArgs e)
+        {
+            if (sender is not Window window)
+                return;
+
+            /*
+             * Central location for future responsive
+             * window-state behavior.
+             */
+        }
+
+        private static void Window_PreviewKeyDown(
+            object? sender,
+            KeyEventArgs e)
+        {
+            if (sender is not Window window)
+                return;
+
+            /*
+             * F11:
+             * Maximize / Restore.
+             */
+
+            if (e.Key == Key.F11)
+            {
+                ToggleMaximize(window);
+                e.Handled = true;
+            }
+        }
+
+        // ============================================================
+        // PUBLIC WINDOW COMMANDS
+        // ============================================================
+
+        public static void Minimize(Window window)
+        {
+            if (window == null)
+                return;
+
+            window.WindowState =
+                WindowState.Minimized;
+        }
+
+        public static void Maximize(Window window)
+        {
+            if (window == null)
+                return;
+
+            window.WindowState =
+                WindowState.Maximized;
+        }
+
+        public static void Restore(Window window)
+        {
+            if (window == null)
+                return;
+
+            window.WindowState =
+                WindowState.Normal;
+        }
+
+        public static void ToggleMaximize(Window window)
+        {
+            if (window == null)
+                return;
+
+            window.WindowState =
+                window.WindowState == WindowState.Maximized
+                    ? WindowState.Normal
+                    : WindowState.Maximized;
+        }
+
+        public static void Close(Window window)
+        {
+            if (window == null)
+                return;
+
+            window.Close();
+        }
+
+        // ============================================================
+        // OPTIONAL CENTRAL TITLE-BAR DRAG SUPPORT
+        // ============================================================
+
+        /// <summary>
+        /// Enables optional centralized drag behavior on a UI element.
+        ///
+        /// Normal windows do not need this because WindowChrome
+        /// handles the title-bar caption area automatically.
+        ///
+        /// This property remains available for special shell
+        /// elements that explicitly require centralized dragging.
+        /// </summary>
+        public static readonly DependencyProperty
+            EnableChromeDragProperty =
+                DependencyProperty.RegisterAttached(
+                    "EnableChromeDrag",
+                    typeof(bool),
+                    typeof(VisuId),
+                    new PropertyMetadata(
+                        false,
+                        OnEnableChromeDragChanged));
+
+        public static void SetEnableChromeDrag(
+            DependencyObject element,
+            bool value)
+        {
+            if (element == null)
+                return;
+
+            element.SetValue(
+                EnableChromeDragProperty,
+                value);
+        }
+
+        public static bool GetEnableChromeDrag(
+            DependencyObject element)
+        {
+            if (element == null)
+                return false;
+
+            return (bool)element.GetValue(
+                EnableChromeDragProperty);
+        }
+
+        private static void OnEnableChromeDragChanged(
+            DependencyObject d,
+            DependencyPropertyChangedEventArgs e)
+        {
+            if (d is not UIElement element)
+                return;
+
+            if ((bool)e.NewValue)
+            {
+                element.MouseLeftButtonDown +=
+                    Chrome_MouseLeftButtonDown;
+            }
+            else
+            {
+                element.MouseLeftButtonDown -=
+                    Chrome_MouseLeftButtonDown;
+            }
+        }
+
+        private static void Chrome_MouseLeftButtonDown(
+            object sender,
+            MouseButtonEventArgs e)
+        {
+            if (sender is not DependencyObject element)
+                return;
+
+            var window =
+                Window.GetWindow(element);
+
+            if (window == null)
+                return;
+
+            if (e.ChangedButton != MouseButton.Left)
+                return;
+
+            if (e.ClickCount == 2)
+            {
+                ToggleMaximize(window);
+                e.Handled = true;
+                return;
+            }
+
+            try
+            {
+                window.DragMove();
+                e.Handled = true;
+            }
+            catch (Exception exL727)
+            {
+                AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL727, "VisuId.Chrome_MouseLeftButtonDown");
+                /*
+                 * DragMove may fail for an invalid mouse state.
+                 * Nothing needs to be done.
+                 */
+            }
+        }
+
+        // ============================================================
+        // ACCENT MANAGEMENT
+        // ============================================================
+
+        public void SetAccent(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+                return;
+
+            key =
+                key.Trim()
+                    .ToLowerInvariant();
+
+            if (!Palettes.ContainsKey(key))
+                key = "slate";
+
+            _accentKey = key;
+
+            ApplyAccentInternal(key);
+
+            try
+            {
+                var pref = UsrPref.Load();
+
+                pref.AccentColor = key;
+
+                pref.Save();
+            }
+            catch (Exception exL764)
+            {
+                AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL764, "VisuId.SetAccent");
+                /*
+                 * Accent persistence is non-critical.
+                 */
+            }
+
+            AccentChanged?.Invoke(
+                this,
+                key);
+        }
+
+        public void ApplySavedAccent()
+        {
+            try
+            {
+                var pref = UsrPref.Load();
+
+                var key =
+                    string.IsNullOrWhiteSpace(
+                        pref.AccentColor)
+                            ? "slate"
+                            : pref.AccentColor
+                                .Trim()
+                                .ToLowerInvariant();
+
+                if (!Palettes.ContainsKey(key))
+                    key = "slate";
+
+                _accentKey = key;
+
+                ApplyAccentInternal(key);
+            }
+            catch (Exception exL797)
+            {
+                AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL797, "VisuId.ApplySavedAccent");
+                _accentKey = "slate";
+
+                ApplyAccentInternal("slate");
+            }
+        }
+
+        private static void ApplyAccentInternal(
+            string key)
+        {
+            var app =
+                System.Windows.Application.Current;
+
+            if (app == null)
+                return;
+
+            if (!Palettes.TryGetValue(
+                    key,
+                    out var palette))
+            {
+                palette =
+                    Palettes["slate"];
+            }
+
+            /*
+             * Primary accent resources.
+             */
+
+            app.Resources["AccentPrimary"] =
+                MakeBrush(palette.Primary);
+
+            /*
+             * The shell accent swatch (MWin quick access bar) binds
+             * SolidColorBrush.Color to this Color resource; it must
+             * track the accent or the swatch stays black.
+             */
+
+            app.Resources["ShellAccentColor"] =
+                (Color)ColorConverter
+                    .ConvertFromString(palette.Primary)!;
+
+            app.Resources["AccentDark"] =
+                MakeBrush(palette.Dark);
+
+            app.Resources["AccentLight"] =
+                MakeBrush(palette.Light);
+
+            app.Resources["AccentHover"] =
+                MakeBrush(palette.Hover);
+
+            /*
+             * Compatibility aliases.
+             */
+
+            app.Resources["PrimaryBrush"] =
+                MakeBrush(palette.Primary);
+
+            app.Resources["PrimaryDarkBrush"] =
+                MakeBrush(palette.Dark);
+
+            app.Resources["PrimaryLightBrush"] =
+                MakeBrush(palette.Light);
+
+            app.Resources["PrimaryTransparentBrush"] =
+                MakeBrush(
+                    palette.Primary,
+                    0x1A);
+
+            app.Resources["AccentBrush"] =
+                MakeBrush(palette.Primary);
+
+            app.Resources["AccentDarkBrush"] =
+                MakeBrush(palette.Dark);
+
+            app.Resources["AccentLightBrush"] =
+                MakeBrush(palette.Light);
+
+            /*
+             * Semantic tokens derived from the accent (2026 design
+             * system): templates reference these brushes, so they
+             * must follow the accent exactly like AccentPrimary.
+             */
+
+            app.Resources["AccentSubtleBrush"] =
+                MakeBrush(palette.Primary, 0x26);
+
+            app.Resources["SurfaceSelectedBrush"] =
+                MakeBrush(palette.Primary, 0x26);
+
+            app.Resources["FocusRingBrush"] =
+                MakeBrush(palette.Primary);
+
+            app.Resources["FieldBorderFocusBrush"] =
+                MakeBrush(palette.Primary);
+
+            /*
+             * Existing ShouTech shell compatibility.
+             */
+
+            app.Resources["ShellStatusBarBackgroundBrush"] =
+                MakeBrush(palette.Primary);
+        }
+
+        // ============================================================
+        // RESOURCE HELPERS
+        // ============================================================
+
+        private static T FindResource<T>(
+            FrameworkElement element,
+            string key,
+            T fallback)
+        {
+            try
+            {
+                var value =
+                    element.TryFindResource(key);
+
+                if (value is T typed)
+                    return typed;
+            }
+            catch (Exception exL908)
+            {
+                AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL908, "VisuId.ApplyAccentInternal");
+                /*
+                 * Resource lookup failure must never prevent
+                 * a window from opening.
+                 */
+            }
+
+            return fallback;
+        }
+
+        // ============================================================
+        // BRUSH CREATION
+        // ============================================================
+
+        private static SolidColorBrush MakeBrush(
+            string hex,
+            byte alpha = 0xFF)
+        {
+            var color =
+                (Color)ColorConverter
+                    .ConvertFromString(hex)!;
+
+            if (alpha != 0xFF)
+            {
+                color =
+                    Color.FromArgb(
+                        alpha,
+                        color.R,
+                        color.G,
+                        color.B);
+            }
+
+            var brush =
+                new SolidColorBrush(color);
+
+            brush.Freeze();
+
+            return brush;
+        }
+
+        // ============================================================
+        // PALETTE MODEL
+        // ============================================================
+
+        private readonly record struct AccentPalette(
+            string Primary,
+            string Dark,
+            string Light,
+            string Hover,
+            string Display);
+    }
+}

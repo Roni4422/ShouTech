@@ -1,0 +1,68 @@
+# Developer-only folder
+
+This `dev/` folder is for ShouTech development and vendor license
+work only. **Delete the whole `dev/` folder before publishing the
+program to customers.** The customer installer must never contain
+`dev/`, the license creator, or the developer license file.
+
+## Contents
+
+- `LicenseCreator/` — the small vendor program that creates
+  encrypted, signed license files.
+- `developer-license.dat` — the developer license file recognized
+  by developer builds. Treat it as a secret: anyone holding it has
+  a developer license. Replace it with a file issued from the
+  developer's own activation request when that request is available.
+
+## Use the license creator
+
+Double-click `LicenseCreator.exe`: a window opens. Choose the vendor private key file, fill the company and device fields, then press **Create license**. The same window can verify a license file. Command-line use still works with `genkey`, `issue`, and `verify` arguments.
+
+## Build the license creator
+
+From the repository root on Windows:
+
+```powershell
+dotnet build dev\LicenseCreator\LicenseCreator.csproj -c Release
+```
+
+## Create a license file
+
+Keep the vendor private key outside this repository, for example in
+an offline vendor folder. Never put the private key in `dev/`.
+
+From a customer activation request:
+
+```powershell
+dotnet run --project dev\LicenseCreator -c Release -- issue --key C:\VendorKeys\shoutech-vendor-license-private.pem --request activation-request.streq --out license.dat --modules ACC,INV,SALES,PURCH,POS --max-users 10 --max-companies 1 --expires 2027-12-31
+```
+
+With typed device information instead of a request file:
+
+```powershell
+dotnet run --project dev\LicenseCreator -c Release -- issue --key C:\VendorKeys\shoutech-vendor-license-private.pem --company "Customer Company" --device-info "customer workstation" --out license.dat --modules all --max-users 10 --max-companies 1 --expires 2027-12-31
+```
+
+Developer license:
+
+```powershell
+dotnet run --project dev\LicenseCreator -c Release -- issue --key C:\VendorKeys\shoutech-vendor-license-private.pem --company "ShouTech Developer" --device-info "ShouTech developer workstation" --out dev\developer-license.dat --modules all --max-users 100 --max-companies 100 --expires 2035-12-31 --developer --force
+```
+
+Verify a license file:
+
+```powershell
+dotnet run --project dev\LicenseCreator -c Release -- verify --pub C:\VendorKeys\shoutech-vendor-license-public.pem --file license.dat
+```
+
+Each issuance appends `issuance-audit.jsonl` beside the output file
+unless `--audit` names another file. The audit record contains the
+license id, company, modules, limits, expiry, developer flag, and
+device-info hash. It contains no private key and no raw serials.
+
+## How the program uses this folder
+
+Developer builds look for `dev/developer-license.dat` by walking up
+from the program folder. Customer builds without `dev/` simply have
+no developer license. Imported customer licenses are installed as
+`cfg/license.dat`, never as the developer license.

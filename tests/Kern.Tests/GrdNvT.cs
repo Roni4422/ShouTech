@@ -1,0 +1,296 @@
+using System.Collections.Generic;
+using ShouTech.App.Interaction;
+using Xunit;
+
+namespace Kern.Tests
+{
+    /// <summary>
+    /// Excel-style Enter navigation: the pure advance computation behind
+    /// DataGridTableBehavior (Enter = next editable cell in reading order,
+    /// Shift+Enter = previous, wrapping across rows, read-only columns
+    /// skipped, focus stays at the ends).
+    ///
+    /// The column flags are always supplied in DisplayIndex order, which is
+    /// the reading order in LTR and RTL alike (under RightToLeft the grid
+    /// mirrors visually, but the first DisplayIndex column is still read
+    /// first), so one ordered walk proves both layout directions.
+    /// </summary>
+    public class GridCellNavigatorTests
+    {
+        private static GridCellNavigator.CellPosition Pos(int row, int col) => new(row, col);
+
+        private static GridCellNavigator.CellPosition? Advance(
+            bool[] editable, int rows, int row, int col, int direction)
+            => GridCellNavigator.Advance(editable, rows, Pos(row, col), direction);
+
+        [Theory]
+        [InlineData(0, -1, 1, 2, 1, 0)]
+        [InlineData(0, 1, 1, 0, 1, 2)]
+        [InlineData(-1, 0, 1, 0, 0, 0)]
+        [InlineData(1, 0, 1, 0, 2, 0)]
+        public void DirectionalMove_SkipsReadOnlyColumns(
+            int rowStep, int columnStep, int startRow, int startColumn,
+            int expectedRow, int expectedColumn)
+        {
+            var editable = new[] { true, false, true };
+            var actual = GridCellNavigator.MoveDirectional(
+                editable, 3, Pos(startRow, startColumn), rowStep, columnStep);
+            Assert.Equal(Pos(expectedRow, expectedColumn), actual);
+        }
+
+        [Fact]
+        public void DirectionalMove_StopsAtGridEdge()
+        {
+            var editable = new[] { true, false, true };
+            Assert.Null(GridCellNavigator.MoveDirectional(
+                editable, 2, Pos(0, 0), 0, -1));
+            Assert.Null(GridCellNavigator.MoveDirectional(
+                editable, 2, Pos(1, 2), 1, 0));
+        }
+
+        [Fact]
+        public void DirectionalMove_RejectsInvalidDirection()
+        {
+            Assert.Null(GridCellNavigator.MoveDirectional(
+                new[] { true }, 1, Pos(0, 0), 1, 1));
+        }
+
+        [Fact]
+        public void Forward_MovesToNextEditableCellInSameRow()
+        {
+            var editable = new[] { true, true, true };
+            Assert.Equal(Pos(0, 1), Advance(editable, 3, 0, 0, +1));
+            Assert.Equal(Pos(0, 2), Advance(editable, 3, 0, 1, +1));
+        }
+
+        [Fact]
+        public void Forward_SkipsReadOnlyColumns()
+        {
+            var editable = new[] { true, false, false, true };
+            Assert.Equal(Pos(0, 3), Advance(editable, 2, 0, 0, +1));
+        }
+
+        [Fact]
+        public void Forward_WrapsToFirstEditableCellOfNextRow()
+        {
+            var editable = new[] { false, true, false };
+            Assert.Equal(Pos(1, 1), Advance(editable, 3, 0, 1, +1));
+            Assert.Equal(Pos(2, 1), Advance(editable, 3, 1, 1, +1));
+        }
+
+        [Fact]
+        public void Forward_AtLastEditableCell_StaysPut()
+        {
+            var editable = new[] { true, false, true };
+            Assert.Null(Advance(editable, 2, 1, 2, +1));
+        }
+
+        [Fact]
+        public void Backward_MovesToPreviousEditableCellInSameRow()
+        {
+            var editable = new[] { true, true, true };
+            Assert.Equal(Pos(0, 1), Advance(editable, 3, 0, 2, -1));
+            Assert.Equal(Pos(0, 0), Advance(editable, 3, 0, 1, -1));
+        }
+
+        [Fact]
+        public void Backward_SkipsReadOnlyColumns()
+        {
+            var editable = new[] { true, false, false, true };
+            Assert.Equal(Pos(0, 0), Advance(editable, 2, 0, 3, -1));
+        }
+
+        [Fact]
+        public void Backward_WrapsToLastEditableCellOfPreviousRow()
+        {
+            var editable = new[] { false, true, false };
+            Assert.Equal(Pos(0, 1), Advance(editable, 3, 1, 1, -1));
+            Assert.Equal(Pos(1, 1), Advance(editable, 3, 2, 1, -1));
+        }
+
+        [Fact]
+        public void Backward_AtFirstEditableCell_StaysPut()
+        {
+            var editable = new[] { true, false, true };
+            Assert.Null(Advance(editable, 2, 0, 0, -1));
+        }
+
+        [Fact]
+        public void AllColumnsReadOnly_NoMoveEitherDirection()
+        {
+            var editable = new[] { false, false };
+            Assert.Null(Advance(editable, 4, 1, 0, +1));
+            Assert.Null(Advance(editable, 4, 1, 1, -1));
+        }
+
+        [Fact]
+        public void NoColumnsOrNoRows_NoMove()
+        {
+            Assert.Null(Advance(new bool[0], 3, 0, -1, +1));
+            Assert.Null(Advance(new[] { true }, 0, 0, -1, +1));
+        }
+
+        [Fact]
+        public void FromBeforeFirstColumn_ForwardLandsOnFirstEditableCell()
+        {
+            // The adapter's "no current cell" start for Enter.
+            var editable = new[] { false, true, true };
+            Assert.Equal(Pos(0, 1), Advance(editable, 2, 0, -1, +1));
+        }
+
+        [Fact]
+        public void FromAfterLastColumn_BackwardLandsOnLastEditableCell()
+        {
+            // The adapter's "no current cell" start for Shift+Enter.
+            var editable = new[] { true, true, false };
+            Assert.Equal(Pos(1, 1), Advance(editable, 2, 1, 3, -1));
+        }
+
+        [Fact]
+        public void CurrentColumnReadOnly_AdvancesFromItsPosition()
+        {
+            // Enter pressed while a read-only column (e.g. line number) is
+            // current: forward takes the next editable after it, backward
+            // the previous editable before it.
+            var editable = new[] { true, false, true };
+            Assert.Equal(Pos(0, 2), Advance(editable, 2, 0, 1, +1));
+            Assert.Equal(Pos(0, 0), Advance(editable, 2, 0, 1, -1));
+        }
+
+        [Fact]
+        public void SingleEditableColumn_WalksDownAndUpTheRows()
+        {
+            var editable = new[] { false, true, false };
+            Assert.Equal(Pos(1, 1), Advance(editable, 3, 0, 1, +1));
+            Assert.Equal(Pos(2, 1), Advance(editable, 3, 1, 1, +1));
+            Assert.Null(Advance(editable, 3, 2, 1, +1));
+            Assert.Equal(Pos(0, 1), Advance(editable, 3, 1, 1, -1));
+            Assert.Null(Advance(editable, 3, 0, 1, -1));
+        }
+
+        [Fact]
+        public void Traversal_FollowsReadingOrder_ForLtrAndRtl()
+        {
+            // DisplayIndex order == reading order in both layout directions:
+            // in an RTL grid the walk below is seen moving right-to-left, in
+            // an LTR grid left-to-right, but the cell sequence is identical.
+            var editable = new[] { true, false, true, true };
+            var expected = new[]
+            {
+                Pos(0, 0), Pos(0, 2), Pos(0, 3),
+                Pos(1, 0), Pos(1, 2), Pos(1, 3),
+                Pos(2, 0), Pos(2, 2), Pos(2, 3)
+            };
+
+            var forward = new List<GridCellNavigator.CellPosition>();
+            var cursor = Pos(0, -1);
+            while (GridCellNavigator.Advance(editable, 3, cursor, +1) is { } next)
+            {
+                forward.Add(next);
+                cursor = next;
+            }
+            Assert.Equal(expected, forward);
+
+            var backward = new List<GridCellNavigator.CellPosition>();
+            cursor = Pos(2, editable.Length);
+            while (GridCellNavigator.Advance(editable, 3, cursor, -1) is { } prev)
+            {
+                backward.Add(prev);
+                cursor = prev;
+            }
+            backward.Reverse();
+            Assert.Equal(expected, backward);
+        }
+
+        [Fact]
+        public void JumpToEdge_Horizontal_LandsOnFarthestReachableCell()
+        {
+            var editable = new[] { true, false, true, true };
+            Assert.Equal(Pos(1, 3), GridCellNavigator.JumpToEdge(editable, 3, Pos(1, 0), 0, 1));
+            Assert.Equal(Pos(1, 0), GridCellNavigator.JumpToEdge(editable, 3, Pos(1, 3), 0, -1));
+            Assert.Null(GridCellNavigator.JumpToEdge(editable, 3, Pos(1, 3), 0, 1));
+        }
+
+        [Fact]
+        public void JumpToEdge_Vertical_GoesToFirstOrLastRow()
+        {
+            var editable = new[] { true, false, true };
+            Assert.Equal(Pos(4, 2), GridCellNavigator.JumpToEdge(editable, 5, Pos(1, 2), 1, 0));
+            Assert.Equal(Pos(0, 0), GridCellNavigator.JumpToEdge(editable, 5, Pos(3, 0), -1, 0));
+            Assert.Null(GridCellNavigator.JumpToEdge(editable, 5, Pos(4, 0), 1, 0));
+            Assert.Null(GridCellNavigator.JumpToEdge(editable, 5, Pos(2, 1), 1, 0));
+        }
+
+        [Fact]
+        public void RowEdge_AndGridCorner_FindReachableEnds()
+        {
+            var editable = new[] { false, true, false, true };
+            Assert.Equal(Pos(2, 1), GridCellNavigator.RowEdge(editable, 4, Pos(2, 3), toEnd: false));
+            Assert.Equal(Pos(2, 3), GridCellNavigator.RowEdge(editable, 4, Pos(2, 1), toEnd: true));
+            Assert.Null(GridCellNavigator.RowEdge(editable, 4, Pos(2, 3), toEnd: true));
+            Assert.Equal(Pos(0, 1), GridCellNavigator.GridCorner(editable, 4, toEnd: false));
+            Assert.Equal(Pos(3, 3), GridCellNavigator.GridCorner(editable, 4, toEnd: true));
+        }
+
+        [Fact]
+        public void PageMove_ClampsAndSnapsToReachableColumn()
+        {
+            var editable = new[] { true, false, true };
+            Assert.Equal(Pos(10, 0), GridCellNavigator.PageMove(editable, 30, Pos(2, 0), 8, 1));
+            Assert.Equal(Pos(29, 2), GridCellNavigator.PageMove(editable, 30, Pos(25, 2), 8, 1));
+            Assert.Equal(Pos(0, 2), GridCellNavigator.PageMove(editable, 30, Pos(3, 2), 8, -1));
+            Assert.Null(GridCellNavigator.PageMove(editable, 30, Pos(29, 0), 8, 1));
+            // Current column read-only: snap outward to the nearest reachable.
+            Assert.Equal(Pos(9, 2), GridCellNavigator.PageMove(editable, 30, Pos(1, 1), 8, 1));
+        }
+
+        [Fact]
+        public void Selection_NormalizesAndEnumeratesRowMajor()
+        {
+            var range = GridCellNavigator.NormalizeSelection(Pos(3, 2), Pos(1, 0));
+            Assert.Equal(new GridCellNavigator.CellRange(1, 0, 3, 2), range);
+            var cells = GridCellNavigator.SelectionCells(range);
+            Assert.Equal(9, cells.Count);
+            Assert.Equal(Pos(1, 0), cells[0]);
+            Assert.Equal(Pos(3, 2), cells[^1]);
+        }
+
+        [Fact]
+        public void FillDownPlan_CopiesTopRowDownEachColumn()
+        {
+            var range = new GridCellNavigator.CellRange(1, 0, 3, 1);
+            var plan = GridCellNavigator.FillDownPlan(range);
+            Assert.Equal(4, plan.Count);
+            Assert.Contains((Pos(1, 0), Pos(2, 0)), plan);
+            Assert.Contains((Pos(1, 0), Pos(3, 0)), plan);
+            Assert.Contains((Pos(1, 1), Pos(2, 1)), plan);
+            Assert.Contains((Pos(1, 1), Pos(3, 1)), plan);
+            Assert.Empty(GridCellNavigator.FillDownPlan(
+                new GridCellNavigator.CellRange(2, 0, 2, 3)));
+        }
+
+        [Fact]
+        public void Tsv_RoundTripsPlainAndQuotedCells()
+        {
+            var rows = new List<IReadOnlyList<string>>
+            {
+                new List<string> { "a", "b\tc", "d\"e" },
+                new List<string> { "x\ny", "", "z" }
+            };
+            var parsed = GridCellNavigator.ParseTsv(GridCellNavigator.SerializeTsv(rows));
+            Assert.Equal(2, parsed.Count);
+            Assert.Equal(new[] { "a", "b\tc", "d\"e" }, parsed[0]);
+            Assert.Equal(new[] { "x\ny", "", "z" }, parsed[1]);
+        }
+
+        [Fact]
+        public void Tsv_ParsesExcelClipboardShape()
+        {
+            var parsed = GridCellNavigator.ParseTsv("1\t2\r\n3\t4\r\n");
+            Assert.Equal(2, parsed.Count);
+            Assert.Equal(new[] { "1", "2" }, parsed[0]);
+            Assert.Equal(new[] { "3", "4" }, parsed[1]);
+            Assert.Empty(GridCellNavigator.ParseTsv(string.Empty));
+        }
+    }
+}
