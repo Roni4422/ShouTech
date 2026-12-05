@@ -112,6 +112,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private LookupSuggest<AccRepo.AccRec>? _partyAccountSuggest;
     private LookupSuggest<AccRepo.AccRec>? _goodsAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
+    private LookupSuggest<MatRepo.MatRec>? _materialSuggest;
+    private IReadOnlyList<MatRepo.MatRec>? _materialLookupCache;
 
     // ---- Export header (W5, migration 102) ----
     /// <summary>Export section: shown ONLY for sales invoices (the
@@ -1657,6 +1659,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         ApplySavedColumnLayout();
 
         _grid.CellEditEnding += OnCellEditEnding;
+        _grid.PreparingCellForEdit += AttachMaterialSuggestions;
         _grid.PreviewMouseRightButtonDown += (_, e) =>
         {
             var row = FindGridRow(e.OriginalSource as DependencyObject);
@@ -2012,6 +2015,47 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             });
         }
         WinPref.SaveReportColumns(ColumnScope(), recs);
+    }
+
+    private void AttachMaterialSuggestions(object? sender, DataGridPreparingCellForEditEventArgs e)
+    {
+        if ((!ReferenceEquals(e.Column, _descColumn) && !ReferenceEquals(e.Column, _codeColumn))
+            || e.EditingElement is not TextBox editor
+            || e.Row.Item is not LineVm line)
+            return;
+
+        _materialSuggest?.Dispose();
+        _materialSuggest = new LookupSuggest<MatRepo.MatRec>(
+            editor,
+            query =>
+            {
+                _materialLookupCache ??= MatRepo.LoadAll();
+                return Task.FromResult(LookupSearch.Rank(
+                    _materialLookupCache,
+                    query,
+                    material => string.Join(" ", material.Code, material.Name,
+                        material.ShortName, material.SearchName, material.AltCode,
+                        material.Gtin, material.SupplierCode),
+                    material => material.Code,
+                    take: 8));
+            },
+            material => $"{material.Name}  |  {material.Code}",
+            material =>
+            {
+                var match = TaxSvc.MatchMaterial(material.Code, _doc.TaxProgramCode, _doc.DocDate);
+                if (match is not null)
+                    FillLineFromMatch(line, match);
+                else
+                {
+                    line.MaterialId = material.Id;
+                    line.MaterialCode = material.Code;
+                    line.Description = material.Name;
+                    line.LastMaterialText = material.Name;
+                }
+                line.NotifyTotals();
+                WarnDirty = true;
+                RefreshTotals();
+            });
     }
 
     private void OnCellEditEnding(object? sender, DataGridCellEditEndingEventArgs e)
