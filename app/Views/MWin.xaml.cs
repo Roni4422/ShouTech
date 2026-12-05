@@ -529,6 +529,10 @@ namespace ShouTech.App.Views
             // ShowToolBar governs the quick-access toolbar strip.
             if (QuickAccessBar != null)
                 QuickAccessBar.Visibility = pref.ShowToolBar ? Visibility.Visible : Visibility.Collapsed;
+            // Keep the hidden strip out of layout entirely. An explicitly
+            // enabled user preference expands the row; the default is hidden.
+            if (QuickAccessRow != null)
+                QuickAccessRow.Height = pref.ShowToolBar ? GridLength.Auto : new GridLength(0);
             if (MainStatusBar != null)
                 MainStatusBar.Visibility = pref.ShowStatusBar ? Visibility.Visible : Visibility.Collapsed;
             // Options -> Display: Hijri date beside the Gregorian.
