@@ -10,8 +10,12 @@ on:
       - "app/Views/BaseWin.cs"
       - "app/Views/OptWin.cs"
       - "app/SvcApp/VisuId.cs"
+      - "app/SvcApp/Localization.cs"
+      - "app/Themes/VisuId.xaml"
       - "app/Resources/Lang/*.json"
       - "tests/Kern.Tests/UiScaleMetricsT.cs"
+      - "tests/Kern.Tests/LangDirT.cs"
+      - "tools/rtl_audit.py"
       - ".github/workflows/ui-scaling-ci.yml"
   push:
     branches:
@@ -39,7 +43,7 @@ jobs:
       - name: Build application and test graph
         run: dotnet build tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-restore -warnaserror
       - name: Run compact scaling tests
-        run: dotnet test tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-build --no-restore --filter "FullyQualifiedName~UiScaleMetricsT" --logger "trx;LogFileName=ui-scaling.trx"
+        run: dotnet test tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-build --no-restore --filter "FullyQualifiedName~UiScaleMetricsT|FullyQualifiedName~LanguageDirectionTests" --logger "trx;LogFileName=ui-scaling.trx"
       - name: Regenerate engineering index
         run: python tools/gen_index.py
       - name: Commit generated engineering index
