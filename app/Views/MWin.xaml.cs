@@ -646,12 +646,374 @@ namespace ShouTech.App.Views
         {
             if (RecycleBinLayer is null || RecycleBinCornerButton is null)
                 return;
+            _recycleBinUserPlaced = false;
             PositionRecycleBinForViewport();
             UpdateRecycleBinVisibility();
         }
 
+        private void RecycleBin_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (RecycleBinCornerButton is null || RecycleBinLayer is null)
+                return;
+
+            _suppressRecycleBinClick = false;
+            _recycleBinDragOrigin = e.GetPosition(RecycleBinLayer);
+            _recycleBinStartLeft = Canvas.GetLeft(RecycleBinCornerButton);
+            _recycleBinStartTop = Canvas.GetTop(RecycleBinCornerButton);
+            _isDraggingRecycleBin = false;
+            // ButtonBase owns mouse capture so a normal click still raises Click.
+        }
+
+        private void RecycleBin_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.LeftButton != MouseButtonState.Pressed ||
+                RecycleBinCornerButton is null || RecycleBinLayer is null ||
+                !RecycleBinCornerButton.IsMouseCaptured)
+                return;
+
+            var current = e.GetPosition(RecycleBinLayer);
+            var dx = current.X - _recycleBinDragOrigin.X;
+            var dy = current.Y - _recycleBinDragOrigin.Y;
+            if (!_isDraggingRecycleBin &&
+                Math.Abs(dx) < SystemParameters.MinimumHorizontalDragDistance &&
+                Math.Abs(dy) < SystemParameters.MinimumVerticalDragDistance)
+                return;
+
+            _isDraggingRecycleBin = true;
+            var maxLeft = Math.Max(0, RecycleBinLayer.ActualWidth - RecycleBinCornerButton.ActualWidth);
+            var maxTop = Math.Max(0, RecycleBinLayer.ActualHeight - RecycleBinCornerButton.ActualHeight);
+            Canvas.SetLeft(RecycleBinCornerButton, Math.Clamp(_recycleBinStartLeft + dx, 0, maxLeft));
+            Canvas.SetTop(RecycleBinCornerButton, Math.Clamp(_recycleBinStartTop + dy, 0, maxTop));
+        }
+
+        private void RecycleBin_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (RecycleBinCornerButton is null || !RecycleBinCornerButton.IsMouseCaptured)
+                return;
+
+            if (!_isDraggingRecycleBin)
+                return;
+
+            _suppressRecycleBinClick = true;
+            var preferences = UsrPref.Load();
+            preferences.RecycleBinLeft = Canvas.GetLeft(RecycleBinCornerButton);
+            preferences.RecycleBinTop = Canvas.GetTop(RecycleBinCornerButton);
+            _recycleBinUserPlaced = true;
+            preferences.Save();
+            _isDraggingRecycleBin = false;
+
+            // Keep capture intact until ButtonBase processes MouseLeftButtonUp.
+        }
+
+        private sealed class QuickAccessEntry
+        {
+            public required string ActionKey { get; init; }
+            public required string LabelKey { get; init; }
+            public required Button Button { get; init; }
+        }
+
+        private void CaptureQuickAccessEntries()
+        {
+            if (_quickAccessEntries != null || QuickAccessPanel == null)
+                return;
+
+            _quickAccessEntries = new List<QuickAccessEntry>();
+            _quickAccessPinned = new List<Button>();
+            foreach (var button in QuickAccessPanel.Children.OfType<Button>())
+            {
+                if (ReferenceEquals(button, QuickRecycleBinButton) || ReferenceEquals(button, AccentPickerButton))
+                {
+                    _quickAccessPinned.Add(button);
+                    continue;
+                }
+
+                var labelKey = LocProps.GetKey(button);
+                var actionKey = button.Tag as string;
+                if (string.IsNullOrWhiteSpace(actionKey))
+                    actionKey = labelKey;
+                if (string.IsNullOrWhiteSpace(actionKey) || string.IsNullOrWhiteSpace(labelKey))
+                    continue;
+
+                _quickAccessEntries.Add(new QuickAccessEntry
+                {
+                    ActionKey = actionKey,
+                    LabelKey = labelKey,
+                    Button = button
+                });
+            }
+        }
+
+        private void ApplyQuickAccessLayout(UsrPref pref)
+        {
+            if (QuickAccessPanel == null)
+                return;
+
+            CaptureQuickAccessEntries();
+            if (_quickAccessEntries == null)
+                return;
+
+            var available = _quickAccessEntries.ToDictionary(x => x.ActionKey, StringComparer.Ordinal);
+            var ordered = new List<QuickAccessEntry>();
+            if (pref.QuickAccessCustomized)
+            {
+                foreach (var key in pref.QuickAccessOrder)
+                    if (available.TryGetValue(key, out var entry) && !ordered.Contains(entry))
+                        ordered.Add(entry);
+            }
+            else
+            {
+                ordered.AddRange(_quickAccessEntries);
+            }
+
+            QuickAccessPanel.Children.Clear();
+            foreach (var entry in ordered)
+                QuickAccessPanel.Children.Add(entry.Button);
+            if (_quickAccessPinned != null)
+                foreach (var button in _quickAccessPinned)
+                    QuickAccessPanel.Children.Add(button);
+        }
+
+        private void OnCustomizeQuickAccessClick(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                CaptureQuickAccessEntries();
+                if (_quickAccessEntries == null || _quickAccessEntries.Count == 0)
+                    return;
+
+                var pref = UsrPref.Load();
+                var ordered = pref.QuickAccessCustomized
+                    ? pref.QuickAccessOrder.Select(key => _quickAccessEntries.FirstOrDefault(x => x.ActionKey == key))
+                        .Where(x => x != null).Cast<QuickAccessEntry>().ToList()
+                    : _quickAccessEntries.ToList();
+                foreach (var entry in _quickAccessEntries)
+                    if (!ordered.Contains(entry)) ordered.Add(entry);
+
+                var dialog = new Window
+                {
+                    Owner = this,
+                    Title = Loc.Get("QuickAccess.Customize", "Customize Quick Access"),
+                    Width = 470,
+                    Height = 560,
+                    MinWidth = 380,
+                    MinHeight = 360,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                    ShowInTaskbar = false,
+                    FlowDirection = FlowDirection,
+                    FontFamily = FontFamily,
+                    FontSize = FontSize,
+                    Background = TryFindResource("ShellUnifiedLightBrush") as Brush ?? Background,
+                    Foreground = TryFindResource("TextBrush") as Brush ?? Foreground
+                };
+                VisuId.ApplyWindow(dialog);
+                Win11Chrome.Apply(dialog);
+
+                var root = new Grid { Margin = new Thickness(14) };
+                root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+                root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                var hint = new TextBlock
+                {
+                    Text = Loc.Get("QuickAccess.Hint", "Select commands and use the arrows to change their order."),
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 0, 0, 10)
+                };
+                root.Children.Add(hint);
+
+                var list = new ListBox { BorderThickness = new Thickness(1), Padding = new Thickness(4) };
+                list.SetResourceReference(Control.BackgroundProperty, "SurfaceSecondaryBrush");
+                list.SetResourceReference(Control.ForegroundProperty, "TextBrush");
+                Grid.SetRow(list, 1);
+                root.Children.Add(list);
+
+                var selectedKeys = new HashSet<string>(
+                    pref.QuickAccessCustomized
+                        ? pref.QuickAccessOrder
+                        : _quickAccessEntries.Select(x => x.ActionKey),
+                    StringComparer.Ordinal);
+
+                void RebuildList(QuickAccessEntry? selected = null)
+                {
+                    list.Items.Clear();
+                    foreach (var entry in ordered)
+                    {
+                        var check = new CheckBox
+                        {
+                            Content = Loc.Get(entry.LabelKey, entry.LabelKey),
+                            Tag = entry,
+                            IsChecked = selectedKeys.Contains(entry.ActionKey),
+                            Margin = new Thickness(4, 5, 4, 5),
+                            VerticalAlignment = VerticalAlignment.Center
+                        };
+                        check.Checked += (_, _) => selectedKeys.Add(entry.ActionKey);
+                        check.Unchecked += (_, _) => selectedKeys.Remove(entry.ActionKey);
+                        list.Items.Add(check);
+                        if (ReferenceEquals(entry, selected)) list.SelectedItem = check;
+                    }
+                    if (list.SelectedIndex < 0 && list.Items.Count > 0) list.SelectedIndex = 0;
+                }
+
+                var footer = new DockPanel { LastChildFill = false, Margin = new Thickness(0, 12, 0, 0) };
+                var moveUp = new Button { Content = Loc.Get("QuickAccess.Up", "Move up"), MinWidth = 76, Margin = new Thickness(0, 0, 6, 0) };
+                var moveDown = new Button { Content = Loc.Get("QuickAccess.Down", "Move down"), MinWidth = 76, Margin = new Thickness(0, 0, 6, 0) };
+                var save = new Button { Content = Loc.Get("Common.Save", "Save"), MinWidth = 82, Margin = new Thickness(6, 0, 0, 0), IsDefault = true };
+                var cancel = new Button { Content = Loc.Get("Common.Cancel", "Cancel"), MinWidth = 82, Margin = new Thickness(6, 0, 0, 0), IsCancel = true };
+                foreach (var button in new[] { moveUp, moveDown, save, cancel })
+                    button.SetResourceReference(FrameworkElement.StyleProperty, "VisuButtonStyle");
+                DockPanel.SetDock(cancel, Dock.Right);
+                DockPanel.SetDock(save, Dock.Right);
+                footer.Children.Add(cancel);
+                footer.Children.Add(save);
+                footer.Children.Add(moveDown);
+                footer.Children.Add(moveUp);
+                Grid.SetRow(footer, 2);
+                root.Children.Add(footer);
+
+                moveUp.Click += (_, _) =>
+                {
+                    var index = list.SelectedIndex;
+                    if (index <= 0) return;
+                    var selected = ordered[index];
+                    (ordered[index - 1], ordered[index]) = (ordered[index], ordered[index - 1]);
+                    RebuildList(selected);
+                };
+                moveDown.Click += (_, _) =>
+                {
+                    var index = list.SelectedIndex;
+                    if (index < 0 || index >= ordered.Count - 1) return;
+                    var selected = ordered[index];
+                    (ordered[index + 1], ordered[index]) = (ordered[index], ordered[index + 1]);
+                    RebuildList(selected);
+                };
+                save.Click += (_, _) =>
+                {
+                    pref.QuickAccessCustomized = true;
+                    pref.QuickAccessOrder = ordered
+                        .Where(x => selectedKeys.Contains(x.ActionKey))
+                        .Select(x => x.ActionKey)
+                        .ToList();
+                    pref.Save();
+                    ApplyQuickAccessLayout(pref);
+                    dialog.DialogResult = true;
+                    dialog.Close();
+                };
+                cancel.Click += (_, _) => dialog.Close();
+                RebuildList();
+                dialog.Content = root;
+                dialog.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(ErrorCodes.NavigationFailed, ex, "MWin.CustomizeQuickAccess");
+            }
+        }
+
+        // Quick Access Bar: each navigation button carries the same action key
+        // the ribbon uses in its Tag, and is routed through the exact chain the
+        // ribbon click uses (RibbonReportRouter -> RibbonNav -> RptNav ->
+        // MainShVM.HandleRibbonAction), so a quick-bar button always opens the
+        // same window as its ribbon counterpart.
+        private void OnQuickAccessClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button button)
+                return;
+
+            var actionKey = button.Tag as string;
+
+            if (string.IsNullOrWhiteSpace(actionKey))
+                return;
+
+            try
+            {
+                var noticeModule = NavGate.ModuleRequiringNotice(actionKey);
+                if (noticeModule is not null)
+                {
+                    var info = AppHost.Errors.Resolve(ErrorCodes.ModuleNotLicensed);
+                    MessageBox.Show(this, info.Message, Title, MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                // Quick routes whose ribbon counterparts are
+                // special-cased in OnRibbonButtonClick open the same
+                // real window here, not a router fallback.
+                if (string.Equals(actionKey, "Inventory.MaterialCard", StringComparison.Ordinal))
+                {
+                    OpenMaterialCard();
+                    return;
+                }
+
+                if (string.Equals(actionKey, "Tools.Backup", StringComparison.Ordinal))
+                {
+                    OpenBackupWindow();
+                    return;
+                }
+
+                if (string.Equals(actionKey, "View.InfoWindow", StringComparison.Ordinal))
+                {
+                    InfoWin.ShowLast(this);
+                    return;
+                }
+
+                if (RibbonReportRouter.TryHandle(actionKey, this))
+                    return;
+
+                if (RibbonNav.TryHandle(actionKey, this))
+                    return;
+
+                if (RptNav.TryHandle(actionKey, this))
+                    return;
+
+                if (DataContext is MainShVM viewModel)
+                {
+                    viewModel.HandleRibbonAction(
+                        button.ToolTip?.ToString(),
+                        actionKey,
+                        null,
+                        null);
+                }
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(
+                    ErrorCodes.NavigationFailed,
+                    ex,
+                    "MWin.xaml.OnQuickAccessClick");
+            }
+        }
+
+        // Quick Access Bar Reports button: opens the ribbon on the Reports tab,
+        // exactly like clicking the Reports menu.
+        private void OnQuickReportsClick(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ShowRibbonTab("TabReports");
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(
+                    ErrorCodes.ShellOperationFailed,
+                    ex,
+                    "MWin.xaml.OnQuickReportsClick");
+            }
+        }
+
+        private bool _recycleBinOpen;
+        private bool _recycleBinUserPlaced;
+        private bool _isDraggingRecycleBin;
+        private bool _suppressRecycleBinClick;
+        private Point _recycleBinDragOrigin;
+        private double _recycleBinStartLeft;
+        private double _recycleBinStartTop;
+
         private async void OnRecycleBinClick(object sender, RoutedEventArgs e)
         {
+            if (_suppressRecycleBinClick)
+            {
+                _suppressRecycleBinClick = false;
+                e.Handled = true;
+                return;
+            }
+
             if (_recycleBinOpen)
                 return;
 
