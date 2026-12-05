@@ -7,6 +7,7 @@ regenerated, so databases created with the previous migration set must be rebuil
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -98,6 +99,38 @@ def rewrite_text_file(path: Path) -> bool:
     return True
 
 
+def normalize_resource_labels() -> None:
+    labels = {
+        "En": "Name",
+        "Ar": "\u0627\u0644\u0627\u0633\u0645",
+        "Fr": "Nom",
+        "Tr": "Ad",
+    }
+    for locale, label in labels.items():
+        path = ROOT / "app" / "Resources" / "Lang" / f"{locale}.json"
+        raw = path.read_bytes()
+        bom = raw.startswith(b"\xef\xbb\xbf")
+        text = raw.decode("utf-8-sig")
+        duplicate_keys: set[str] = set()
+
+        def keep_last_and_normalize(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    duplicate_keys.add(key)
+                result[key] = value
+            if "Name" in result:
+                result["Name"] = label
+            return result
+
+        data = json.loads(text, object_pairs_hook=keep_last_and_normalize)
+        if duplicate_keys or json.dumps(data, ensure_ascii=False, indent=2) + "\n" != text:
+            serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+            path.write_bytes((b"\xef\xbb\xbf" if bom else b"") + serialized.encode("utf-8"))
+            if duplicate_keys:
+                print(f"normalize_name_fields: deduplicated {len(duplicate_keys)} resource keys in {path.name}")
+
+
 def audit_no_legacy_identifiers(paths: list[Path]) -> None:
     failures: list[str] = []
     for path in paths:
@@ -128,6 +161,8 @@ def main() -> int:
             continue
         if rewrite_text_file(path):
             changed_files.append(str(path.relative_to(ROOT)))
+
+    normalize_resource_labels()
 
     subprocess.run(
         [sys.executable, str(ROOT / "tools" / "migcheck.py"), "--write"],
