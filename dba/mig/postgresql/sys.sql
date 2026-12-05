@@ -1982,20 +1982,16 @@ ALTER TABLE products DROP COLUMN IF EXISTS product_name_ar;
 DROP TRIGGER IF EXISTS trg_materials_name_sync ON materials;
 DROP FUNCTION IF EXISTS sync_material_language_neutral_name();
 ALTER TABLE materials ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT '';
-DO $$
+DO $
 BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'materials' AND column_name = 'name') THEN
-        EXECUTE 'UPDATE materials SET name = name WHERE TRIM(COALESCE(name, '''')) = '''' AND TRIM(COALESCE(name, '''')) <> ''''';
-    END IF;
     IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'materials' AND column_name = 'name_en') THEN
         EXECUTE 'UPDATE materials SET name = name_en WHERE TRIM(COALESCE(name, '''')) = '''' AND TRIM(COALESCE(name_en, '''')) <> ''''';
     END IF;
-END $$;
+END $;
 UPDATE materials SET name = code WHERE TRIM(COALESCE(name, '')) = '';
 ALTER TABLE materials DROP COLUMN IF EXISTS name_print_en;
 ALTER TABLE materials DROP COLUMN IF EXISTS name_print_ar;
 ALTER TABLE materials DROP COLUMN IF EXISTS name_en;
-ALTER TABLE materials DROP COLUMN IF EXISTS name;
 
 -- 076: durable posting recovery keys on commercial documents.
 ALTER TABLE sales_documents ADD COLUMN IF NOT EXISTS posting_operation_key TEXT;
