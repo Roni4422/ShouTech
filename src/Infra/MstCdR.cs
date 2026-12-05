@@ -791,6 +791,10 @@ public sealed class MasterCardRepository : IMasterCardRepository
                     OR address {like} @q ESCAPE '\'
                     OR notes {like} @q ESCAPE '\'
                     OR CAST(id AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(party_group_id AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(is_blacklisted AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(blacklisted_at AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(opening_balance_amount AS TEXT) {like} @q ESCAPE '\'
                     OR CAST(ledger_id AS TEXT) {like} @q ESCAPE '\'
                     OR CAST(credit_limit AS TEXT) {like} @q ESCAPE '\'
                     OR CAST(credit_days AS TEXT) {like} @q ESCAPE '\'
@@ -819,7 +823,8 @@ public sealed class MasterCardRepository : IMasterCardRepository
                         WHERE pa.company_id = parties.company_id
                           AND pa.party_id = parties.id
                           AND pa.{childNotDeleted}
-                          AND (pa.city {like} @q ESCAPE '\'
+                          AND (pa.kind {like} @q ESCAPE '\'
+                            OR pa.city {like} @q ESCAPE '\'
                             OR pa.country {like} @q ESCAPE '\'
                             OR pa.postal_code {like} @q ESCAPE '\'
                             OR pa.address {like} @q ESCAPE '\'
