@@ -208,22 +208,7 @@ public static class ShellContext
     /// (the invoice-header RTL defect of 2026-12-01: Options switched
     /// the catalog to Arabic while direction still resolved the stale
     /// startup code and every window stayed LTR).</summary>
-    public static string LanguageCode
-    {
-        get
-        {
-            if (System.Windows.Application.Current is App)
-            {
-                var live = AppHost.Localization.GetCurrentLanguage();
-                if (!string.IsNullOrWhiteSpace(live))
-                    return live;
-            }
-
-            return string.IsNullOrWhiteSpace(App.CurrentLanguageCode)
-                ? UsrPref.Load().Lang
-                : App.CurrentLanguageCode;
-        }
-    }
+    public static string LanguageCode => LangDirSv.GetEffectiveLanguageCode();
 
     /// <summary>True when the current language is a right-to-left one.</summary>
     public static bool IsRtl => LangDirSv.IsRtl(LanguageCode);
@@ -312,16 +297,12 @@ public static class ShellContext
 
         var activeLang = LanguageCode;
         var mainWindow = System.Windows.Application.Current?.MainWindow;
-        if (mainWindow is not null && !ReferenceEquals(window, mainWindow))
-        {
-            var mainLang = GetLanguageCode(mainWindow);
-            if (!string.IsNullOrWhiteSpace(mainLang))
-                activeLang = mainLang;
+        if (mainWindow is not null && !ReferenceEquals(window, mainWindow) &&
+            mainWindow.FontFamily is not null)
+            window.FontFamily = mainWindow.FontFamily;
 
-            if (mainWindow.FontFamily is not null)
-                window.FontFamily = mainWindow.FontFamily;
-        }
-
+        // Language is application-wide. Never let a stale attached stamp on
+        // the main window override the live localization catalog.
         LangDirSv.ApplyToWindow(window, activeLang);
 
         // Startup windows (ComWin/LogWin) do not derive from BaseWin,
