@@ -67,6 +67,19 @@ public static class LangDirSv
             return DefaultLanguageCode;
         }
 
+        /// <summary>
+        /// Resolves first-run language. An explicit user choice wins;
+        /// otherwise the application configuration supplies the default.
+        /// </summary>
+        public static string ResolveStartupLanguageCode(
+            bool hasExplicitPreference,
+            string? savedLanguageCode,
+            string? configuredDefaultLanguageCode)
+            => ResolveLanguageCode(
+                null,
+                hasExplicitPreference ? savedLanguageCode : configuredDefaultLanguageCode,
+                null);
+
         public static string GetEffectiveLanguageCode()
         {
             string? live = null;
