@@ -2237,7 +2237,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         }
     }
 
-    private static IReadOnlyList<MatUnitRow> ReadMaterialUnitRows(MatRepo.MatRec material)
+    internal static IReadOnlyList<MatUnitRow> ReadMaterialUnitRows(MatRepo.MatRec material)
     {
         if (string.IsNullOrWhiteSpace(material.UnitsJson))
             return Array.Empty<MatUnitRow>();
