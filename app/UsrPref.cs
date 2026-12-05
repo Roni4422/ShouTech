@@ -522,6 +522,11 @@ public sealed class UsrPref
  if (code == Lang) { valid = true; break; }
  if (!valid) Lang = LangDirSv.DefaultLanguageCode;
 
+ // Older ribbon language switches persisted Lang but did not set LangSet.
+ // Preserve a non-default stored language as an explicit user choice.
+ if (!LangSet && !string.Equals(Lang, LangDirSv.DefaultLanguageCode, StringComparison.OrdinalIgnoreCase))
+     LangSet = true;
+
  // Theme
  valid = false;
  foreach (var t in SupportedThemes)
