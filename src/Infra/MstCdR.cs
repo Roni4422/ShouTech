@@ -790,6 +790,18 @@ public sealed class MasterCardRepository : IMasterCardRepository
                     OR email {like} @q ESCAPE '\'
                     OR address {like} @q ESCAPE '\'
                     OR notes {like} @q ESCAPE '\'
+                    OR CAST(id AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(ledger_id AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(credit_limit AS TEXT) {like} @q ESCAPE '\'
+                    OR CAST(credit_days AS TEXT) {like} @q ESCAPE '\'
+                    OR price_tier {like} @q ESCAPE '\'
+                    OR gl_account_code {like} @q ESCAPE '\'
+                    OR default_currency {like} @q ESCAPE '\'
+                    OR risk_class {like} @q ESCAPE '\'
+                    OR blacklist_reason {like} @q ESCAPE '\'
+                    OR blacklisted_by {like} @q ESCAPE '\'
+                    OR opening_balance_date {like} @q ESCAPE '\'
+                    OR opening_journal_id {like} @q ESCAPE '\'
                     OR EXISTS (
                         SELECT 1 FROM party_contacts pc
                         WHERE pc.company_id = parties.company_id
