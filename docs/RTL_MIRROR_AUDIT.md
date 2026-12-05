@@ -462,7 +462,7 @@ The company metadata field Company.DefaultLanguage is not the global UI language
 
 Regression tests cover source precedence and culture-code normalization. This proves resolver behavior, not visual RTL correctness; Windows runtime screenshots and control-by-control verification remain required.
 
-The startup single-line field token now matches the application-wide 22px standard. Startup window dimensions are centralized: company selection 900x620, login 520x460 (410 when the username row is hidden), language selection 560x420, and splash 720x420. These are source-level geometry changes; verify them at 100%, 125%, 150% and 200% DPI on Windows before calling the startup experience proven.
+The startup single-line field token now matches the application-wide 22px standard. Startup window dimensions are centralized: company selection 660x380, login 520x380 (340 when the username row is hidden), language selection 560x360, and splash 680x384. These are source-level geometry changes; verify them at 100%, 125%, 150% and 200% DPI on Windows before calling the startup experience proven.
 
 
 ## Direction/alignment conflict pass 2026-12-04
