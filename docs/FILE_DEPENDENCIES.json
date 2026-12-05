@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "d701190bc5a09f1ad675249115712b8a6bad322d",
+  "generated_from_commit": "bc29b1dc3d8130f72c2acaa8f8e88bd03063ad0a",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -1275,10 +1275,10 @@
     },
     {
       "path": "app/SvcApp/TaxSvc.cs",
-      "bytes": 86654,
-      "lines": 1542,
-      "sha256": "da72446bfbdd34e0435a042bae61485fff2f68c6ccb7b1a6554899a4712af62a",
-      "git_blob": "4a85e713a738ad880a46be47a02eb916f4137309",
+      "bytes": 92925,
+      "lines": 1617,
+      "sha256": "ea40c4914f1610d59ade6a0f112748c7b2b0c6e7cce76368d8309c35c5d4be59",
+      "git_blob": "a82b02ca43c5fa2bebfaf775f875bcb37d2ad59c",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Resolves tax settings and effective-dated rules for the active company."
@@ -2855,20 +2855,20 @@
     },
     {
       "path": "app/Views/SerWin.xaml",
-      "bytes": 4260,
-      "lines": 101,
-      "sha256": "6108242aa4e8c85363dd2860ffc057fe1e4f763dd8d2262adbdcdf2678738f68",
-      "git_blob": "a7f700ea3517a06c55fd76da2085e24ac4081345",
+      "bytes": 4410,
+      "lines": 103,
+      "sha256": "62ca4d3a9e9733ffee11e1e1cf2ee5e1bda4864e6c9213d58e40aa48c1672634",
+      "git_blob": "fda3b70c243a2c067b5d8f3cb4caf7860f0977d2",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.SerWin"
     },
     {
       "path": "app/Views/SerWin.xaml.cs",
-      "bytes": 25547,
-      "lines": 749,
-      "sha256": "3f91b5400dfa9df50d314d01c38de8641dc616c5c1fff6d113606f24c0348f19",
-      "git_blob": "a208989f4edb4630a36fc73acb3a613a32310252",
+      "bytes": 27722,
+      "lines": 810,
+      "sha256": "ec61045e7cebd21edd96c17e8943115aa3aad49ac169dbe11da4af2537eeae73",
+      "git_blob": "92cffc07de7210489041466c9e81497c7e6a3fe1",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Column definition for the search dialog."
@@ -3815,10 +3815,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 640726,
+      "bytes": 640727,
       "lines": 14989,
-      "sha256": "416275ec42c138f8d9b4d1d61caba131f1c859c161642969e8813b06022810d6",
-      "git_blob": "9a465950a9a518c528d916f605e94c648d007df0",
+      "sha256": "558024cedb514765d76e975e287820dc37b0b5114c235b05dc1bdfefec015459",
+      "git_blob": "2eae01a8312c0415fb1ffbb0e46b082b3c08b202",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,18 +3827,18 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "c7a74d8f1486fbafb168724881398585cd74e81f4eafbdcf6671ab7340e7ca4c",
-      "git_blob": "13850f4cc7a50096f016dff5d123428ec5ad819d",
+      "sha256": "5d8705e50100466f1e60cea9c8056c4150299f0dae208120847c4937f2b470a7",
+      "git_blob": "42889ee8c1ebc2365ec4622ab4f2cc21bd5148b0",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222200,
+      "bytes": 222201,
       "lines": 871,
-      "sha256": "2ab560178c67f6bc10230eb058a0b17dca18640e259c924e9fcd4c137b02ee51",
-      "git_blob": "7902bd84c3e3325cdd154c3804765fdbe42b07bd",
+      "sha256": "59bcceb33256be2e483832eee4a69c2d652adc323089b34442e6e068f11006e1",
+      "git_blob": "db079c7531cd4e6fc1d5bcddebbff6fcb2bcade2",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "a6d0418a6dbd331a43116f1d983150cef6095a1e8997f4d698be27c6e11edf04",
-      "git_blob": "42707309ffa55981c1b1e512f694698f4e844c5f",
+      "sha256": "efb34ed4159a455108deee6a348b7a4744927ae3e41436d2c20db7e7b502fde7",
+      "git_blob": "b78378eaa40eeb49e7811acfba4823bb93f8c313",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -7405,10 +7405,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 29546,
-      "lines": 598,
-      "sha256": "ecc6ea8e5c18da075a6a0e373099387cf2dbc0f12cd29b68c445255f729835ec",
-      "git_blob": "0a3b32452527542d73e0530e722edf63750bd0e7",
+      "bytes": 32189,
+      "lines": 655,
+      "sha256": "c28b7ec2b21aab41327ed94d7de2597b0d111dd7eb4b5798285f2cd79f9445e9",
+      "git_blob": "ab53dcd08aff755d1e418cc8180aa03b4cea55de",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
