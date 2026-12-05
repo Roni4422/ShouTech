@@ -16,6 +16,17 @@ namespace Kern.Tests;
 public class UsrPrefTests
 {
     [Theory]
+    [InlineData(false, "en", "ar", "ar")]
+    [InlineData(true, "fr", "ar", "fr")]
+    [InlineData(false, "en", "fr", "fr")]
+    public void FirstRunLanguage_UsesConfiguredDefaultUnlessUserChose(
+        bool hasExplicitPreference, string savedLanguage, string configuredDefault, string expected)
+    {
+        Assert.Equal(expected, LangDirSv.ResolveStartupLanguageCode(
+            hasExplicitPreference, savedLanguage, configuredDefault));
+    }
+
+    [Theory]
     [InlineData("ar-SA", "en", "fr", "ar")]
     [InlineData(null, "fr-CA", "ar", "fr")]
     [InlineData(null, null, "tr-TR", "tr")]
