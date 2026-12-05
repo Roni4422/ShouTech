@@ -1250,7 +1250,7 @@ private string? ParentCodeForNewCategory()
         return node.Item.Code;
     if (node.Parent is { IsGroup: true } parent)
         return parent.Item.Code;
-    return ResolveCategoryCode(node.Item.Category);
+    return ResolveCategoryCode(node.Item.DirectoryParentCode);
 }
 
 private string? ResolveCategoryCode(string? category)
@@ -1283,14 +1283,14 @@ private void NewCategory_Click(object sender, RoutedEventArgs e)
 
 private string ResolveCategoryDisplay(MatDirListItem item)
 {
-    var groupCode = FirstNonEmpty(item.GroupCode, item.Category);
-    if (string.IsNullOrWhiteSpace(groupCode))
+    var parentCode = item.DirectoryParentCode;
+    if (string.IsNullOrWhiteSpace(parentCode))
         return "-";
-    var code = ResolveCategoryCode(groupCode);
+    var code = ResolveCategoryCode(parentCode);
     var record = code is null
         ? null
         : _groupRecords.FirstOrDefault(x => string.Equals(x.Code, code, StringComparison.OrdinalIgnoreCase));
-    return record is null ? groupCode : $"{record.Code}  {DisplayGroupName(record)}";
+    return record is null ? parentCode : $"{record.Code}  {DisplayGroupName(record)}";
 }
 
 private void ShowMaterialSummary(MatDirListItem item)
