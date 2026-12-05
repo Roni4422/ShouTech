@@ -51,6 +51,8 @@
                   SelectionUnit="FullRow"
                   Language="en-US"
                   MouseDoubleClick="DgResults_MouseDoubleClick"
+                  PreviewMouseLeftButtonDown="DgResults_PreviewMouseLeftButtonDown"
+                  SelectionChanged="DgResults_SelectionChanged"
                   KeyDown="DgResults_KeyDown">
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow">
