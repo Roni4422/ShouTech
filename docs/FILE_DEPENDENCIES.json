@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "4875a80945999b2f2a59396d4f249e4b4ad9423c",
+  "generated_from_commit": "577a259fe3102afbd6accbd57ae9b6e59baf7d5d",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2535,10 +2535,10 @@
     },
     {
       "path": "app/Views/PosWin.cs",
-      "bytes": 95171,
-      "lines": 1546,
-      "sha256": "85c7db71d2d815c5c965ac6e2b0e8026eeca3f6fcffed34ef50028ee0b48433d",
-      "git_blob": "42a331909a62bc8e70d67b02676271be90c694dd",
+      "bytes": 95394,
+      "lines": 1556,
+      "sha256": "5e90631ce2f660d47da34c10205dab25f2777ffd63c35ffe3568cd2bd365326b",
+      "git_blob": "126bc09cdc95776feade59d015a9a07fcad66ad7",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Retail cashier workspace. Final invoice posting remains in the existing invoice workflow."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 639988,
       "lines": 14971,
-      "sha256": "259ef8b2d150f7bac484940d55c4a9109356ce190a6f7a8a6ee270d9adac1159",
-      "git_blob": "3082dbb9b88028bc2be6e020140e38611ccc0685",
+      "sha256": "958053b0caa1c6e12ead46314d1cc2275d179adf33ca3f424d5ccc7fa2beed62",
+      "git_blob": "1557f315f2ffe5332242f57395b6423a1acc351c",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "e718b8727667ec32201d6fd45e136326b18452398c2f546dd6744a5195cce242",
-      "git_blob": "6e19a720621f539ba2a2af864c7fb134a91b2e51",
+      "sha256": "f6354f2a7ea4da42ca58846c39694cd385239ed0f50d762d5f9f79f952331543",
+      "git_blob": "dd8d30d8768ee5aff5f9a43bd3ee7bf572f79878",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 221995,
       "lines": 870,
-      "sha256": "a1b15d97aecdfa684bd14a928d9106403c69bd5064dd7425bb1edb484da2bc92",
-      "git_blob": "71f3fe78d0bd1d87e4f4ca44826f425706bd88c1",
+      "sha256": "59a28b1460cff0e14080d884bd75f37a1b2aaa4c6d333bb2f4b5e24f78a0dab4",
+      "git_blob": "3a7ed7c5d8d8f57f0744271030d8091f7200aca0",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365106,
       "lines": 11898,
-      "sha256": "6a2008f0ca1733579e18868118a40c6e3a5d80fd4cf320fb65a05dedf5102c3e",
-      "git_blob": "901961140b4ee5dac12f3715f88b71f0972f88b4",
+      "sha256": "e3b26d0ff75ed939131539e36e2b0a89c9b5b580e2c1549f5fc4d1cafdfd595c",
+      "git_blob": "5f2ef40a9d887a6c185792e540035b39a9abd505",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6835,10 +6835,10 @@
     },
     {
       "path": "tests/Kern.Tests/UsrPfT.cs",
-      "bytes": 6301,
-      "lines": 174,
-      "sha256": "73ae60091dc9ca26a1f351b8c5bd953312b09982d4aaa5e1bfea086fbc82575e",
-      "git_blob": "a733472b028059b8a4db0de4b0275463e5f5b8ee",
+      "bytes": 6321,
+      "lines": 175,
+      "sha256": "1d360c752264a4e14fa73a59c37f457b097c7c5fa48a44fd3ddf9bc9b38ae0a3",
+      "git_blob": "e6ca5aca09186e4d30168631c10d3b14d3a6729e",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares UsrPrefTests"
