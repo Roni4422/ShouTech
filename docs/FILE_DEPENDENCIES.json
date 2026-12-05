@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "0980fec37c8ad86b8b08dc5cca1dda763c30e029",
+  "generated_from_commit": "d701190bc5a09f1ad675249115712b8a6bad322d",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -1275,10 +1275,10 @@
     },
     {
       "path": "app/SvcApp/TaxSvc.cs",
-      "bytes": 76238,
-      "lines": 1407,
-      "sha256": "ff9a144ee01024bd4dbb3f08849d3303238c5bbd7a65154034effc349725b6b3",
-      "git_blob": "3dcd3ec61e71fb42e5474ff239fe01403b4cf901",
+      "bytes": 86654,
+      "lines": 1542,
+      "sha256": "da72446bfbdd34e0435a042bae61485fff2f68c6ccb7b1a6554899a4712af62a",
+      "git_blob": "4a85e713a738ad880a46be47a02eb916f4137309",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Resolves tax settings and effective-dated rules for the active company."
@@ -2155,10 +2155,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 180695,
-      "lines": 3807,
-      "sha256": "986e98a0ce9ec60a0f29837f1c788c722a80f61b1f6c25a739d9d60d95b79664",
-      "git_blob": "d0a9864b96c67977e61f87840b96d5abad6f6e9b",
+      "bytes": 181775,
+      "lines": 3837,
+      "sha256": "56601a3d2ffc27d236a1c148ed0df2c9caee7b802c4da41c82943ca3d6212ec3",
+      "git_blob": "594c299e02bd120b270ff1cfc89c7fb6152a6d04",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -2855,20 +2855,20 @@
     },
     {
       "path": "app/Views/SerWin.xaml",
-      "bytes": 3385,
-      "lines": 86,
-      "sha256": "03a5383b3decf9c5b901562a724ea688f0129ed2364c427eceba6d83f95a9429",
-      "git_blob": "ab23db63e950289424c1d4125cc9cf038139a06b",
+      "bytes": 4260,
+      "lines": 101,
+      "sha256": "6108242aa4e8c85363dd2860ffc057fe1e4f763dd8d2262adbdcdf2678738f68",
+      "git_blob": "a7f700ea3517a06c55fd76da2085e24ac4081345",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.SerWin"
     },
     {
       "path": "app/Views/SerWin.xaml.cs",
-      "bytes": 21599,
-      "lines": 649,
-      "sha256": "23d200580e1db72d5f4255032f44cf3e04d4dc3ec4adedad23671d0c99bdf591",
-      "git_blob": "82459d94f271f05d8a5e8e4c713f465106b1897b",
+      "bytes": 25547,
+      "lines": 749,
+      "sha256": "3f91b5400dfa9df50d314d01c38de8641dc616c5c1fff6d113606f24c0348f19",
+      "git_blob": "a208989f4edb4630a36fc73acb3a613a32310252",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Column definition for the search dialog."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 640726,
       "lines": 14989,
-      "sha256": "2953684abd41cbf795c5f8f5492140ac2ae3676331a1e45adbeabee30a1f902d",
-      "git_blob": "09818e1b3fbe05ab08430538a438a750b8629251",
+      "sha256": "416275ec42c138f8d9b4d1d61caba131f1c859c161642969e8813b06022810d6",
+      "git_blob": "9a465950a9a518c528d916f605e94c648d007df0",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "d0054bc2e1f175bb5b7882b9a4b14d3616211e1e4dfadc87fe3940161eee9255",
-      "git_blob": "b30b204b5cd156d643f71b96f7af4f331a7cd2e7",
+      "sha256": "c7a74d8f1486fbafb168724881398585cd74e81f4eafbdcf6671ab7340e7ca4c",
+      "git_blob": "13850f4cc7a50096f016dff5d123428ec5ad819d",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222200,
       "lines": 871,
-      "sha256": "d8e90059b54fc3ec7f48bcb2430d9310ca5d46d021a8255e6701377dc17451b0",
-      "git_blob": "520ce1194979b6e9370ee486efe324f93ac517d1",
+      "sha256": "2ab560178c67f6bc10230eb058a0b17dca18640e259c924e9fcd4c137b02ee51",
+      "git_blob": "7902bd84c3e3325cdd154c3804765fdbe42b07bd",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "1936fe85ffc4fc94d306cdaca0355fc770bad111656b2b016e311af613945ea3",
-      "git_blob": "cba8170c8eec20bcdbe2f691a5844eea3e851834",
+      "sha256": "a6d0418a6dbd331a43116f1d983150cef6095a1e8997f4d698be27c6e11edf04",
+      "git_blob": "42707309ffa55981c1b1e512f694698f4e844c5f",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
