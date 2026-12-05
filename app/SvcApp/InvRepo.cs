@@ -4199,7 +4199,7 @@ public static class InvRepo
             }
             var exact = candidates.Where(a =>
                 string.Equals(a.Code, needle, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(a.Name, needle, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(a.AccountName, needle, StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(a.Name, needle, StringComparison.OrdinalIgnoreCase)).ToList();
             if (exact.Count == 1)
                 return exact[0].Code;
