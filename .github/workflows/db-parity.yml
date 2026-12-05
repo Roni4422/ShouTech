@@ -1,6 +1,7 @@
 name: Database Parity Check
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [ "main", "reduce", "reduce-latest-2026-12-04" ]
   push:
