@@ -179,19 +179,6 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
         Loaded += (_, _) => PositionOnRightWithPadding();
     }
 
-    protected override void OnRestoreWindowState()
-    {
-        base.OnRestoreWindowState();
-        if (_pickerMode || _directoryMode || Width > Height)
-            return;
-
-        var area = SystemParameters.WorkArea;
-        Width = Math.Min(1500, Math.Max(1080, area.Width * 0.9));
-        Height = Math.Min(820, Math.Max(600, area.Height * 0.82));
-        if (Width <= Height)
-            Width = Math.Min(area.Width * 0.94, Height * 1.4);
-    }
-
     private void PositionOnRightWithPadding()
     {
         const double padding = 20;
@@ -293,9 +280,10 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
 
     private static void CollectMatches(AccountNode node, string q, List<AccountNode> result)
     {
-        if (node.Code.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-            node.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-            node.NameEn.Contains(q, StringComparison.OrdinalIgnoreCase))
+        if (LookupSearch.MatchScore(
+                $"{node.Code} {node.Name} {node.NameEn}",
+                q,
+                node.Code) > 0)
             result.Add(node);
 
         foreach (var child in node.Children)
@@ -1341,11 +1329,11 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
 
     private sealed class ImportedAccount
     {
-        public ImportedAccount(string code, string parentCode, string name, string nameEn, string typeLabel)
+        public ImportedAccount(string code, string parentCode, string nameAr, string nameEn, string typeLabel)
         {
             Code = code;
             ParentCode = parentCode;
-            Name = name;
+            Name = nameAr;
             NameEn = nameEn;
             TypeLabel = typeLabel;
         }
