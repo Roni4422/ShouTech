@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "2ff7d9bd819814266f895d03ba7e7a4f168fe2db",
+  "generated_from_commit": "9fd6074ed6a77a857e3e05fedaf9de73f95a339f",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3165,10 +3165,10 @@
     },
     {
       "path": "dba/mig/checksums.json",
-      "bytes": 102322,
-      "lines": 2288,
-      "sha256": "dff823ef995ec60ec79ebf256b2883761f85e4264f7114b8e126338319dc99d7",
-      "git_blob": "e1f78158c7c11c37c66a6fa0f7a0814ffca43d23",
+      "bytes": 102476,
+      "lines": 2290,
+      "sha256": "d2d68219c53354a8fa0f90b0673691ac9a7c508dc41e51e995a143ac6423b232",
+      "git_blob": "ae0c0a64cf1504c93ea818122ca5e4e22973cd66",
       "role": "Structured configuration, localization, or data",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Structured configuration, localization, or data"
@@ -3355,10 +3355,10 @@
     },
     {
       "path": "dba/mig/sqlite/sys.sql",
-      "bytes": 308774,
+      "bytes": 308904,
       "lines": 2321,
-      "sha256": "db8faa178c82269e22df156eb4e70731b7fb8abe1c06f2377a1fc9ff39a94cca",
-      "git_blob": "de41a003fb824c6a24720ad4284e9c616dd8f3e3",
+      "sha256": "9067154c6ba9eb8502a6e82f98df6cc091b3bf45e84970e270f412a082716d30",
+      "git_blob": "9b2ee70728ca8cfad239f4d2255d86b7eba98a19",
       "role": "Database schema or migration SQL",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Database schema or migration SQL"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "7f370d7d78d95326effae2866a48ed8932ea15b7b2bc86a09cd1648c39c3fe1f",
-      "git_blob": "5fd09e04f702f48534896589ec49df4d1715bae7",
+      "sha256": "9317272f7564661116375c4f5c3556762a7345f272d4b66d112963e6eb3de827",
+      "git_blob": "f96af62a731a136d8dd3cced5ea20c805f31cf14",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "f1288d6dc3d5e4f372c610ce3a5904000a49ba9f434409ca9575e0cfa32247c6",
-      "git_blob": "7130a4aea1713fa829d3cd6e59ecb438c9409827",
+      "sha256": "a257fbfe6f726108c303c8933edba15413a5b1c5eefdbddf46a68482e5af687d",
+      "git_blob": "b95a319430aef33aba3a87e43a9b99dfef83d559",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "460b9f83d18108ec3583bec9eebbbcc9dc3f742a4a151705e25a8a89dd5794bb",
-      "git_blob": "1b602133478883cd47ed2aeda8242402de970a2d",
+      "sha256": "f963cdf1db5361c0909503eb6037d7ec830221c6ce8fdde2d020fae2c4cbb123",
+      "git_blob": "3931df319691884f3e2637fff538705d7b9fc9fb",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365297,
       "lines": 11904,
-      "sha256": "ce2a53bbd748981ef4d633d3ac03ff30b24badaece6226b199b8da7b4e76aff4",
-      "git_blob": "25d54726b9e7762520a54c1c5f8f8c1ad59fe3f4",
+      "sha256": "2511c31710253284cb88ef33d6e56ffd1ffbaaa7b7691395f687cac22186b739",
+      "git_blob": "2a7fcd0dfddff48251640feed6463ea630f8fca6",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
