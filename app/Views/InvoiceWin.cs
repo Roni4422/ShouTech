@@ -777,16 +777,30 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         chooserStrip.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         chooserStrip.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         chooserStrip.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var searchPanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        // Use explicit columns so the localized F3 caption keeps its
+        // measured width in both LTR and RTL layouts.
+        var searchPanel = new Grid
+        {
+            MinWidth = 360,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        searchPanel.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        searchPanel.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(220) });
         var lblSearch = new TextBlock
         {
             Text = Tf("Invoice.QuickSearch", "Quick search (F3)"),
+            MinWidth = 128,
+            TextWrapping = TextWrapping.NoWrap,
+            TextTrimming = TextTrimming.None,
+            TextAlignment = TextAlignment.Right,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(2, 0, 2, 0)
         };
         _txtQuickSearch.Width = 220;
         _txtQuickSearch.Margin = new Thickness(2, 0, 2, 0);
         _txtQuickSearch.KeyDown += QuickSearch_KeyDown;
+        Grid.SetColumn(_txtQuickSearch, 1);
         searchPanel.Children.Add(lblSearch);
         searchPanel.Children.Add(_txtQuickSearch);
         Grid.SetColumn(searchPanel, 0);
@@ -1131,10 +1145,13 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     /// <summary>Currency lookup plus its equivalence field in one cell.</summary>
     private Grid BuildCurrencyField()
     {
-        var host = new Grid();
-        host.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        host.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        host.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(68) });
+        // Reserve enough width for all three elements. The previous
+        // fixed 68px equivalence slot could force the localized label
+        // into the currency field on compact window widths.
+        var host = new Grid { MinWidth = 212 };
+        host.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 60 });
+        host.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 76 });
+        host.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(76), MinWidth = 76 });
 
         var currency = LookupField(_txtCurrency, () => ResolveCurrencyField(fromSearch: true));
         Grid.SetColumn(currency, 0);
@@ -1146,11 +1163,15 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(2, 0, 2, 0)
         };
+        equivalenceLabel.MinWidth = 76;
+        equivalenceLabel.TextWrapping = TextWrapping.NoWrap;
+        equivalenceLabel.TextTrimming = TextTrimming.None;
+        equivalenceLabel.TextAlignment = TextAlignment.Right;
         equivalenceLabel.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
         Grid.SetColumn(equivalenceLabel, 1);
         host.Children.Add(equivalenceLabel);
 
-        _txtEquivalence.MinWidth = 56;
+        _txtEquivalence.MinWidth = 64;
         Grid.SetColumn(_txtEquivalence, 2);
         host.Children.Add(_txtEquivalence);
         return host;
