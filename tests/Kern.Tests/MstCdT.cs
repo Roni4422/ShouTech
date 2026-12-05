@@ -449,6 +449,8 @@ public class MasterCardServiceTests
         Assert.Equal(party.Id, Assert.Single(await service.SearchPartiesAsync(Company, "C", "Farwaniyah")).Id);
         Assert.Equal(party.Id, Assert.Single(await service.SearchPartiesAsync(Company, "C", "Block 4")).Id);
         Assert.Equal(party.Id, Assert.Single(await service.SearchPartiesAsync(Company, "C", "234235235")).Id);
+        Assert.Equal(party.Id, Assert.Single(await service.SearchPartiesAsync(Company, "C", "555888")).Id);
+        Assert.Equal(party.Id, Assert.Single(await service.SearchPartiesAsync(Company, "C", "666777")).Id);
 
         // Soft-deleted child details must no longer make a party searchable.
         var address = Assert.Single(await service.GetPartyAddressesAsync(Company, party.Id));
