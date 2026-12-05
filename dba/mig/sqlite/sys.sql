@@ -2221,8 +2221,6 @@ DROP TRIGGER IF EXISTS trg_materials_name_sync_from_name;
 DROP TRIGGER IF EXISTS trg_materials_name_sync_from_legacy;
 -- @if-column-missing materials.name
 ALTER TABLE materials ADD COLUMN name TEXT NOT NULL DEFAULT '';
--- @if-column-exists materials.name
-UPDATE materials SET name = name WHERE TRIM(COALESCE(name, '')) = '' AND TRIM(COALESCE(name, '')) <> '';
 -- @if-column-exists materials.name_en
 UPDATE materials SET name = name_en WHERE TRIM(COALESCE(name, '')) = '' AND TRIM(COALESCE(name_en, '')) <> '';
 UPDATE materials SET name = code WHERE TRIM(COALESCE(name, '')) = '';
@@ -2234,8 +2232,6 @@ ALTER TABLE materials DROP COLUMN name_print_en;
 ALTER TABLE materials DROP COLUMN name_print_ar;
 -- @if-column-exists materials.name_en
 ALTER TABLE materials DROP COLUMN name_en;
--- @if-column-exists materials.name
-ALTER TABLE materials DROP COLUMN name;
 
 -- 076: durable posting recovery keys on commercial documents.
 -- @if-column-missing sales_documents.posting_operation_key
