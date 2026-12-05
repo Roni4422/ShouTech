@@ -547,18 +547,12 @@ public partial class SerWin : BaseWin
             DgResults.SelectedItems.Clear();
             _view.Clear();
 
-            var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            IEnumerable<SerWinItem> candidates = _all;
-            if (!string.IsNullOrEmpty(q))
-            {
-                candidates = _all.Where(item =>
-                    !string.IsNullOrWhiteSpace(item.SearchText)
-                    && terms.All(term =>
-                        item.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase)));
-            }
-
+            // Do not pre-filter SearchText with literal Contains here.
+            // LookupSearch normalizes Arabic variants and scores the combined
+            // searchable fields; an early literal filter would discard valid
+            // matches before that shared matcher gets a chance to evaluate them.
             var src = LookupSearch.Rank(
-                candidates,
+                _all,
                 q,
                 item => string.Join(
                     " ",
