@@ -157,7 +157,7 @@ def audit_material_name_schema() -> None:
         inventory_text = inventory.read_text(encoding="utf-8")
         system_text = system.read_text(encoding="utf-8")
 
-        if not re.search(r"CREATE TABLE IF NOT EXISTS materials\s*\([\s\\S]*?\bname\s+TEXT\s+NOT NULL", inventory_text, re.IGNORECASE):
+        if not re.search(r"CREATE TABLE IF NOT EXISTS materials\s*\([\s\S]*?\bname\s+TEXT\s+NOT NULL", inventory_text, re.IGNORECASE):
             raise RuntimeError(f"{provider}: materials schema must define the canonical name column")
 
         convergence = system_text[system_text.find("140_migration_variant_convergence.sql"):]
