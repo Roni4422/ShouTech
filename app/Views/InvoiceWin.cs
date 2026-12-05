@@ -2079,7 +2079,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             || e.Row.Item is not LineVm line)
             return;
 
-        _materialSuggest?.Dispose();
+        _materialSuggest?.Detach();
         _materialSuggest = new LookupSuggest<MatRepo.MatLookupRec>(
             editor,
             query => Task.Run<IReadOnlyList<MatRepo.MatLookupRec>>(
