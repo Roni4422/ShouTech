@@ -595,9 +595,11 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                 string.Equals(x.Name, text, StringComparison.OrdinalIgnoreCase));
             if (match is null)
             {
-                var partials = items.Where(x =>
-                    x.Code.Contains(text, StringComparison.OrdinalIgnoreCase) ||
-                    x.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
+                var partials = LookupSearch.Rank(
+                    items,
+                    text,
+                    item => item.Name,
+                    item => item.Code);
                 match = partials.Count == 1 ? partials[0] : null;
                 if (match is null && partials.Count > 1)
                     match = PickWin.ShowPicker(this, Title, partials, text);
