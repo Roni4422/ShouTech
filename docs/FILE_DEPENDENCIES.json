@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "c1eb64decce5f1ef796bad48f67f5843fbefa52a",
+  "generated_from_commit": "c2d8ad4eb2be09dccc45be3adaa20a680f96990c",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -905,13 +905,23 @@
     },
     {
       "path": "app/SvcApp/GridEngine.cs",
-      "bytes": 2301,
-      "lines": 44,
-      "sha256": "158d9d13257b6c051cf8c83a0e4de5461111599e48b6757817c6d6be43ac8c17",
-      "git_blob": "d9fc02d1beba5a3cd7371cf6f0df717816b080eb",
+      "bytes": 2343,
+      "lines": 45,
+      "sha256": "3fbc6ae113307dcb6d37f1875624318953296d28d9a3d8a4a40e064988bdd429",
+      "git_blob": "0e7dfef40e1bde54a3d5ec81c7ef616af11f42ce",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Application-wide policy for editable and read-only data tables. Domain windows own their columns and persistence; this engine owns shared Excel-like interaction, virtualization and visual defaults."
+    },
+    {
+      "path": "app/SvcApp/GridSearchBehavior.cs",
+      "bytes": 9704,
+      "lines": 302,
+      "sha256": "235280d06fb8663c230c37050a790a04729c39520ce51dfba4d7277237a64f4d",
+      "git_blob": "6e82f4ffed334060bf63fc38f11029b10e7993c7",
+      "role": "C# source; inspect declarations and callers for semantic impact",
+      "area": "Desktop presentation layer and user interaction",
+      "description": "Adds one consistent Ctrl+F table search to every grid using GridEngine. The search is applied to visible bound columns and preserves any filter already owned by the window."
     },
     {
       "path": "app/SvcApp/InfoSvc.cs",
@@ -925,10 +935,10 @@
     },
     {
       "path": "app/SvcApp/Inventory.cs",
-      "bytes": 159695,
-      "lines": 3290,
-      "sha256": "4f61b4e5c9ec7a933878a8d801a6e47e40254726e26d39996561047fef78ef2d",
-      "git_blob": "3b28a58612a680ca8411a1bd8ef3c8a8716b61ae",
+      "bytes": 160097,
+      "lines": 3299,
+      "sha256": "06cd1e8423aec04e4f10bceeffb81d4d1b5e5f5ee9e9bc032d00528e2a57e9f3",
+      "git_blob": "f2e066263be859495ab03facaea7c7006d5da8d3",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Inventory service. Protected by License (CanWrite + Module INV) and Permissions."
@@ -1535,10 +1545,10 @@
     },
     {
       "path": "app/Views/BaseWin.cs",
-      "bytes": 69820,
-      "lines": 1655,
-      "sha256": "eba09aacf2c016f55be3e9bd947b081c2c6142a9f1e30cf5030987485dd0498a",
-      "git_blob": "6f74df1b1ca75d10cb324647d0deb73784c43992",
+      "bytes": 70176,
+      "lines": 1665,
+      "sha256": "e648a93eecbe442ef5d1d2e6362442357e3c5cfe780c8f81935656ccb333e7d2",
+      "git_blob": "6e091e622f5111efeb7c843670bcfa0474ff5190",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Mandatory abstract base class for every secondary window in ShouTech ERP. Enforces the shell contract automatically for all derived windows: 1. Language - re-localizes live when the shell language changes. 2. Flow direction - RTL/LTR derive"
@@ -1735,10 +1745,10 @@
     },
     {
       "path": "app/Views/ChqWin.cs",
-      "bytes": 32616,
-      "lines": 690,
-      "sha256": "ee63d1227b2c560aeb001ef09e4a69189920ef4c5e82f85b2aa9ec2419ef3e53",
-      "git_blob": "052db182ad3641bfcd760bd9701237604b50af69",
+      "bytes": 34917,
+      "lines": 741,
+      "sha256": "804933cd61b9fbaaf065d2c6efe817f8812f97cfcc4746f11a3a884e61db22d3",
+      "git_blob": "eedf0da13568c9b8650d78193d0905a7d7d142ae",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Cheque batch window (RS-4): each grid row is an individual cheque sharing the header context (date, portfolio/box account, currency). Save inserts the batch and posts ONE receipt/payment journal entry PER CHEQUE through ChequeService (Step "
@@ -1905,10 +1915,10 @@
     },
     {
       "path": "app/Views/CshWin.cs",
-      "bytes": 54773,
-      "lines": 1131,
-      "sha256": "123a5b4d38121679f989fe09433e1a421bbb3f12152cbd22e215d08419420401",
-      "git_blob": "426cdd81b23218f5a9c7f064b0538ace87549756",
+      "bytes": 59193,
+      "lines": 1222,
+      "sha256": "9ba21244b981b0a63b6f16e46a60a419706dc3af2467be68440993a20c87b243",
+      "git_blob": "180b9db03c9a8a03cafb5f8d0c213909b1be4682",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Cash voucher (RS-3): Receipt / Payment over the journal engine. Save creates a balanced draft through JournalService (Receipt: Dr Box, Cr lines; Payment mirrored). Posting is blocked while the header Amount differs from the sum of lines (ER"
@@ -2445,10 +2455,10 @@
     },
     {
       "path": "app/Views/OrdWin.cs",
-      "bytes": 96642,
-      "lines": 2061,
-      "sha256": "5d883145d6f5b30772b43d508fdeb47d89d046792692a6776f10910e25cf43f1",
-      "git_blob": "d0dad91f4f61b3f08577cbdd0c41950dcb1a7d2c",
+      "bytes": 99830,
+      "lines": 2130,
+      "sha256": "0e3338ce1ab216704db7e1c3885d8dca3b9fa41fcd2a6869f2d29712930436fc",
+      "git_blob": "712cce15c5f35642d7d9a260f8e37e8b31d2a029",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Sales / purchase order window (RS-5). Orders are commitment documents on the commercial-document engine (sales_documents / purchase_documents): they post no GL and no stock. Save/Post/Close/Cancel persist through OrderService; Convert creat"
@@ -2505,10 +2515,10 @@
     },
     {
       "path": "app/Views/PosReturnWin.cs",
-      "bytes": 25962,
-      "lines": 487,
-      "sha256": "4272f0958a7dcef8a76014d26ef9ba50cc6332de4d3898ab704f1ae580a059a5",
-      "git_blob": "399c3871b39a6e4a7c8bf7f75e23896d3223d7d9",
+      "bytes": 26377,
+      "lines": 493,
+      "sha256": "65eaa331e9377c8959e65e8eaf5fd2a6fb695ddeea006efede051cc3635cd176",
+      "git_blob": "cfd16bdf0da686e365b4cf858861404fc56cf4c3",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "POS return window (Build POS 066): loads a posted POS bill by number, shows sold / already-returned / returnable per line, takes return quantities (validated against the original — POS-1006), and a refund split (cash / card; the remainder i"
@@ -3837,8 +3847,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 642517,
       "lines": 15025,
-      "sha256": "b2fe446f578b1c5dc57ba96367da2e66c0e7eae3b10099cb524c474003e8509a",
-      "git_blob": "60748998cd4ff82b16431132155386c015a37b17",
+      "sha256": "c46cb8ded6aafb5952bec8ea17ca491a07dee97eb185dcdb400d7e929f0bd028",
+      "git_blob": "864f590b37d84c660445c01c445af57b0bbc4373",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3847,8 +3857,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "01ab6b6c97ab0c13df33bd234143b12c379ca3012b687291a64823157dadefdc",
-      "git_blob": "a51bdc1e4a820b84fdb9e0aaa020b2e37c1bc51e",
+      "sha256": "00ca1806e58765caabfa5fece1615bab49c0766b7271c7a928f680e4d01a39b1",
+      "git_blob": "c89f1b2c1852b0c900e03769b757b82ff730edd2",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3857,8 +3867,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222903,
       "lines": 873,
-      "sha256": "e06b3bc5f050451029c808255c8c65fe589826010418b452bca8a4212d3a0071",
-      "git_blob": "de539d9ef2dcf5d7c2f76222a92d7fe76260ed41",
+      "sha256": "b3e59304e871ba093a0e266fba98ff6382a2878ab5bef8c8258a4f7624fda931",
+      "git_blob": "d0cb2f2ffc3d5195fbb29bec8dc166f4ce578830",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3867,8 +3877,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 366543,
       "lines": 11942,
-      "sha256": "550e8d2e6604ab4be7f74b220842dbfbc15ee2bc9b62fdcc3914d3b98fa2ad4d",
-      "git_blob": "f0b6faf6f73cbcb901373cd7499799e58864f850",
+      "sha256": "10e55631fdeb682a84223c8d185195cc57cbb0631310bd46a950ef43f795ea42",
+      "git_blob": "d78348ecd0d1e72c86061bd5b9bbc84d44135ba9",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6095,10 +6105,10 @@
     },
     {
       "path": "src/Infra/PosRp.cs",
-      "bytes": 98552,
-      "lines": 1555,
-      "sha256": "5ec5a286cbd9e77aa29d40886b21cc1072797f7ad8e4d6e65ec37aeba29d5d50",
-      "git_blob": "8ba020511ad83e60afd566f756dd60fa50ad1016",
+      "bytes": 100976,
+      "lines": 1607,
+      "sha256": "4959db337b5d33cc52ef004f6684a5649b889e7ff18e69156607a884e8868387",
+      "git_blob": "771bd250499b144507ff62ea5176aee41829e7b3",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Database providers and infrastructure adapters",
       "description": "Provider-neutral POS persistence (migration 066, docs/BUILD_POS.md): parameterized SQL only, company scoping (by CODE) on every statement, single-transaction writes. Sessions, tenders, held bills and the Z report live here; the sale documen"
@@ -6605,10 +6615,10 @@
     },
     {
       "path": "tests/Kern.Tests/MstCdT.cs",
-      "bytes": 43314,
+      "bytes": 43318,
       "lines": 713,
-      "sha256": "d4c215d43bd80263fcfcba598568995ba8d1eb14a99e000be985445983bee281",
-      "git_blob": "ac908bb4a65985d0d53f50e13349a09db3e21503",
+      "sha256": "e55cef13ab3686b6e7a02a460f6b101550e87efaea3b051c90c99c136d5d00c6",
+      "git_blob": "a2cb8909dfc384dab92df768ea4284113f206c9d",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Chunk B (master cards) coverage: service-layer validation with a fake repository (following Phase3ServiceTests), plus real SQLite repository tests against a temp-file database whose schema comes from migration 031 and the core journal/party"
