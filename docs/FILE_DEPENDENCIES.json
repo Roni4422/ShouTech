@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "3eed29b9604f097e097e9f5feea61d1ee5ab69fc",
+  "generated_from_commit": "2e85b2aae38159ba294e65ef5172503d95a345eb",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2415,10 +2415,10 @@
     },
     {
       "path": "app/Views/MtDrW.xaml.cs",
-      "bytes": 54514,
+      "bytes": 54525,
       "lines": 1671,
-      "sha256": "72fb3289fa264337abf540015e0ef73b53b84eb74b3702c0b84df3248cabd2f4",
-      "git_blob": "c7562b05e243705b1edcf4325c1e142827000fdb",
+      "sha256": "f2d7094618d1e3623fecbda801d68338e908078cd4f825d25bd2f496ef7db2ae",
+      "git_blob": "1e8e3c18ddf5660c91b9c85bf66222a77dd9e4c8",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "One node of the material directory tree (owner grid spec item 6): a group (category) node carries child groups and materials; a material node is a leaf. IsExpanded binds two-way to the TreeViewItem so the template can swap the folder glyph "
@@ -3875,10 +3875,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 647398,
-      "lines": 15131,
-      "sha256": "bf2aabc0444cf27ecf51bd1dfd5e4c686789b492cf6a7743728446ddd3c07b34",
-      "git_blob": "ede2c084a2642ec7cb83f3cd4a43ac3294fb6431",
+      "bytes": 648392,
+      "lines": 15161,
+      "sha256": "abe38b2478652a92677a19b66b3382e34539971b7a971138e93bd6035a8ee519",
+      "git_blob": "4498099079d149a6ed3a353144fcbe42bd5faf4e",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3897,8 +3897,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 224632,
       "lines": 880,
-      "sha256": "562821c7e199243f45d7efc0262258be7288e89670201057d0390de8c13dc9ac",
-      "git_blob": "e118e779891c05984d098bbc5191ef9178069652",
+      "sha256": "f7e99f3089431461acd1b57f89c4d36d631b7163dbee4cda38fc5b40146a7048",
+      "git_blob": "952a6c11174d6d98757074459828c6cd1f4d5799",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -6665,10 +6665,10 @@
     },
     {
       "path": "tests/Kern.Tests/MtCdTt.cs",
-      "bytes": 20316,
+      "bytes": 20319,
       "lines": 460,
-      "sha256": "50640b310c034bf21be7bb7239878cd4a3ed16bf1451c1e30b444e3cdc997654",
-      "git_blob": "5f10600f92a4c69ec2f5fca478a57695b4dac3f0",
+      "sha256": "be0173704fd6726d4a902e4d0fb91e495f6e4485691770bb43730141d8035725",
+      "git_blob": "80542bad1b66bdd36a09fdc62677677709ed9632",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Material-card persistence round-trip facts (owner audit, 2026-11-17): every field the card collects must come back from MatRepo.LoadById unchanged, and one material's child rows (specifications, extra barcodes, price lines, suppliers) must "
