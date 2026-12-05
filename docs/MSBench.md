@@ -1,7 +1,7 @@
 # Microsoft Product Engineering Benchmark
 
-**Branch:** `reduce`  
-**Baseline reviewed:** 2026-12-04  
+**Branch:** `reduce-latest-2026-12-04`  
+**Baseline reviewed:** 2026-12-05  
 **Purpose:** Raise ShouTech's engineering quality by benchmarking relevant Microsoft products. This is a quality and engineering comparison, not a claim that an ERP should reproduce unrelated Microsoft product features.
 
 ## Benchmark rules
@@ -18,6 +18,8 @@
 |---|---|---|
 | Windows 11 / Fluent guidance | Window chrome, navigation, layout, DPI, RTL, keyboard, touch, accessibility | Visual/runtime matrix across windows, languages, scaling, resize and input methods |
 | Word / Excel / Office | Document editing, grids, clipboard, keyboard workflows, printing, recovery | Scenario tests for editing, copy/paste, undo, validation, print preview and printer output |
+| Dynamics 365 Business Central | ERP finance, inventory, purchasing, sales, dimensions, approvals, role centers and audit | End-to-end posting scenarios, journal/stock reconciliation, period close, role/approval checks and module-upgrade compatibility |
+| Power BI | Semantic models, KPI definitions, dashboards, drill-through and row-level security | Measure consistency, filter propagation, refresh/lineage checks and row-level security tests |
 | Visual Studio | Error diagnostics, logs, traces, crash reports, performance profiling | Coded error coverage, correlated logs, reproducible diagnostics, actionable support export |
 | SQL Server | Transaction integrity, security, backup, restore, audit, indexing and recovery | SQLite/PostgreSQL parity, fault injection, restore drills, concurrency and query plans |
 | Microsoft Defender | Local protection, tamper resistance, detection and response boundaries | Threat model, security tests, signed updates/artifacts, audit evidence and incident workflow |
@@ -47,7 +49,7 @@ This baseline is intentionally conservative. Some repository documents are histo
 
 - **Arabic direction conflict:** a single resolver now prefers the live localization catalog. At startup, an explicit user choice (LangSet=true) wins; otherwise AppCfgSvc.Languages.Default supplies the first-run language. Company.DefaultLanguage remains company metadata, not global UI direction. The first-run picker now uses that configured default, and ribbon language changes persist the explicit-choice flag. The main-window attached language stamp no longer overrides live language for child windows. Resolver precedence has unit tests; RTL visual behavior still requires Windows runtime evidence.
 - **Field and startup consistency:** startup single-line fields now use the same 22px token as all other input fields. Startup company/login/language/splash dimensions are centralized and enlarged within the 50%-work-area screen-fit rule. This is not a DPI or visual pass until the Windows matrix is recorded.
-- **Custom modules:** customers can now select enforced add-ons in LicenseWin and create a signed activation request for a custom scope. Core ERP modules are always included; no module activates until a vendor-signed license is imported. The app does not yet contain a payment checkout, live pricing or order-management backend.
+- **Custom modules:** customers select enforced add-ons in LicenseWin; core modules are automatic, and existing non-trial entitlements are retained. The signed request is verified and preloads the vendor License Creator's company/module/limit fields; the CLI verifies it again before issuing. Activation still requires importing the vendor-signed license. Direct payment, live pricing and order management remain gaps.
 - **Microsoft comparison remains evidence-based:** Windows 11/Fluent is the reference for window chrome, direction, DPI and accessibility; Office/Excel for grids, keyboard and clipboard; Visual Studio for diagnostics; SQL Server for transaction/recovery discipline (while ShouTech currently supports SQLite/PostgreSQL); Defender for threat controls; Teams for offline delivery; Edge for signed distribution and rollback. No numeric Microsoft-equivalence score is published without matching runtime evidence.
 
 ## CI findings from this review
