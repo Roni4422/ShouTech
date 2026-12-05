@@ -118,8 +118,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private IReadOnlyList<CardStore.LookupRec>? _salesRepLookupCache;
     private IReadOnlyList<CardStore.LookupRec>? _warehouseLookupCache;
     private IReadOnlyList<CardStore.LookupRec>? _costCenterLookupCache;
-    private LookupSuggest<MatRepo.MatRec>? _materialSuggest;
-    private IReadOnlyList<MatRepo.MatRec>? _materialLookupCache;
+    private LookupSuggest<MatRepo.MatLookupRec>? _materialSuggest;
 
     // ---- Export header (W5, migration 102) ----
     /// <summary>Export section: shown ONLY for sales invoices (the
@@ -2062,23 +2061,16 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             return;
 
         _materialSuggest?.Dispose();
-        _materialSuggest = new LookupSuggest<MatRepo.MatRec>(
+        _materialSuggest = new LookupSuggest<MatRepo.MatLookupRec>(
             editor,
-            query =>
-            {
-                _materialLookupCache ??= MatRepo.LoadAll();
-                return Task.FromResult(LookupSearch.Rank(
-                    _materialLookupCache,
-                    query,
-                    material => string.Join(" ", material.Code, material.Name,
-                        material.ShortName, material.SearchName, material.AltCode,
-                        material.Gtin, material.SupplierCode),
-                    material => material.Code,
-                    take: 8));
-            },
+            query => Task.FromResult<IReadOnlyList<MatRepo.MatLookupRec>>(
+                MatRepo.SearchLookup(query, 8)),
             material => $"{material.Name}  |  {material.Code}",
-            material =>
+            selected =>
             {
+                var material = MatRepo.LoadById(selected.Id);
+                if (material is null)
+                    return;
                 var match = TaxSvc.MatchMaterial(material.Code, _doc.TaxProgramCode, _doc.DocDate);
                 if (match is not null)
                     FillLineFromMatch(line, match);
