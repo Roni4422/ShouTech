@@ -20,8 +20,9 @@ OLD_CAMEL = "name" + "Ar"
 OLD_UPPER = "NAME" + "_" + "AR"
 
 SNAKE_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_SNAKE) + r"(?![A-Za-z0-9_])")
-PASCAL_RE = re.compile(re.escape(OLD_PASCAL) + r"\b")
-CAMEL_RE = re.compile(re.escape(OLD_CAMEL) + r"\b")
+PASCAL_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_PASCAL) + r"(?![A-Za-z0-9_])")
+CAMEL_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_CAMEL) + r"(?![A-Za-z0-9_])")
+CONTROL_RE = re.compile(re.escape("_txt" + OLD_PASCAL) + r"\b")
 UPPER_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_UPPER) + r"(?![A-Za-z0-9_])")
 
 BUNDLE_DIRS = {
