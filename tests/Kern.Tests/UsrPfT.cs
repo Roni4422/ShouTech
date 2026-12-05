@@ -38,6 +38,16 @@ public class UsrPrefTests
             liveLanguage, commandedLanguage, preferenceLanguage));
     }
 
+    [Theory]
+    [InlineData("ar", true)]
+    [InlineData("fr", true)]
+    [InlineData("en", false)]
+    public void Normalize_PreservesLegacyNonDefaultLanguageAsExplicitChoice(string language, bool expected)
+    {
+        var prefs = FromJson($"{{\"Lang\":\"{language}\",\"LangSet\":false}}");
+        Assert.Equal(expected, prefs.LangSet);
+    }
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
