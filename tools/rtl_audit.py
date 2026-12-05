@@ -411,21 +411,20 @@ def invoice_layout_failures():
         failures.append("InvoiceWin material entry resolver is missing")
     else:
         for needle, label in (
-            ("SerWin.PickMaterial(this", "material search picker call"),
-            ("ApplyPickedMaterial(line, picked)", "selected material application"),
+            ("SerWin.PickMaterials(this", "multi-material search picker call"),
+            ("ApplyPickedMaterials(line, picked)", "multi-selected material application"),
             ("RefreshResolvedMaterialLine(line, moveToQuantity: true)", "selected row refresh"),
         ):
             if needle not in resolver:
                 failures.append(f"InvoiceWin {label} is missing")
 
-    apply_picker = method_body("private void ApplyPickedMaterial(LineVm line, MatRepo.MatRec picked)")
+    apply_picker = method_body("private void ApplyPickedMaterials(LineVm target, IReadOnlyList<MatRepo.MatRec> picked)")
     if apply_picker is None:
         failures.append("InvoiceWin selected material application method is missing")
     else:
         for needle, label in (
-            ("line.MaterialId = picked.Id", "material ID transfer"),
-            ("line.MaterialCode = picked.Code", "material code transfer"),
-            ("line.Description = picked.Name", "material name transfer"),
+            ("ApplyPickedMaterial(target, picked[0])", "first material transfer"),
+            ("_lines.Insert(++insertAt, line)", "additional material rows"),
         ):
             if needle not in apply_picker:
                 failures.append(f"InvoiceWin {label} is missing")
