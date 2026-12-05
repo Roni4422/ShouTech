@@ -39,7 +39,17 @@ public sealed class PosWin : BaseWin, IInfoContextProvider
     private static readonly Brush Teal = ShouTech.App.Services.VisuId.ResolveBrushResource("PosTealBrush", "#087F8C");
     private static readonly Brush Canvas = ShouTech.App.Services.VisuId.ResolveBrushResource("PosCanvasBrush", "#F3F6F8");
     private static readonly Brush PosBorderBrush = ShouTech.App.Services.VisuId.ResolveBrushResource("PosBorderBrush", "#DCE5EA");
-    private readonly TextBox _scan = new() { MinWidth = 180, FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(20), Height = 48, Padding = new Thickness(12, 7, 12, 7), VerticalContentAlignment = VerticalAlignment.Center };
+    private readonly TextBox _scan = new()
+    {
+        MinWidth = 180,
+        FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(20),
+        Height = 48,
+        Padding = new Thickness(5, 1, 5, 1),
+        VerticalContentAlignment = VerticalAlignment.Center,
+        TextWrapping = TextWrapping.NoWrap,
+        AcceptsReturn = false,
+        HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden
+    };
     private readonly ObservableCollection<PosLine> _cart = new();
     private readonly DataGrid _grid = new() { AutoGenerateColumns = false, CanUserAddRows = false, HeadersVisibility = DataGridHeadersVisibility.Column, SelectionMode = DataGridSelectionMode.Single, SelectionUnit = DataGridSelectionUnit.FullRow };
     private readonly TextBlock _subtotal = new() { FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(16), Foreground = Ink };
@@ -89,14 +99,14 @@ public sealed class PosWin : BaseWin, IInfoContextProvider
         Title = "ShouTech | Point of Sale";
         Width = 1360; Height = 820; MinWidth = 660; MinHeight = 360; // Step 12 screen-fit: was 1080x680 — larger than the 50% cap at EVERY profile (sweep worst offender). Touch targets keep the TouchControlHeight family; at the minimum the summary rail scrolls and the cart grid scrolls (see BuildUi).
         Background = Canvas;
+        // POS is a dedicated cashier workspace in both launch paths.
+        // It always occupies the available work area; standalone mode
+        // only changes ownership and the logout hand-off behavior.
+        WindowState = WindowState.Maximized;
         if (_standalone)
         {
-            // The till IS the session window: full work area on
-            // first open (saved standalone geometry wins after
-            // that), no owner, no shell behind it.
             Owner = null;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            WindowState = WindowState.Maximized;
             Closing += OnStandaloneClosing;
             Closed += OnStandaloneClosed;
         }
