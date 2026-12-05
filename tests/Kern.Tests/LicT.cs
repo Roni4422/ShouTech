@@ -58,6 +58,31 @@ public sealed class LicensingTests : IDisposable
     }
 
     [Fact]
+    public void UpgradeRequest_PreservesExistingPurchasedModules()
+    {
+        var selected = ModuleMap.ResolveRequestedModules(new[] { "HR" });
+        var upgraded = ModuleMap.MergeExistingModules(
+            selected, new[] { "MFG", "MULTI_CUR", "WL" }, preserveExisting: true);
+
+        Assert.Contains("HR", upgraded);
+        Assert.Contains("MFG", upgraded);
+        Assert.Contains("MULTI_CUR", upgraded);
+        Assert.Contains("WL", upgraded);
+    }
+
+    [Fact]
+    public void TrialRequest_CanNarrowTrialModuleScope()
+    {
+        var selected = ModuleMap.ResolveRequestedModules(new[] { "HR" });
+        var narrowed = ModuleMap.MergeExistingModules(
+            selected, new[] { "MFG", "POS" }, preserveExisting: false);
+
+        Assert.Contains("HR", narrowed);
+        Assert.DoesNotContain("MFG", narrowed);
+        Assert.DoesNotContain("POS", narrowed);
+    }
+
+    [Fact]
     public void CustomModuleRequest_RejectsUnknownOrUnenforcedAddOns()
     {
         Assert.Throws<ArgumentException>(() =>
