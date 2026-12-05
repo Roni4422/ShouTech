@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "3e34b8f9a480742bd667ee499f2e53fe90436a72",
+  "generated_from_commit": "4ed8c7f1cf753df1d616491909e495c3883a7b10",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -1415,10 +1415,10 @@
     },
     {
       "path": "app/UsrPref.cs",
-      "bytes": 27054,
+      "bytes": 27045,
       "lines": 808,
-      "sha256": "1c02f60bfbd447dafa9b014d4655b44984e5c31f9a8f7d62d1f906d03e5472d4",
-      "git_blob": "544c1b917180d1d9ae47e71a791f6d70b2d7d3f8",
+      "sha256": "c171a956aa10a57966ab7b1bd40dd787e809ebae53a044c8f9f3d3775edfb48c",
+      "git_blob": "fd962cda6d9b8ebf6d4334e3f0da1077eaf9c416",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Safe user preference identifying only the company and its selected database engine."
@@ -3815,10 +3815,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 640449,
-      "lines": 14981,
-      "sha256": "0dac6fdf89456a2a9eb8ee3d3c6f118950844613603de5117ac5b0d0a653d0a9",
-      "git_blob": "eb703e9e09e9a7e578638485d2b770717517e924",
+      "bytes": 640726,
+      "lines": 14989,
+      "sha256": "3c7d253ad42ec7700e2c9430415dbfd85f83fbf3c2775f90f803e9bcc5895587",
+      "git_blob": "6569152f133441b90b6a9e2a326f37e22709204e",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "e94100ccbd7994d7815b55793e85f2977e1b43e7d8a5351a84e61eb483a454bd",
-      "git_blob": "dfebd3f6c9a9a0f9db92e5bff8702939ad8efdb5",
+      "sha256": "da844d601226a94f95ba8d9c6cda589ceb063cc4ae40f987ec4c44df08ab1059",
+      "git_blob": "c667bb69b58b0ca2bbba96a3a36c8fd48f3c3244",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222200,
       "lines": 871,
-      "sha256": "25125e982d7e45698681f5dac61f458573f7a3880bc9d186e46ba71abdc6110b",
-      "git_blob": "87acbf55ebe1326fcbab0aeaa8c147a836990c38",
+      "sha256": "4ca633687ee604b21564715e77b3f52a85025729de77e982ea2aec51ff0aa66a",
+      "git_blob": "77e8f33bc83f185ffca18db70fb1eb440362c588",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "171b2889ecd57f8e4040c7a6373207e81c11bcc854d03d1322fc609d3abea0d2",
-      "git_blob": "a6527b3229250a7962e2756cdaccb5b455726f62",
+      "sha256": "7470aa580445d844292bb9a25197e1c0543f96fc0b1fb0a912e642d7ffe7f826",
+      "git_blob": "5890f7bbfec2fea3df38ff645de80e46a69201fc",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -7405,10 +7405,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 24843,
+      "bytes": 24898,
       "lines": 513,
-      "sha256": "c8a5a6df7eecabde9e3ae6195d1e9d7be6f950b7d4c70b31bb6564caa1df159c",
-      "git_blob": "983439d6499348c8f1f4d9e7fb80c461e861eb14",
+      "sha256": "c222a3f46abcf74a59b04f91d805c9cb0348a415cd5461efab29ae037379f534",
+      "git_blob": "b4dfbd69335fd26b1ab497c9d73e4206e9cced26",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
