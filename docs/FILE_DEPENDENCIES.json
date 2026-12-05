@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "a48b2a5492b9737a4dce277a6d73f90131517a5b",
+  "generated_from_commit": "844d0f8e20c01347a8c599588a063d702a7c4e88",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 644480,
       "lines": 15081,
-      "sha256": "8de2af3347e30494d91ac65f60667df406aafcfa175c1a39d1ba1ceba043bb1a",
-      "git_blob": "fabc72ee866dc82ad40a3156745dee2049fb0966",
+      "sha256": "3fb0e921339276b938b2805ea34460850fd356ba424b4ddac511dbd63971a972",
+      "git_blob": "f0736bc21e31621e03bd66031fba31055361654f",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3857,8 +3857,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222994,
       "lines": 875,
-      "sha256": "3ce01f55457bf053be2c83ed3bb2eea13dd46cca29a468d71c8c2f6ab49d5d78",
-      "git_blob": "e274d5e4ea3ebcd6847064132da04eabe75abf6f",
+      "sha256": "460a7c16050b1b215962a2a7ec8ae042fcfc26e3ebc18ad11eb28c7f38302413",
+      "git_blob": "9c235ca9e4106000c45ede30b3837208c8314bee",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -4045,10 +4045,10 @@
     },
     {
       "path": "docs/MSBench.md",
-      "bytes": 21123,
-      "lines": 161,
-      "sha256": "dfc8b52b9999eda136d5d001dcd474205598e1418d8c914ab0a817ca7425d446",
-      "git_blob": "ce9da8b949953b6431b61212dee151e1627bc2e9",
+      "bytes": 21745,
+      "lines": 162,
+      "sha256": "029fbf8d1e0b5a4e0fbd4a182f9af98e411e7fa457999a2f303033b6fe094c93",
+      "git_blob": "c8ae4a9fd78c64c7df24a2a325608434a9c65ee3",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Microsoft Product Engineering Benchmark"
