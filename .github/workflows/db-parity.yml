@@ -2,9 +2,9 @@ name: Database Parity Check
 
 on:
   pull_request:
-    branches: [ "main", "reduce" ]
+    branches: [ "main", "reduce", "reduce-latest-2026-12-04" ]
   push:
-    branches: [ "reduce" ]
+    branches: [ "reduce", "reduce-latest-2026-12-04" ]
 
 jobs:
   test-parity:
@@ -40,8 +40,8 @@ jobs:
 
     - name: Restore and Build
       run: |
-        dotnet restore build/ShouTech.sln
-        dotnet build build/ShouTech.sln --configuration Release --no-restore
+        dotnet restore ShouTech.ERP.csproj
+        dotnet build ShouTech.ERP.csproj --configuration Release --no-restore
         dotnet build tools/StDbConv/StDbConv.csproj --configuration Release
 
     - name: Apply PostgreSQL migrations
