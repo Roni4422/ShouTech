@@ -47,6 +47,51 @@ public static class LangDirSv
         public static FlowDirection GetFlowDirection(string? languageCode)
             => IsRtl(languageCode) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
+        /// <summary>
+        /// Resolves the one active language used by localization, window direction,
+        /// and alignment. Live catalog state wins; the application command and
+        /// persisted preference are bootstrap fallbacks only.
+        /// </summary>
+        public static string ResolveLanguageCode(
+            string? liveLanguageCode,
+            string? commandedLanguageCode,
+            string? preferenceLanguageCode)
+        {
+            if (!string.IsNullOrWhiteSpace(liveLanguageCode))
+                return NormalizeLanguageCode(liveLanguageCode);
+            if (!string.IsNullOrWhiteSpace(commandedLanguageCode))
+                return NormalizeLanguageCode(commandedLanguageCode);
+            if (!string.IsNullOrWhiteSpace(preferenceLanguageCode))
+                return NormalizeLanguageCode(preferenceLanguageCode);
+            return DefaultLanguageCode;
+        }
+
+        public static string GetEffectiveLanguageCode()
+        {
+            string? live = null;
+            try
+            {
+                if (System.Windows.Application.Current is App)
+                    live = AppHost.Localization.GetCurrentLanguage();
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "LangDirSv.GetEffectiveLanguageCode");
+            }
+
+            string? preference = null;
+            if (string.IsNullOrWhiteSpace(live) && string.IsNullOrWhiteSpace(App.CurrentLanguageCode))
+            {
+                try { preference = UsrPref.Load().Lang; }
+                catch (Exception ex)
+                {
+                    AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "LangDirSv.GetEffectiveLanguageCode.Preference");
+                }
+            }
+
+            return ResolveLanguageCode(live, App.CurrentLanguageCode, preference);
+        }
+
         public static void ApplyCulture(string languageCode)
         {
             var normalized = NormalizeLanguageCode(languageCode);
@@ -63,7 +108,7 @@ public static class LangDirSv
 			if (window == null)
 				return;
 
-			var code = NormalizeLanguageCode(languageCode ?? App.CurrentLanguageCode);
+			var code = NormalizeLanguageCode(languageCode ?? GetEffectiveLanguageCode());
 			var isRtl = IsRtl(code);
 
 			// Update application-wide alignment resources first.
@@ -204,7 +249,7 @@ public static class LangDirSv
         {
             ArgumentNullException.ThrowIfNull(window);
 
-            var code = NormalizeLanguageCode(App.CurrentLanguageCode);
+            var code = GetEffectiveLanguageCode();
             var targetFlow = GetFlowDirection(code);
             var windowType = window.GetType().Name;
 
