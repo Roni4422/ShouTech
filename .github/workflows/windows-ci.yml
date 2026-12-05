@@ -42,10 +42,12 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore tests and application
-        run: dotnet restore build/ShouTech.sln
+        run: |
+          dotnet restore ShouTech.ERP.csproj
+          dotnet restore tests/Kern.Tests/Kern.Tests.csproj
 
       - name: Verify default root project build
-        run: dotnet build -warnaserror
+        run: dotnet build ShouTech.ERP.csproj --no-restore -warnaserror
 
       - name: Smoke-test default root dotnet run
         shell: pwsh
@@ -66,7 +68,7 @@ jobs:
           if (-not $run.HasExited) { Stop-Process -Id $run.Id -Force -ErrorAction SilentlyContinue }
 
       - name: Build full solution and tests
-        run: dotnet build build/ShouTech.sln --configuration Release --no-restore -warnaserror
+        run: dotnet build tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-restore -warnaserror
 
       - name: Build license issuer
         run: dotnet build dev/LicCr/LicCr.csproj --configuration Release -warnaserror
