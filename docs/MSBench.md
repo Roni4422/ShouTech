@@ -54,11 +54,13 @@ This baseline is intentionally conservative. Some repository documents are histo
 
 ## CI findings from this review
 
-- At commit `3865c660`, repository index generation and SQLite/PostgreSQL parity workflows completed successfully.
-- The Windows CI run at that commit passed root build, default launch smoke test, full solution build, license issuer build, device identity build/self-test, and native SecEng build/tests; the .NET test step was still running at the time of the first review.
-- The immediately preceding Windows run failed in integration tests because test fixtures could not locate `tools/SqlMigrator/bin/...`. The project reference builds the migrator under the shortened `tools/SqlMig` directory, while the test fixture expects a staged `tools/SqlMigrator` folder under its test output. The test project copy target was corrected to stage those files under `$(OutDir)`; subsequent Windows CI runs were cancelled by newer commits before the full test step, so the correction remains pending validation.
-- A source audit found that `PwdPolicy.Validate` hard-coded a three-character minimum and ignored `PasswordPolicySettings.MinLength`, and also ignored the optional uppercase/lowercase/digit/special-character switches. The validator now honors the configured minimum and maximum (bounded to 4–128) and enforces only the character classes explicitly enabled by the operator. Regression tests cover a 12-character configured minimum, invalid bounds, each composition rule, and a fully compliant password. This is a code fix awaiting green Windows CI, not yet a proven runtime result.
-- The latest branch head at the start of this review was `cfcb5718`. The successful index/parity runs and the in-progress Windows run were on `3865c660`, so they must not be represented as tests of the later head until CI reruns.
+- Windows CI run [47477063251](https://github.com/Roni4422/shoutech/actions/runs/47477063251) is validating code commit ae3ba019721bc6ac50c4110c3f92f678c5c04011. Repository-index validation, ribbon census, RTL audit, visual-token/startup-metric audit, screen-fit audit, root build, default root launch, full solution/test build, License Creator build, device identity build/self-test and native SecEng build/rejection test have passed. The full Kern.Tests execution is still in progress; no pass/fail conclusion is claimed yet.
+- Database parity run [47477063187](https://github.com/Roni4422/shoutech/actions/runs/47477063187) completed successfully for both SQLite and PostgreSQL, including migrations, conversion preflight and parity tests.
+- Engineering index run [47477063186](https://github.com/Roni4422/shoutech/actions/runs/47477063186) completed successfully and refreshed the generated file/dependency index.
+- The earlier SQL migrator staging mismatch was corrected so test fixtures can locate the built migrator. The latest full solution build passes; the integration test run is the remaining gate.
+- Kern.Tests intentionally disables parallel execution because AppState, AppHost permissions and connection settings are shared. Several fixtures launch the SQL migrator with bounded 120-second waits, so the full suite is materially slower than the compile and static-audit stages. This explains the longer run but is not evidence of either success or failure.
+- The password-policy validator now honors configured bounds and enabled composition rules; its regression tests are included in the pending full suite.
+
 
 ## Ribbon completeness — clarification (2026-12-04)
 
