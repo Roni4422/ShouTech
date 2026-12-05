@@ -772,14 +772,82 @@ public sealed class MasterCardRepository : IMasterCardRepository
         if (!string.IsNullOrWhiteSpace(kind))
             sql += " AND kind = @kind";
         if (!string.IsNullOrWhiteSpace(query))
-            sql += " AND (code LIKE @q ESCAPE '\\' OR name_en LIKE @q ESCAPE '\\' OR name_ar LIKE @q ESCAPE '\\' OR phone LIKE @q ESCAPE '\\' OR mobile LIKE @q ESCAPE '\\')";
+        {
+            // Search every useful party-card identity field, plus its active
+            // contacts, addresses, and branches. Child rows are company-scoped
+            // and soft-delete aware so stale/deleted details never create hits.
+            sql += """
+                 AND (
+                    code LIKE @q ESCAPE '\\'
+                    OR name_en LIKE @q ESCAPE '\\'
+                    OR name_ar LIKE @q ESCAPE '\\'
+                    OR tax_no LIKE @q ESCAPE '\\'
+                    OR commercial_reg_no LIKE @q ESCAPE '\\'
+                    OR phone LIKE @q ESCAPE '\\'
+                    OR mobile LIKE @q ESCAPE '\\'
+                    OR email LIKE @q ESCAPE '\\'
+                    OR address LIKE @q ESCAPE '\\'
+                    OR notes LIKE @q ESCAPE '\\'
+                    OR EXISTS (
+                        SELECT 1 FROM party_contacts pc
+                        WHERE pc.company_id = parties.company_id
+                          AND pc.party_id = parties.id
+                          AND pc.is_deleted = 0
+                          AND (pc.name LIKE @q ESCAPE '\\'
+                            OR pc.role LIKE @q ESCAPE '\\'
+                            OR pc.phone LIKE @q ESCAPE '\\'
+                            OR pc.mobile LIKE @q ESCAPE '\\'
+                            OR pc.email LIKE @q ESCAPE '\\'
+                            OR pc.notes LIKE @q ESCAPE '\\')
+                    )
+                    OR EXISTS (
+                        SELECT 1 FROM party_addresses pa
+                        WHERE pa.company_id = parties.company_id
+                          AND pa.party_id = parties.id
+                          AND pa.is_deleted = 0
+                          AND (pa.city LIKE @q ESCAPE '\\'
+                            OR pa.country LIKE @q ESCAPE '\\'
+                            OR pa.postal_code LIKE @q ESCAPE '\\'
+                            OR pa.address LIKE @q ESCAPE '\\'
+                            OR pa.building_no LIKE @q ESCAPE '\\'
+                            OR pa.district LIKE @q ESCAPE '\\'
+                            OR pa.notes LIKE @q ESCAPE '\\')
+                    )
+                    OR EXISTS (
+                        SELECT 1 FROM party_branches pb
+                        WHERE pb.company_id = parties.company_id
+                          AND pb.party_id = parties.id
+                          AND pb.is_deleted = 0
+                          AND (pb.name LIKE @q ESCAPE '\\'
+                            OR pb.address LIKE @q ESCAPE '\\'
+                            OR pb.phone LIKE @q ESCAPE '\\'
+                            OR pb.notes LIKE @q ESCAPE '\\')
+                    )
+                 )
+                """;
+            var digits = new string(query.Where(char.IsDigit).ToArray());
+            if (digits.Length >= 3)
+            {
+                sql = sql.Replace(
+                    "OR phone LIKE @q ESCAPE '\\'",
+                    "OR phone LIKE @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
+                sql = sql.Replace(
+                    "OR mobile LIKE @q ESCAPE '\\'",
+                    "OR mobile LIKE @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(mobile, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
+            }
+        }
         sql += $" ORDER BY kind, code LIMIT {ListLimit}";
         await using var command = CreateCommand(connection, null, sql);
         Add(command, "@company", companyId.Trim());
         if (!string.IsNullOrWhiteSpace(kind))
             Add(command, "@kind", kind.Trim().ToUpperInvariant());
         if (!string.IsNullOrWhiteSpace(query))
+        {
             Add(command, "@q", "%" + EscapeLike(query.Trim()) + "%");
+            var digits = new string(query.Where(char.IsDigit).ToArray());
+            if (digits.Length >= 3)
+                Add(command, "@digits", "%" + EscapeLike(digits) + "%");
+        }
         var result = new List<Party>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
