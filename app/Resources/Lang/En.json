@@ -5447,7 +5447,19 @@
     "RestorePriceOnUnitChange": "Restore default price on unit change",
     "ScalePriceOnUnitChange": "Scale price by factor on unit change",
     "CompanySaveFailed": "Company options could not be saved.",
-    "ConfirmExitPrompt": "Exit the program?"
+    "ConfirmExitPrompt": "Exit the program?",
+    "FontScope": {
+      "Application": "Entire application",
+      "GridCells": "Table rows",
+      "GridHeaders": "Table headers",
+      "Fields": "Input fields",
+      "FieldLabels": "Field labels",
+      "Buttons": "Buttons",
+      "Menus": "Menus",
+      "WindowTitles": "Window titles",
+      "Ribbon": "Toolbar and ribbon",
+      "StatusBar": "Status bar"
+    }
   },
   "Print": {
     "Tel": "Tel",

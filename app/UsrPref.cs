@@ -18,6 +18,87 @@ using ShouTech.App.Services;
 using ShouTech.Domain;
 namespace ShouTech.App.Configuration;
 
+public enum UiFontScope
+{
+    Application,
+    GridCells,
+    GridHeaders,
+    Fields,
+    FieldLabels,
+    Buttons,
+    Menus,
+    WindowTitles,
+    Ribbon,
+    StatusBar
+}
+
+/// <summary>Optional per-area font overrides. Null inherits the application size.</summary>
+public sealed class UiFontSizes
+{
+    public double? GridCells { get; set; }
+    public double? GridHeaders { get; set; }
+    public double? Fields { get; set; }
+    public double? FieldLabels { get; set; }
+    public double? Buttons { get; set; }
+    public double? Menus { get; set; }
+    public double? WindowTitles { get; set; }
+    public double? Ribbon { get; set; }
+    public double? StatusBar { get; set; }
+
+    public double GetValue(UiFontScope scope, double global)
+    {
+        var value = scope switch
+        {
+            UiFontScope.GridCells => GridCells,
+            UiFontScope.GridHeaders => GridHeaders,
+            UiFontScope.Fields => Fields,
+            UiFontScope.FieldLabels => FieldLabels,
+            UiFontScope.Buttons => Buttons,
+            UiFontScope.Menus => Menus,
+            UiFontScope.WindowTitles => WindowTitles,
+            UiFontScope.Ribbon => Ribbon,
+            UiFontScope.StatusBar => StatusBar,
+            _ => null
+        };
+        return Math.Clamp(value ?? global, 10, 20);
+    }
+
+    public void SetValue(UiFontScope scope, double value)
+    {
+        var size = Math.Clamp(value, 10, 20);
+        switch (scope)
+        {
+            case UiFontScope.GridCells: GridCells = size; break;
+            case UiFontScope.GridHeaders: GridHeaders = size; break;
+            case UiFontScope.Fields: Fields = size; break;
+            case UiFontScope.FieldLabels: FieldLabels = size; break;
+            case UiFontScope.Buttons: Buttons = size; break;
+            case UiFontScope.Menus: Menus = size; break;
+            case UiFontScope.WindowTitles: WindowTitles = size; break;
+            case UiFontScope.Ribbon: Ribbon = size; break;
+            case UiFontScope.StatusBar: StatusBar = size; break;
+        }
+    }
+
+    public void Normalize()
+    {
+        GridCells = NormalizeValue(GridCells);
+        GridHeaders = NormalizeValue(GridHeaders);
+        Fields = NormalizeValue(Fields);
+        FieldLabels = NormalizeValue(FieldLabels);
+        Buttons = NormalizeValue(Buttons);
+        Menus = NormalizeValue(Menus);
+        WindowTitles = NormalizeValue(WindowTitles);
+        Ribbon = NormalizeValue(Ribbon);
+        StatusBar = NormalizeValue(StatusBar);
+    }
+
+    private static double? NormalizeValue(double? value)
+        => value.HasValue && double.IsFinite(value.Value)
+            ? Math.Clamp(value.Value, 10, 20)
+            : null;
+}
+
 /// <summary>Safe user preference identifying only the company and its selected database engine.</summary>
 public sealed class CompanyDbPreference
 {
@@ -82,12 +163,15 @@ public sealed class UsrPref
  // Display
  // ================================================================
 
- public double FontSize { get; set; } = 13;
+ public double FontSize { get; set; } = 11;
 
  /// <summary>Program font family (Options -> Font). Empty = the
  /// theme default (ApplicationFontFamily resource). Consumed by
  /// VisuId.ApplyShellVisualProperties for every window.</summary>
  public string FontFamily { get; set; } = string.Empty;
+
+ /// <summary>Per-area font sizes; unset areas inherit FontSize.</summary>
+ public UiFontSizes FontSizes { get; set; } = new();
 
  public bool CompactMode { get; set; }
 
@@ -293,7 +377,7 @@ public sealed class UsrPref
  /// (see the migration there).</summary>
  public int PrefsVersion { get; set; }
 
- private const int CurrentPrefsVersion = 3;
+ private const int CurrentPrefsVersion = 4;
 
  /// <summary>Open the most recent company directly at startup
  /// instead of waiting for a pick in the company window
@@ -372,6 +456,8 @@ public sealed class UsrPref
          SavedAtUtc = DateTime.UtcNow
      });
      NormalizeCompanyDatabasePreferences();
+ FontSizes ??= new UiFontSizes();
+ FontSizes.Normalize();
  }
 
  private void NormalizeCompanyDatabasePreferences()
@@ -489,12 +575,19 @@ public sealed class UsrPref
  }
 
  // Version 3 hides the quick-access bar by default so the top shell
- // remains compact and uncluttered.
- // The Options ShowToolBar checkbox still governs it afterwards.
- if (PrefsVersion < CurrentPrefsVersion)
+ // remains compact and uncluttered. Preserve explicit choices made
+ // after that version.
+ if (PrefsVersion < 3)
+     ShowToolBar = false;
+
+ // Version 4 aligns the stored default font with the 11pt theme
+ // baseline. Earlier files used 13 as a legacy sentinel for the
+ // theme default, not as an effective 13pt application font.
+ if (PrefsVersion < 4)
  {
- ShowToolBar = false;
- PrefsVersion = CurrentPrefsVersion;
+     if (Math.Abs(FontSize - 13d) < 0.01)
+         FontSize = 11;
+     PrefsVersion = CurrentPrefsVersion;
  }
 
  // Quick Access: bounded, unique action keys only. The UI validates keys against

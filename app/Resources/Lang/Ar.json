@@ -5577,7 +5577,19 @@
     "RestorePriceOnUnitChange": "استعادة السعر الافتراضي عند تغيير الوحدة",
     "ScalePriceOnUnitChange": "ضرب السعر بالمعامل عند تغيير الوحدة",
     "CompanySaveFailed": "تعذر حفظ خيارات الشركة.",
-    "ConfirmExitPrompt": "الخروج من البرنامج؟"
+    "ConfirmExitPrompt": "الخروج من البرنامج؟",
+    "FontScope": {
+      "Application": "كامل البرنامج",
+      "GridCells": "صفوف الجداول",
+      "GridHeaders": "رؤوس الجداول",
+      "Fields": "الحقول",
+      "FieldLabels": "عناوين الحقول",
+      "Buttons": "الأزرار",
+      "Menus": "القوائم",
+      "WindowTitles": "عناوين النوافذ",
+      "Ribbon": "شريط الأدوات والريبون",
+      "StatusBar": "شريط الحالة"
+    }
   },
   "Print": {
     "Tel": "هاتف",

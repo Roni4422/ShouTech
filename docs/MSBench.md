@@ -138,3 +138,24 @@ complete until each entry has an acceptance result.
 - `docs/STARTUP_PERF_STUDY.md`
 - `tools/PerfT/Program.cs`
 - `.github/workflows/windows-ci.yml`
+
+## Compact dynamic typography and density — 2026-12-05
+
+**Implementation status:** Partial — focused Windows build and unit tests passed; the real WPF visual sweep remains outstanding.
+
+- Options -> Font now selects the entire application or one of nine UI areas: table rows, table headers, input fields, field labels, buttons, menus, window titles, ribbon/toolbar and status bar.
+- Per-area overrides are optional and inherit the global font size when unset. Changing the whole-application size clears old area overrides only when the global value actually changes; saving unrelated Options no longer erases custom area sizes.
+- Legacy preference version 3 used 13 as a sentinel for the theme's 11pt default. Version 4 migrates that legacy value to 11pt while preserving explicit Quick Access choices made after version 3.
+- Compact metric targets at font sizes 10 / 11 / 13 / 16 / 18 / 20:
+  - Single-line fields: 21 / 22 / 25 / 29 / 32 / 35px.
+  - Grid rows: 19 / 20 / 23 / 27 / 29 / 32px.
+  - Grid headers: 21 / 22 / 25 / 29 / 32 / 35px.
+  - Buttons: 31 / 32 / 35 / 39 / 41 / 44px.
+- Internal padding stays deliberately small: 2px horizontal and 0px vertical for fields; 2px horizontal and 0px vertical for grid cells; 3px horizontal for headers; 5px horizontal and 1px vertical for buttons. Options label-to-field spacing uses a content-sized label column and a 2px gap rather than a fixed 120px column.
+- Grid rows and headers use compact minimum heights with automatic height enabled, so wrapped content can expand instead of being clipped. Inline grid editors inherit the grid font and row minimum. Multiline text fields retain their existing extra-line space and grow only when the selected font requires it.
+- The POS touch surfaces remain exempt from desktop compact scaling. RTL/LTR continues to come from the existing shell language-direction service; this change does not set a fixed flow direction.
+- **Microsoft comparison:** follows Fluent's centralized typography/metric-token principle and Excel's dense grid presentation. The current automated source audits are not a substitute for Windows DPI, keyboard, screen-reader, high-contrast and runtime text-clipping checks.
+- **ERP comparison:** Al Ameen v10 and Phenix v10 remain reference points for dense entry forms and compact schedules; ERPNext and Odoo remain reference points for user-level presentation preferences and responsive data views. This implementation does not claim functional parity with those products; only the measurable font/metric behavior is in scope here.
+- **Automated validation:** the focused Windows build completed with zero warnings and zero errors; all 14 compact scaling tests passed (0 failed, 0 skipped). SQLite and PostgreSQL parity checks also passed on the same code snapshot.
+- **Remaining repository gate:** the broader Windows CI is still blocked before compilation by the pre-existing screen-fit audit for CoaWin (declared minimum 1080x600 exceeds the audit cap 684x384). This file was not changed by the scaling work.
+

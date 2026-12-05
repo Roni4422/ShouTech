@@ -1,0 +1,47 @@
+name: UI Scaling CI
+
+on:
+  pull_request:
+    branches:
+      - reduce
+    paths:
+      - "app/SvcApp/UiScaleSvc.cs"
+      - "app/UsrPref.cs"
+      - "app/Views/BaseWin.cs"
+      - "app/Views/OptWin.cs"
+      - "app/SvcApp/VisuId.cs"
+      - "app/Resources/Lang/*.json"
+      - "tests/Kern.Tests/UiScaleMetricsT.cs"
+      - ".github/workflows/ui-scaling-ci.yml"
+  push:
+    branches:
+      - feature/compact-dynamic-font-scaling
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore test graph
+        run: dotnet restore tests/Kern.Tests/Kern.Tests.csproj
+      - name: Build application and test graph
+        run: dotnet build tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-restore -warnaserror
+      - name: Run compact scaling tests
+        run: dotnet test tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-build --no-restore --filter "FullyQualifiedName~UiScaleMetricsT" --logger "trx;LogFileName=ui-scaling.trx"
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ui-scaling-test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: warn
