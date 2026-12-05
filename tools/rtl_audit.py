@@ -363,7 +363,7 @@ def material_search_failures():
         encoding="utf-8", errors="ignore")
 
     for needle, label in (
-        ('SelectionMode="Extended"', "extended selection mode"),
+        ("DataGridSelectionMode.Extended", "extended selection mode"),
         ('PreviewMouseLeftButtonDown="DgResults_PreviewMouseLeftButtonDown"',
          "click-to-toggle row selection"),
         ('SelectionChanged="DgResults_SelectionChanged"',
