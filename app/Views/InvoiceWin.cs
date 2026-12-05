@@ -2402,13 +2402,14 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                     return;
                 var match = TaxSvc.MatchMaterial(material.Code, _doc.TaxProgramCode, _doc.DocDate);
                 if (match is not null)
-                    FillLineFromMatch(line, match);
+                    FillLineFromMatch(line, match, material);
                 else
                 {
                     line.MaterialId = material.Id;
                     line.MaterialCode = material.Code;
                     line.Description = material.Name;
                     line.LastMaterialText = material.Name;
+                    LoadLineUnitOptions(line, material);
                 }
                 line.NotifyTotals();
                 WarnDirty = true;
@@ -3015,6 +3016,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _lines.Clear();
         foreach (var line in doc.Lines)
             _lines.Add(LineVm.FromLine(line));
+        foreach (var line in _lines.Where(item => item.MaterialId is > 0))
+            LoadLineUnitOptions(line);
         if (_lines.Count == 0)
             _lines.Add(new LineVm
             {
@@ -3849,9 +3852,10 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         line.MaterialCode = pick.Code;
         line.Description = pick.DisplayName;
         line.LastMaterialText = pick.DisplayName;
+        LoadLineUnitOptions(line, MatRepo.LoadById(pick.Id));
     }
 
-    private void FillLineFromMatch(LineVm line, TaxSvc.MaterialMatch match)
+    private void FillLineFromMatch(LineVm line, TaxSvc.MaterialMatch match, MatRepo.MatRec? material = null)
     {
         line.MaterialId = match.Id;
         line.MaterialCode = match.Code;
@@ -3879,6 +3883,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         if (!_doc.IsSalesSide && ParseDec(line.UnitPriceText, 0) == 0 && match.Price > 0)
             line.UnitPriceText = WarnGate.PurchaseDefaultPrice(match.Id, match.Price)
                 .ToString("0.####", CultureInfo.InvariantCulture);
+        LoadLineUnitOptions(line, material);
     }
 
     private void PickMaterial()
