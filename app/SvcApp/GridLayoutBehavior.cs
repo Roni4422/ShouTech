@@ -77,8 +77,8 @@ public static class GridLayoutBehavior
         // logical reading direction instead of stretching blank rows
         // across the unused part of the window.
         grid.HorizontalAlignment = grid.FlowDirection == FlowDirection.RightToLeft
-            ? HorizontalAlignment.Right
-            : HorizontalAlignment.Left;
+            ? HorizontalAlignment.Right // FlowAlign
+            : HorizontalAlignment.Left; // FlowAlign
         grid.ColumnWidth = DataGridLength.Auto;
         foreach (var column in grid.Columns)
         {
