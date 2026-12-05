@@ -37,16 +37,15 @@ public static class LangDirSv
         public const string DefaultLanguageCode = "en";
 
         public static bool IsRtl(string? languageCode)
-        {
-            if (string.IsNullOrWhiteSpace(languageCode))
-                return false;
-
-            var code = languageCode.Split('-')[0];
-            return RtlLanguageCodes.Contains(code);
-        }
+            => RtlLanguageCodes.Contains(NormalizeLanguageCode(languageCode));
 
         public static FlowDirection GetFlowDirection(string? languageCode)
             => IsRtl(languageCode) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+
+        // The logical end edge of a paired label is always the field-facing edge.
+        // WPF mirrors this alignment together with the containing RTL grid.
+        public static TextAlignment GetFieldLabelTextAlignment()
+            => TextAlignment.Right;
 
         /// <summary>
         /// Resolves the one active language used by localization, window direction,
@@ -158,20 +157,17 @@ public static class LangDirSv
 			var app = System.Windows.Application.Current;
 			if (app == null) return;
 
-			// Inside a WPF FlowDirection.RightToLeft subtree, WPF mirrors
-			// horizontal coordinates automatically so Left means reading-start
-			// (visual RIGHT) and Right means reading-end (visual LEFT).
-			// Returning Right on top of RightToLeft double-mirrors Arabic text
-			// and controls onto the visual left edge. Keep reading-start = Left;
-			// elements that opt into LTR content via FlowAlign.LtrContent handle
-			// un-mirrored coordinates explicitly.
-			_ = isRtl;
+			// General text, grid cells and headers use reading-start alignment.
+			// Paired form labels use the logical end edge so they stay adjacent
+			// to their fields when the whole form is mirrored for RTL.
 			const TextAlignment alignment = TextAlignment.Left;
+			var fieldLabelAlignment = LangDirSv.GetFieldLabelTextAlignment();
 			const HorizontalAlignment contentAlignment = HorizontalAlignment.Left;
 
 			SetAlignmentResource(app.Resources, "AppFlowDirection",
 				isRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
 			SetAlignmentResource(app.Resources, "FieldTextAlignment", alignment);
+			SetAlignmentResource(app.Resources, "FormLabelTextAlignment", fieldLabelAlignment);
 			SetAlignmentResource(app.Resources, "GridHeaderTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "GridCellTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "FieldContentAlignment", contentAlignment);
@@ -431,7 +427,14 @@ public static class LangDirSv
             if (string.IsNullOrWhiteSpace(languageCode))
                 return DefaultLanguageCode;
 
-            return languageCode.Split('-')[0].ToLowerInvariant();
+            var normalized = languageCode.Trim().Replace('_', '-');
+            var separator = normalized.IndexOf('-');
+            if (separator >= 0)
+                normalized = normalized[..separator];
+
+            return string.IsNullOrWhiteSpace(normalized)
+                ? DefaultLanguageCode
+                : normalized.ToLowerInvariant();
         }
     }
 
