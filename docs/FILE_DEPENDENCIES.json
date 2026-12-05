@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "3f6a7f90693202911e1e559b192f0eb335f436bd",
+  "generated_from_commit": "1cc41e2e7f1d8885f8fabe3b50ecf7d71dd9db12",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2615,10 +2615,10 @@
     },
     {
       "path": "app/Views/PtyMgW.cs",
-      "bytes": 11383,
-      "lines": 279,
-      "sha256": "9e0da74cec1850fb013b67e7eaaa20c48723ac7b783d8bf48dae30d0a0411275",
-      "git_blob": "84006e61afe4ee10888ed3f5cedf4292726b99c0",
+      "bytes": 12426,
+      "lines": 303,
+      "sha256": "e13eadc8686eafc91a05f61bda04c9a1d37d3132ed177b616c03336836498c71",
+      "git_blob": "b993a61fad016991290774875eee6bd67e58237c",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Party manager (ribbon chunk B): list of all parties (customers + suppliers) with a kind filter, real balances from party_ledger, and a bottom command bar (New / Edit / Delete / Open Card / Refresh / Close). Editing happens in ; deletes are "
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 642517,
       "lines": 15025,
-      "sha256": "42507f05926bb4ced3f590f0b19c4475fa847fa52a2601caebb60e962e098657",
-      "git_blob": "74244bf46276115beca4d158a03974f7c2d7f860",
+      "sha256": "716df996f2b159f5ff69ede750d4bfe32c6b95c01752e8b2bcc529d4d272c632",
+      "git_blob": "b63b37549a1acd9ca98d5664de277ef4c31bec84",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "079a8d4d84275e05b7255b4cc4590b98626943170281ade55c0d368578d9ccb8",
-      "git_blob": "30e1f0427a4fa16c62f003a9e95c6e58fbfe6e05",
+      "sha256": "9b1d8aa66d3718de3e497162815f3646d3d2f63e4733ef8839734372d1869714",
+      "git_blob": "9bb5f89a56a4b5ce48086d06c042a8421f025667",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3857,8 +3857,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222903,
       "lines": 873,
-      "sha256": "3494218a86a1096b01894148bf223705bce729016fc49d7f7ac4591ff4ad3df3",
-      "git_blob": "234da196f9f7c132d22c9ef46903c3751cf6508b",
+      "sha256": "e812e8fe4e305ed6a27829f59252232869d9a074e82527bef88685fb440db2ef",
+      "git_blob": "49536e6280aaaed718e1a993c210234538af492a",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3867,8 +3867,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 366543,
       "lines": 11942,
-      "sha256": "8186fd1eca8717649ccb419794aa093c47e331d74eeb3499f3223b8cfcc7041c",
-      "git_blob": "af1f1f0ffc2c46f93b51259ef616f737d926dfe9",
+      "sha256": "e9b63d9789d5eb7ddd0383e65f76706a33f60bc5032fdf2dcb2836ad8418c575",
+      "git_blob": "311e66192c2981179ab9a20af394f19e9b8a94af",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
