@@ -91,7 +91,7 @@ public sealed class UsrPref
 
  public bool CompactMode { get; set; }
 
- public bool ShowToolBar { get; set; } = false;
+ public bool ShowToolBar { get; set; }
 
  /// <summary>Whether the user has customized the quick-access command set.</summary>
  public bool QuickAccessCustomized { get; set; }
