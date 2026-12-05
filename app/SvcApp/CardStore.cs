@@ -442,11 +442,12 @@ public static class CardStore
             {
                 var code = GetText(reader, 0);
                 var nameEn = GetText(reader, 1);
-                var name = GetText(reader, 2);
-                var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
-                    ? (string.IsNullOrWhiteSpace(name) ? nameEn : name)
-                    : (string.IsNullOrWhiteSpace(nameEn) ? name : nameEn);
-                list.Add(new LookupRec(code, string.IsNullOrWhiteSpace(name) ? code : name));
+                var primaryName = GetText(reader, 2);
+                var displayName = string.Equals(App.CurrentLanguageCode, "en", StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(nameEn)
+                    ? nameEn
+                    : (string.IsNullOrWhiteSpace(primaryName) ? nameEn : primaryName);
+                list.Add(new LookupRec(code, string.IsNullOrWhiteSpace(displayName) ? code : displayName));
             }
         }
         catch (Exception ex)
