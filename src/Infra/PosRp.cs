@@ -386,6 +386,30 @@ public sealed class PosRepository : IPosRepository
         var deleted = _provider == "PostgreSQL" ? "COALESCE(is_deleted, false) = false" : "COALESCE(is_deleted, 0) = 0";
         var activeStockBalance = _provider == "PostgreSQL" ? "sb.is_deleted = FALSE" : "COALESCE(sb.is_deleted, 0) = 0";
 
+        static string NormalizeSearchTerm(string value)
+        {
+            var source = value.Trim().Normalize(NormalizationForm.FormD);
+            var result = new StringBuilder(source.Length);
+            foreach (var character in source)
+            {
+                var category = CharUnicodeInfo.GetUnicodeCategory(character);
+                if (category is UnicodeCategory.NonSpacingMark
+                    or UnicodeCategory.SpacingCombiningMark
+                    or UnicodeCategory.EnclosingMark
+                    || character == '\u0640')
+                    continue;
+
+                var normalized = character switch
+                {
+                    '\u0622' or '\u0623' or '\u0625' or '\u0671' => '\u0627',
+                    '\u0649' => '\u064A',
+                    _ => char.ToLowerInvariant(character)
+                };
+                result.Append(normalized);
+            }
+            return result.ToString().Normalize(NormalizationForm.FormC);
+        }
+
         static string SearchColumn(string column)
         {
             var expression = $"LOWER(COALESCE({column}, ''))";
