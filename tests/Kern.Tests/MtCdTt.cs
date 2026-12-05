@@ -54,7 +54,7 @@ namespace Kern.Tests
                 var names = new List<string>();
                 while (schemaReader.Read()) names.Add(schemaReader.GetString(1));
                 Assert.Contains("name", names);
-                Assert.DoesNotContain("name", names);
+                Assert.DoesNotContain("name_ar", names);
                 Assert.DoesNotContain("name_en", names);
                 using var translationTable = verify.CreateCommand();
                 translationTable.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='material_translations'";
@@ -173,6 +173,48 @@ namespace Kern.Tests
             var saved = MatRepo.Save(FullyPopulated(firstPreview), isNew: true);
             Assert.Equal("0001", saved.Code);
             Assert.Equal("0002", MatRepo.PreviewCode());
+        }
+
+        [Fact]
+        public void CategoryCodePreview_UsesOnlyTheSelectedCategoryAndAllocatesWithinIt()
+        {
+            using var ctx = CreateContext();
+
+            var first = FullyPopulated("010001");
+            first.Category = "01";
+            MatRepo.Save(first, isNew: true);
+
+            var other = FullyPopulated("020009");
+            other.Category = "02";
+            MatRepo.Save(other, isNew: true);
+
+            Assert.Equal("010002", MatRepo.PreviewCodeForCategory("01"));
+            Assert.Equal("020010", MatRepo.PreviewCodeForCategory("02"));
+
+            var next = FullyPopulated(MatRepo.PreviewCodeForCategory("01"));
+            next.Category = "01";
+            var saved = MatRepo.Save(next, isNew: true);
+
+            Assert.Equal("010002", saved.Code);
+            Assert.Equal("010003", MatRepo.PreviewCodeForCategory("01"));
+            Assert.Equal("020010", MatRepo.PreviewCodeForCategory("02"));
+        }
+
+        [Fact]
+        public void CategoryCodePreview_DoesNotConfuseCategoriesWithOverlappingPrefixes()
+        {
+            using var ctx = CreateContext();
+
+            var shortCategory = FullyPopulated("10001");
+            shortCategory.Category = "1";
+            MatRepo.Save(shortCategory, isNew: true);
+
+            var longCategory = FullyPopulated("100002");
+            longCategory.Category = "10";
+            MatRepo.Save(longCategory, isNew: true);
+
+            Assert.Equal("10002", MatRepo.PreviewCodeForCategory("1"));
+            Assert.Equal("100003", MatRepo.PreviewCodeForCategory("10"));
         }
 
         [Fact]
@@ -364,6 +406,17 @@ namespace Kern.Tests
                     .GetType("ShouTech.App.Services.MatRepo")!
                     .GetMethod("EnsureSchema", BindingFlags.Public | BindingFlags.Static)!
                     .Invoke(null, null);
+
+                foreach (var categoryCode in new[] { "CAT-9", "01", "02", "1", "10" })
+                {
+                    MatRepo.SaveGroup(new MatRepo.MatGroupRec
+                    {
+                        Code = categoryCode,
+                        Name = categoryCode,
+                        NameEn = categoryCode,
+                        Status = "Active"
+                    }, isNew: true);
+                }
 
                 return new RoundTripContext(databasePath, settingsField, oldSettings, oldCompany);
             }
