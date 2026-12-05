@@ -4207,7 +4207,7 @@ public static class InvRepo
                 return null;
             var partial = candidates.Where(a =>
                 a.Code.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
-                a.Name.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                a.AccountName.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
                 a.Name.Contains(needle, StringComparison.OrdinalIgnoreCase)).ToList();
             return partial.Count == 1 ? partial[0].Code : null;
         }
