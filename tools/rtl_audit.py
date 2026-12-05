@@ -396,16 +396,18 @@ def material_search_failures():
         ("material_suppliers", "supplier item-code lookup"),
         ("material_attributes", "material attribute lookup"),
         ("unit1_barcode", "unit barcode lookup"),
-        ("name", "Arabic name lookup"),
-        ("name_en", "English name lookup"),
+        ("name", "language-neutral name lookup"),
+        ("name_en", "optional English alias lookup"),
         ("CAST(material_id AS TEXT)", "numeric material ID lookup"),
     ):
         if needle not in tax:
             failures.append(f"TaxSvc {label} is missing")
 
-    for invalid in ("NULLIF(name,''", "ORDER BY name LIMIT", "OR name=$code"):
-        if invalid in tax:
-            failures.append(f"TaxSvc contains invalid material name column reference: {invalid}")
+    legacy_name_column = "name" + "_" + "ar"
+    if legacy_name_column in tax:
+        failures.append("TaxSvc still references the retired locale-specific material name column")
+    if "OR name=$code" not in tax:
+        failures.append("TaxSvc does not match the canonical material name exactly")
 
     return failures
 
