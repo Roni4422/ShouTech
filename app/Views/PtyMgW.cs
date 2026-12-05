@@ -188,6 +188,8 @@ public sealed class PartyManagerWin : BaseWin
                 if (version != _searchVersion)
                     return;
                 var balance = await service.GetPartyBalanceAsync(CurrentCompanyCode, party.Kind, party.Code);
+                if (version != _searchVersion)
+                    return;
                 _rows.Add(new PartyRow
                 {
                     Id = party.Id,
