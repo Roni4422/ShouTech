@@ -71,13 +71,17 @@ public class UsrPrefTests
         Assert.Equal("017", saved.CompanyCode);
         Assert.Equal("PostgreSQL", saved.Provider);
 
-        var json = JsonSerializer.Serialize(prefs, JsonOptions);
-        Assert.Contains("\"CompanyCode\":\"017\"", json);
-        Assert.Contains("\"Provider\":\"PostgreSQL\"", json);
-        Assert.DoesNotContain("Password", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("ConnectionString", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("Username", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("Host", json, StringComparison.OrdinalIgnoreCase);
+        using var document = JsonDocument.Parse(JsonSerializer.Serialize(prefs, JsonOptions));
+        var savedPreference = Assert.Single(
+            document.RootElement.GetProperty("CompanyDatabases").EnumerateArray());
+        var propertyNames = savedPreference.EnumerateObject()
+            .Select(property => property.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(new[] { "CompanyCode", "Provider", "SavedAtUtc" }, propertyNames);
+        Assert.Equal("017", savedPreference.GetProperty("CompanyCode").GetString());
+        Assert.Equal("PostgreSQL", savedPreference.GetProperty("Provider").GetString());
     }
 
     [Fact]
