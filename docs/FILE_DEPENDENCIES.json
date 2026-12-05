@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "3920936cbf7549d1c6bfce606df96074da1d30ba",
+  "generated_from_commit": "facb209cc4b89979660d7bbc1a713a498a22bda2",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -925,10 +925,10 @@
     },
     {
       "path": "app/SvcApp/Inventory.cs",
-      "bytes": 155933,
-      "lines": 3218,
-      "sha256": "4d85fef2ebf49c294f73d344f58ba02a9a6629acc4af59f755732851fb34acd9",
-      "git_blob": "8cd11724e8a2965a54aad7bd824d960f13924468",
+      "bytes": 159150,
+      "lines": 3280,
+      "sha256": "d7b65145f07489de05bfadae9908ce347dafe002ccbfcc2ea03ace844893cedb",
+      "git_blob": "dad960231cca86820774bc3eb4d2f3eef8c261ef",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Inventory service. Protected by License (CanWrite + Module INV) and Permissions."
@@ -1765,10 +1765,10 @@
     },
     {
       "path": "app/Views/CoaWin.xaml.cs",
-      "bytes": 57808,
-      "lines": 1458,
-      "sha256": "d27af42b7510af9bfcf47a8a7f410cbbb52cedbc00fbb51294d0e3fcdd781536",
-      "git_blob": "a799a5d2e66fce452fd25379ded792e1e75af4ee",
+      "bytes": 57736,
+      "lines": 1459,
+      "sha256": "0ef2ab0e4a72bb7c02b157fb3c87da89a56491d72268e7c5060aa2b2c9ea4674",
+      "git_blob": "da19e6d10f821333e39bc0f67fc4746468727dfb",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Implementation note: UI text is provided by language resources. Implementation note: UI text is provided by language resources."
@@ -2165,20 +2165,20 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 178681,
-      "lines": 3764,
-      "sha256": "79b4757f2e3661958f5296d161337b94ed83a4179e2fd0c494dffd9173324dc6",
-      "git_blob": "8418d06f558be4f0df8e3bc5c14858b25512f592",
+      "bytes": 185657,
+      "lines": 3912,
+      "sha256": "948125d0d6b92354bcf1038a5649397f612081ffb696bcc6b6e840c6a1568c43",
+      "git_blob": "cef96d9e4badda3062eceb44e0d218fe828cf7c3",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
     },
     {
       "path": "app/Views/JrnWin.cs",
-      "bytes": 55913,
-      "lines": 1215,
-      "sha256": "1cc05f1571c16a7fb57a07dd04d06c6bfd4cb4d2b88c9b1084f93ec8380d7eaf",
-      "git_blob": "5df8b18606a5eecea71b4caef235406e7869482f",
+      "bytes": 57509,
+      "lines": 1250,
+      "sha256": "8805a1a49877b3bb60b2ce7ca1032a2abc3c4370b1007adbdec1959e6d88ef61",
+      "git_blob": "6e7a76d03c3048c4b9be6da9f7cb463186ea4a2e",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Centralized styling, live balancing badge, and two-tone alternating row DataGrid (#FFFFFF / #E4F4F8)."
@@ -2242,6 +2242,16 @@
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Declares LogWin"
+    },
+    {
+      "path": "app/Views/LookupSuggest.cs",
+      "bytes": 7106,
+      "lines": 216,
+      "sha256": "272471c28b0ed51f103c310f8b2bfa3c95b6a31bb9427ec161690f550984ba39",
+      "git_blob": "6f2235e1447e94f8ca807041b307692bd94e7802",
+      "role": "C# source; inspect declarations and callers for semantic impact",
+      "area": "WPF windows, pages and module views",
+      "description": "Lightweight keyboard-first suggestion popup for a lookup TextBox. The caller owns data scope, permissions, and final selection validation."
     },
     {
       "path": "app/Views/LoyaltyWin.cs",
@@ -2545,10 +2555,10 @@
     },
     {
       "path": "app/Views/PosWin.cs",
-      "bytes": 95394,
-      "lines": 1556,
-      "sha256": "5e90631ce2f660d47da34c10205dab25f2777ffd63c35ffe3568cd2bd365326b",
-      "git_blob": "126bc09cdc95776feade59d015a9a07fcad66ad7",
+      "bytes": 97182,
+      "lines": 1590,
+      "sha256": "c31537369c79d1ac7693300819ef994f4c4b9061a6a666e43d5db6766118f651",
+      "git_blob": "40273876ffc181bf7ef29fad54c0c8b9d1fe15aa",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Retail cashier workspace. Final invoice posting remains in the existing invoice workflow."
@@ -3825,10 +3835,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 639988,
-      "lines": 14971,
-      "sha256": "007443c43f93de257b28b83ba91a4b8a8dc16a361002eea5e91037abb43f84ef",
-      "git_blob": "444edd0cae2cbb002f7de3bcc6d49c1f9fce4afb",
+      "bytes": 641114,
+      "lines": 14991,
+      "sha256": "b5c4a32fa9aeda9450e632ca80ac50d15b91a56fc85312eaae06352bd0505780",
+      "git_blob": "56eed66fcd37d260d9748f28e1ed7c8a24e06105",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3837,28 +3847,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "6ca280c4d1f2b4c0bf0c075badf4427d83999f0c25baa4ed809146fd3c32c513",
-      "git_blob": "49386ad90e2c63fa9a96855258c001c4c7ad0e3b",
+      "sha256": "ec0596b609e6a0699b923f1f6f0f372325ba141882bb1807df5f61b5a5237676",
+      "git_blob": "a8ddb350c98aaa96dd6f182b13fc733a2032a4a0",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 221995,
-      "lines": 870,
-      "sha256": "ec8032fd4798dcf11c8473c3cd194fd3ffb37a870bc51f0da6010620a013722c",
-      "git_blob": "18a33bd45dee8f7fb868575c6b44cd533460f4be",
+      "bytes": 222609,
+      "lines": 872,
+      "sha256": "e336c600d440f336d805c5438c7d4b10a44234bc64a6f4359fc0166112fc5017",
+      "git_blob": "cd7f0f71b4eea0bb7fd14fc04c956a40b3eafe08",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 365106,
-      "lines": 11898,
-      "sha256": "da9104bb3cef556442fdb93eb9c89f8a6ac4195781341b12e5a016a45537a66b",
-      "git_blob": "3f1797fdb52f3b048b31f84c1c353d7a8ab25aa4",
+      "bytes": 365573,
+      "lines": 11912,
+      "sha256": "caf8e4c7fd2f6111c91e795fb61a33d882997e9782fa180e21ab876a98bf5ddc",
+      "git_blob": "ac0d635b787d4e3357cf1b40c9f9a4dc2526f168",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -8278,6 +8288,7 @@
       "app/SvcApp/License.cs",
       "app/SvcApp/LicenseGate.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/MatGroupRepo.cs",
       "app/SvcApp/ModuleMap.cs",
       "app/SvcApp/NumWords.cs",
@@ -8825,6 +8836,7 @@
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs",
       "tests/Kern.Tests/MfgBdT.cs",
       "tests/Kern.Tests/MfgOpT.cs",
       "tests/Kern.Tests/MntT.cs",
@@ -9054,6 +9066,7 @@
       "app/SvcApp/License.cs",
       "app/SvcApp/LicenseGate.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/MatGroupRepo.cs",
       "app/SvcApp/ModuleMap.cs",
       "app/SvcApp/NumWords.cs",
@@ -9601,6 +9614,7 @@
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs",
       "tests/Kern.Tests/MfgBdT.cs",
       "tests/Kern.Tests/MfgOpT.cs",
       "tests/Kern.Tests/MntT.cs",
@@ -9762,6 +9776,7 @@
       "app/SvcApp/License.cs",
       "app/SvcApp/LicenseGate.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/MatGroupRepo.cs",
       "app/SvcApp/ModuleMap.cs",
       "app/SvcApp/NumWords.cs",
@@ -10162,6 +10177,7 @@
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs",
       "tests/Kern.Tests/MfgBdT.cs",
       "tests/Kern.Tests/MfgOpT.cs",
       "tests/Kern.Tests/MntT.cs",
@@ -11194,6 +11210,11 @@
     "app/SvcApp/Localization.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_IMPACT_REPORT.md",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "app/SvcApp/LookupSearch.cs": [
+      "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
@@ -14374,6 +14395,11 @@
     ],
     "tests/Kern.Tests/LogSvT.cs": [
       "docs/FILE_ABBR.md",
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "tests/Kern.Tests/LookupSearchTests.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"

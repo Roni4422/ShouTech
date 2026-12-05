@@ -1,12 +1,12 @@
 {
   "schema_version": 3,
-  "generated_from_commit": "3920936cbf7549d1c6bfce606df96074da1d30ba",
+  "generated_from_commit": "facb209cc4b89979660d7bbc1a713a498a22bda2",
   "analyzer": "Roslyn C# semantic symbol binding, WPF XAML class/resource/source references, and local C/C\u002B\u002B include resolution",
   "scope": {
-    "csharp_files": 459,
+    "csharp_files": 460,
     "xaml_files": 30,
     "native_files": 25,
-    "resolved_symbol_nodes": 542538,
+    "resolved_symbol_nodes": 543719,
     "csharp_files_included": "All tracked C# source files across the repository, including app/, src/, tests/, tools/, svc/, dev/ and root entry points. Historical archive snapshots and generated build output are excluded.",
     "limitation": "Best-effort cross-project Roslyn binding plus local C/C\u002B\u002B include resolution. Unresolved external/package/WPF symbols, project-specific build constants, conditional includes and compiler include paths may prevent some bindings. Reflection, runtime DI registration, generated code, dynamic resource keys and runtime-composed paths may be absent."
   },
@@ -490,6 +490,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/IServices.cs",
       "app/SvcApp/License.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/Permissions.cs",
       "app/Views/AppState.cs",
       "src/Dom/AppError.cs",
@@ -1337,6 +1338,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/RptNav.cs",
       "app/SvcApp/VisuId.cs",
       "app/UsrPref.cs",
@@ -1810,6 +1812,7 @@
       "app/Views/ColChW.xaml.cs",
       "app/Views/F2WinUi.cs",
       "app/Views/JrnWin.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/MtDrW.xaml.cs",
       "app/Views/PayRecWin.cs",
       "app/Views/PickWin.cs",
@@ -1817,6 +1820,7 @@
       "app/Views/PurAtW.cs",
       "app/Views/SerWin.xaml.cs",
       "src/App/SvcApp/CommService.cs",
+      "src/App/SvcApp/MstCdS.cs",
       "src/Dom/AppError.cs",
       "src/Dom/Entty/ComDoc.cs",
       "src/Dom/Entty/JournalEntry.cs",
@@ -1839,6 +1843,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/GridEngine.cs",
       "app/SvcApp/IServices.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/Permissions.cs",
       "app/SvcApp/PrintSetSvc.cs",
       "app/SvcApp/PrnPg.cs",
@@ -1851,6 +1856,7 @@
       "app/Views/CoaWin.xaml.cs",
       "app/Views/ColChW.xaml.cs",
       "app/Views/F2WinUi.cs",
+      "app/Views/LookupSuggest.cs",
       "src/App/SvcApp/JrnSv.cs",
       "src/Dom/AppError.cs",
       "src/Dom/Entty/JournalEntry.cs",
@@ -1899,6 +1905,11 @@
       "app/Views/PosWin.cs",
       "app/VwMdl/LogWinVM.cs",
       "app/VwMdl/MainShVM.cs",
+      "src/Dom/ErrorCodes.cs"
+    ],
+    "app/Views/LookupSuggest.cs": [
+      "app/SvcApp/AppHost.cs",
+      "app/SvcApp/ErrorCatalog.cs",
       "src/Dom/ErrorCodes.cs"
     ],
     "app/Views/LoyaltyWin.cs": [
@@ -2281,6 +2292,7 @@
       "src/Dom/ErrorCodes.cs"
     ],
     "app/Views/PosWin.cs": [
+      "App.xaml.cs",
       "app/InvDoc.cs",
       "app/LocRes/Loc.cs",
       "app/SvcApp/AppHost.cs",
@@ -2306,11 +2318,14 @@
       "app/Views/F2WinUi.cs",
       "app/Views/InfoWin.cs",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/MatCard.xaml.cs",
       "app/Views/PosCoW.cs",
       "app/Views/PosReturnWin.cs",
       "app/Views/PosSeW.cs",
+      "src/App/SvcApp/MstCdS.cs",
       "src/App/SvcApp/PosService.cs",
+      "src/Dom/Entty/MasterCards.cs",
       "src/Dom/Entty/Pos.cs",
       "src/Dom/Entty/Pricing.cs",
       "src/Dom/ErrorCodes.cs"
@@ -4780,6 +4795,7 @@
       "app/Views/MWin.xaml.cs",
       "app/Views/OptWin.cs",
       "app/Views/PermTplWin.cs",
+      "app/Views/PosWin.cs",
       "app/Views/PriceListWin.cs",
       "app/Views/RstCoW.xaml.cs",
       "app/Views/SalRtW.cs",
@@ -5217,6 +5233,7 @@
       "app/Views/Lang.xaml.cs",
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml.cs",
@@ -5656,6 +5673,7 @@
       "app/Views/Lang.xaml.cs",
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml.cs",
       "app/Views/MfgOpsWin.cs",
@@ -5916,7 +5934,10 @@
     ],
     "app/SvcApp/LookupSearch.cs": [
       "app/SvcApp/Accounting.cs",
+      "app/SvcApp/Inventory.cs",
+      "app/Views/CoaWin.xaml.cs",
       "app/Views/InvoiceWin.cs",
+      "app/Views/JrnWin.cs",
       "app/Views/PickWin.cs",
       "app/Views/SerWin.xaml.cs",
       "tests/Kern.Tests/LookupSearchTests.cs"
@@ -7149,6 +7170,11 @@
       "app/Views/LogWin.xaml",
       "app/Views/PosWin.cs"
     ],
+    "app/Views/LookupSuggest.cs": [
+      "app/Views/InvoiceWin.cs",
+      "app/Views/JrnWin.cs",
+      "app/Views/PosWin.cs"
+    ],
     "app/Views/LoyaltyWin.cs": [
       "app/SvcApp/RibbonNav.cs"
     ],
@@ -7766,6 +7792,8 @@
       "app/Views/CstCard.cs",
       "app/Views/CurCard.cs",
       "app/Views/GrpMgW.cs",
+      "app/Views/InvoiceWin.cs",
+      "app/Views/PosWin.cs",
       "app/Views/PtyMgW.cs",
       "app/Views/PtySrW.cs",
       "app/Views/RepCard.cs",
@@ -8255,6 +8283,7 @@
       "app/Views/CurCard.cs",
       "app/Views/GrpMgW.cs",
       "app/Views/InvoiceWin.cs",
+      "app/Views/PosWin.cs",
       "app/Views/PtyMgW.cs",
       "app/Views/PtySrW.cs",
       "app/Views/RepCard.cs",
@@ -8550,6 +8579,7 @@
       "app/Views/Lang.xaml.cs",
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml.cs",
       "app/Views/MfgOpsWin.cs",
