@@ -267,7 +267,8 @@ def central_style_failures():
         failures.append("ShowToolBar is not opt-in by default")
     if 'FlowDirection="LeftToRight"' not in visu or 'x:Name="PART_TitleBarChrome"' not in visu:
         failures.append("secondary window caption chrome is not fixed LTR")
-    if 'new Thickness(0, 0, 0, 2)' not in basewin or 'm.Left > 0 ? 2 : 0' not in basewin:
+    basewin_spacing = (VIEWS / "BaseWin.cs").read_text(encoding="utf-8", errors="ignore")
+    if 'new Thickness(0, 0, 0, 2)' not in basewin_spacing or 'm.Left > 0 ? 2 : 0' not in basewin_spacing:
         failures.append("BaseWin form spacing is not centrally normalized to 2px")
 
     site = re.search(r'x:Name="ContentSite"[^>]*', visu)
