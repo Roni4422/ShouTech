@@ -83,7 +83,7 @@ internal sealed class GridSearchBehavior
             Placement = PlacementMode.Top,
             HorizontalOffset = 8,
             VerticalOffset = -4,
-            StaysOpen = true,
+            StaysOpen = false,
             AllowsTransparency = true,
             FlowDirection = grid.FlowDirection
         };
