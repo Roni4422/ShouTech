@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Text.Json;
 using System.Windows;
 using Microsoft.Win32;
 
@@ -35,8 +37,96 @@ public partial class MainWindow : Window
     private void BrowseRequest(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFileDialog { Filter = "Activation requests (*.streq)|*.streq|All files (*.*)|*.*" };
-        if (dialog.ShowDialog() == true)
+        if (dialog.ShowDialog() != true)
+            return;
+
+        try
+        {
+            var preview = ReadRequestPreview(dialog.FileName);
             RequestBox.Text = dialog.FileName;
+            ModulesBox.Text = string.Join(",", preview.Modules);
+            if (!string.IsNullOrWhiteSpace(preview.Company))
+                CompanyBox.Text = preview.Company;
+            StatusBox.Text = "Request preview loaded. The request signature and module scope are verified again before issuance.";
+        }
+        catch (Exception ex) when (ex is IOException or JsonException or InvalidOperationException)
+        {
+            RequestBox.Text = string.Empty;
+            StatusBox.Text = $"Request preview failed. Nothing issued. {ex.Message}";
+        }
+    }
+
+    private static (List<string> Modules, string? Company) ReadRequestPreview(string path)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        if (!TryFindStringArray(document.RootElement, "RequestedModules", out var modules) || modules.Count == 0)
+            throw new InvalidOperationException("The request does not contain a module selection.");
+
+        var company = FindString(document.RootElement, "CompanyName")
+            ?? FindString(document.RootElement, "CompanyCode");
+        return (modules, company);
+    }
+
+    private static bool TryFindStringArray(JsonElement element, string propertyName, out List<string> values)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var property in element.EnumerateObject())
+            {
+                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase) &&
+                    property.Value.ValueKind == JsonValueKind.Array)
+                {
+                    values = property.Value.EnumerateArray()
+                        .Select(item => item.ValueKind == JsonValueKind.String ? item.GetString() : null)
+                        .Where(value => !string.IsNullOrWhiteSpace(value))
+                        .Select(value => value!.Trim())
+                        .ToList();
+                    return values.Count > 0;
+                }
+
+                if (TryFindStringArray(property.Value, propertyName, out values))
+                    return true;
+            }
+        }
+        else if (element.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in element.EnumerateArray())
+            {
+                if (TryFindStringArray(item, propertyName, out values))
+                    return true;
+            }
+        }
+
+        values = new List<string>();
+        return false;
+    }
+
+    private static string? FindString(JsonElement element, string propertyName)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var property in element.EnumerateObject())
+            {
+                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase) &&
+                    property.Value.ValueKind == JsonValueKind.String)
+                    return property.Value.GetString();
+
+                var nested = FindString(property.Value, propertyName);
+                if (!string.IsNullOrWhiteSpace(nested))
+                    return nested;
+            }
+        }
+        else if (element.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in element.EnumerateArray())
+            {
+                var nested = FindString(item, propertyName);
+                if (!string.IsNullOrWhiteSpace(nested))
+                    return nested;
+            }
+        }
+
+        return null;
     }
 
     private void BrowseOutput(object sender, RoutedEventArgs e)
@@ -70,9 +160,10 @@ public partial class MainWindow : Window
         var key = KeyBox.Text.Trim();
         var company = CompanyBox.Text.Trim();
         var output = OutputBox.Text.Trim();
-        if (key.Length == 0 || company.Length == 0 || output.Length == 0)
+        var requestPath = RequestBox.Text.Trim();
+        if (key.Length == 0 || output.Length == 0 || (company.Length == 0 && requestPath.Length == 0))
         {
-            StatusBox.Text = "ERROR: key file, company, and output file are required. Nothing issued.";
+            StatusBox.Text = "ERROR: key file, company or a verified activation request, and output file are required. Nothing issued.";
             return;
         }
 
@@ -92,12 +183,18 @@ public partial class MainWindow : Window
             .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         var args = new List<string>
         {
-            "issue", "--key", key, "--company", company,
+            "issue", "--key", key,
             "--max-users", UsersBox.Text.Trim(),
             "--max-companies", CompaniesBox.Text.Trim(),
             "--expires", expires, "--out", output, "--force",
             "--binding-mode", (BindingBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString() ?? "Dongle"
         };
+        if (company.Length > 0)
+        {
+            args.Add("--company");
+            args.Add(company);
+        }
+
         var selectedPackage = (PackageBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString();
         if (!string.IsNullOrWhiteSpace(selectedPackage) &&
             !string.Equals(selectedPackage, "Custom modules", StringComparison.OrdinalIgnoreCase))
