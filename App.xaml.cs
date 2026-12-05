@@ -331,9 +331,9 @@ namespace ShouTech.App
 
             try
             {
-                if (Current?.Dispatcher != null)
+                if (Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
                 {
-                    Current.Dispatcher.BeginInvoke(
+                    dispatcher.BeginInvoke(
                         DispatcherPriority.Background,
                         new Action(ApplyUi));
                 }
