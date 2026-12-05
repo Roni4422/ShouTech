@@ -3965,7 +3965,7 @@
     "TrialEnds": "Trial ends",
     "ActivationRequest":"Request custom package",
     "CustomPackage": "Custom module package",
-    "CustomPackageHint": "Core ERP modules are included automatically. Select optional modules to request a custom package. Your supplier confirms the commercial order and issues a signed license; no module is enabled until that license is imported.",
+    "CustomPackageHint": "Core ERP modules are included automatically. Already licensed modules remain included in upgrade requests. Select optional modules to request a custom package. Your supplier confirms the commercial order and issues a signed license; no module is enabled until that license is imported.",
     "Module": {"CRM":"CRM","HR":"Human Resources","MFG":"Manufacturing","POS":"Point of Sale","AI":"AI assistance","ADV_RPT":"Advanced reports"},
     "ActivationRequestAskOnline": "Send the activation request to the server now? Choose No to save it as a file instead.",
     "ActivationRequestSaved": "Activation request saved. Send the file to your supplier; import the activation file you receive.",
