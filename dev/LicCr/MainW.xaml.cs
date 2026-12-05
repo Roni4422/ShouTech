@@ -47,6 +47,8 @@ public partial class MainWindow : Window
             ModulesBox.Text = string.Join(",", preview.Modules);
             if (!string.IsNullOrWhiteSpace(preview.Company))
                 CompanyBox.Text = preview.Company;
+            else
+                CompanyBox.Clear();
             StatusBox.Text = "Request preview loaded. The request signature and module scope are verified again before issuance.";
         }
         catch (Exception ex) when (ex is IOException or JsonException or InvalidOperationException)
@@ -58,12 +60,19 @@ public partial class MainWindow : Window
 
     private static (List<string> Modules, string? Company) ReadRequestPreview(string path)
     {
-        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        var file = new FileInfo(path);
+        if (!file.Exists || file.Length > 1_048_576)
+            throw new InvalidOperationException("The activation request file is missing or exceeds the 1 MB preview limit.");
+
+        using var document = JsonDocument.Parse(
+            File.ReadAllText(path),
+            new JsonDocumentOptions { MaxDepth = 32 });
         if (!TryFindStringArray(document.RootElement, "RequestedModules", out var modules) || modules.Count == 0)
             throw new InvalidOperationException("The request does not contain a module selection.");
 
-        var company = FindString(document.RootElement, "CompanyName")
-            ?? FindString(document.RootElement, "CompanyCode");
+        var company = FindString(document.RootElement, "CompanyName");
+        if (string.IsNullOrWhiteSpace(company))
+            company = FindString(document.RootElement, "CompanyCode");
         return (modules, company);
     }
 
