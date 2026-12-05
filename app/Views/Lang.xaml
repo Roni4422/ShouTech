@@ -3,10 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:ShouTech.App.Views"
         Title="Select Language"
-        Width="440"
-        Height="330"
-        MinWidth="400"
-        MinHeight="300"
+        Width="{StaticResource StartupLanguageWindowWidth}"
+        Height="{StaticResource StartupLanguageWindowHeight}"
+        MinWidth="{StaticResource StartupLanguageWindowWidth}"
+        MinHeight="{StaticResource StartupLanguageWindowHeight}"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Style="{StaticResource VisuWindowStyle}"
@@ -19,7 +19,7 @@
         <!-- ComboBox: language name vertically centered inside the field -->
         <Style x:Key="LanguageComboStyle" TargetType="ComboBox">
             <Setter Property="Height"      Value="{StaticResource StartupFieldHeight}"/>
-            <Setter Property="MinHeight"   Value="32"/>
+            <Setter Property="MinHeight"   Value="{StaticResource StartupFieldHeight}"/>
             <Setter Property="FontSize"    Value="{DynamicResource StartupDialogFontSize}"/>
             <Setter Property="Foreground"  Value="{DynamicResource TextPrimary}"/>
             <Setter Property="Background"  Value="{DynamicResource FieldBackground}"/>
