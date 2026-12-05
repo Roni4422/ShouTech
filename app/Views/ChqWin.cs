@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -80,6 +81,8 @@ public sealed class ChqWin : BaseWin, IWindowMode
     private DataGridTextColumn _accountColumn = null!;
     private DataGridTextColumn _statusColumn = null!;
     private DataGridTextColumn _memoColumn = null!;
+    private LookupSuggest<AccRepo.AccRec>? _accountSuggest;
+    private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
     private readonly ObservableCollection<ChqVm> _cheques = new();
     private bool _saved;
 
@@ -272,6 +275,7 @@ public sealed class ChqWin : BaseWin, IWindowMode
         _grid.Columns.Add(_statusColumn);
         _grid.Columns.Add(_memoColumn);
         _grid.CellEditEnding += OnCellEditEnding;
+        _grid.PreparingCellForEdit += AttachAccountSuggestions;
         Grid.SetRow(_grid, 1);
         body.Children.Add(_grid);
 
@@ -578,6 +582,36 @@ public sealed class ChqWin : BaseWin, IWindowMode
     // opens as the search window, pre-filtered. The cheque row
     // carries no account-name field, so a match canonicalizes the
     // code; an unresolved code is caught by save-time resolution.
+    private void AttachAccountSuggestions(object? sender, DataGridPreparingCellForEditEventArgs e)
+    {
+        if (!ReferenceEquals(e.Column, _accountColumn)
+            || e.EditingElement is not TextBox editor
+            || e.Row.Item is not ChqVm row)
+            return;
+
+        _accountSuggest?.Detach();
+        _accountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            editor,
+            query => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
+            {
+                _accountLookupCache ??= AccRepo.LoadAll()
+                    .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                return LookupSearch.Rank(
+                    _accountLookupCache,
+                    query,
+                    account => $"{account.Code} {account.Name} {account.NameEn}",
+                    account => account.Code,
+                    take: 8);
+            }),
+            account => $"{account.Name}  |  {account.Code}",
+            account =>
+            {
+                row.AccountCode = account.Code;
+                row.LastAccountText = account.Code;
+            });
+    }
+
     private void OnCellEditEnding(object? sender, DataGridCellEditEndingEventArgs e)
     {
         if (e.EditAction != DataGridEditAction.Commit) return;
