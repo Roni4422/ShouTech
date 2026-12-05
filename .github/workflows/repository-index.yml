@@ -4,13 +4,14 @@ on:
   push:
     branches:
       - reduce
+      - reduce-latest-2026-12-04
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: repository-index-reduce
+  group: repository-index-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -49,4 +50,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/FILE_INDEX.md docs/FILE_DEPENDENCIES.json docs/FILE_SEMANTIC_DEPENDENCIES.json docs/FILE_IMPACT_REPORT.md
           git commit -m "chore: refresh engineering file index [skip ci]"
-          git push origin HEAD:reduce
+          git push origin HEAD:${GITHUB_REF_NAME}
