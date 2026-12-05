@@ -384,6 +384,7 @@ public sealed class PosRepository : IPosRepository
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         var deleted = _provider == "PostgreSQL" ? "COALESCE(is_deleted, false) = false" : "COALESCE(is_deleted, 0) = 0";
         var activeStockBalance = _provider == "PostgreSQL" ? "sb.is_deleted = FALSE" : "COALESCE(sb.is_deleted, 0) = 0";
+        var likeOperator = _provider == "PostgreSQL" ? "ILIKE" : "LIKE";
         var sql = $"""
             SELECT material_id, code,
                    COALESCE(NULLIF(pos_name,''), NULLIF(name,''), code),
@@ -401,15 +402,34 @@ public sealed class PosRepository : IPosRepository
                          AND {activeStockBalance}), 0)
             FROM materials
             WHERE company_id = @company AND {deleted}
-            """ + (text.Length == 0 ? "" : """
-              AND (code LIKE @like OR alt_code LIKE @like OR gtin LIKE @like
-                   OR unit1_barcode LIKE @like OR unit2_barcode LIKE @like OR unit3_barcode LIKE @like
-                   OR name LIKE @like OR pos_name LIKE @like
-                   OR short_name LIKE @like OR search_name LIKE @like)
+            """ + (text.Length == 0 ? "" : $"""
+              AND (code {likeOperator} @like
+                   OR alt_code {likeOperator} @like OR old_code {likeOperator} @like
+                   OR gtin {likeOperator} @like OR sku_external {likeOperator} @like
+                   OR unit1_barcode {likeOperator} @like OR unit2_barcode {likeOperator} @like
+                   OR unit3_barcode {likeOperator} @like OR unit4_barcode {likeOperator} @like
+                   OR unit5_barcode {likeOperator} @like
+                   OR name {likeOperator} @like OR pos_name {likeOperator} @like
+                   OR short_name {likeOperator} @like OR search_name {likeOperator} @like
+                   OR supplier_code {likeOperator} @like OR customer_code {likeOperator} @like
+                   OR manufacturer_code {likeOperator} @like OR hs_code {likeOperator} @like
+                   OR manufacturer {likeOperator} @like OR brand_owner {likeOperator} @like
+                   OR group_code {likeOperator} @like OR category {likeOperator} @like
+                   OR sub_category {likeOperator} @like OR brand {likeOperator} @like
+                   OR model {likeOperator} @like OR color {likeOperator} @like
+                   OR size_spec {likeOperator} @like OR grade {likeOperator} @like
+                   OR class1 {likeOperator} @like OR class2 {likeOperator} @like
+                   OR class3 {likeOperator} @like OR class4 {likeOperator} @like
+                   OR class5 {likeOperator} @like OR product_line {likeOperator} @like
+                   OR abc_class {likeOperator} @like OR season {likeOperator} @like
+                   OR item_type {likeOperator} @like OR tags {likeOperator} @like
+                   OR catalogue_ref {likeOperator} @like OR origin_country {likeOperator} @like)
             """) + $"""
             ORDER BY {(text.Length == 0 ? "code" : """
-                CASE WHEN code = @term OR alt_code = @term OR gtin = @term
+                CASE WHEN code = @term OR alt_code = @term OR old_code = @term
+                      OR gtin = @term OR sku_external = @term
                       OR unit1_barcode = @term OR unit2_barcode = @term OR unit3_barcode = @term
+                      OR unit4_barcode = @term OR unit5_barcode = @term
                      THEN 0 ELSE 1 END, code
                 """)}
             LIMIT {limit}
