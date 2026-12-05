@@ -901,7 +901,17 @@ internal static class MatRepo
         static string SearchColumn(string column) =>
             $"REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(COALESCE({column}, '')), 'أ', 'ا'), 'إ', 'ا'), 'آ', 'ا'), 'ٱ', 'ا'), 'ى', 'ي'), 'ـ', '')";
 
-        var columns = new[] { "code", "name", "short_name", "search_name", "alt_code", "gtin", "supplier_code" };
+        var columns = new[]
+        {
+            "code", "name", "short_name", "search_name", "alt_code", "old_code",
+            "supplier_code", "customer_code", "manufacturer_code", "hs_code",
+            "gtin", "sku_external", "pos_name", "group_code", "category",
+            "sub_category", "brand", "model", "color", "size_spec", "grade",
+            "class1", "class2", "class3", "class4", "class5", "product_line",
+            "abc_class", "season", "item_type", "manufacturer", "brand_owner",
+            "catalogue_ref", "tags", "unit1_barcode", "unit2_barcode",
+            "unit3_barcode", "unit4_barcode", "unit5_barcode"
+        };
         var predicates = string.Join(" OR ", columns.Select(column => $"{SearchColumn(column)} LIKE $query"));
         command.CommandText = $"""
             SELECT material_id, code, name, short_name, search_name, alt_code, gtin, supplier_code
