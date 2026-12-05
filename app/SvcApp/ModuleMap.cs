@@ -122,6 +122,39 @@ namespace ShouTech.App.Navigation
                 .Select(module => module.ModuleKey)
                 .ToArray();
 
+        /// <summary>Every known license key, including legacy add-ons not yet offered for new sales.</summary>
+        public static IReadOnlyList<string> KnownLicenseModules { get; } =
+            CoreEntitlementModules
+                .Concat(PurchasableAddOnModules)
+                .Concat(new[] { ModKey.MultiCur, ModKey.WhiteLabel })
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+        /// <summary>
+        /// Retains existing known entitlements during upgrades. Trial selections
+        /// can be narrowed because trial scope is not a purchased entitlement.
+        /// </summary>
+        public static IReadOnlyList<string> MergeExistingModules(
+            IEnumerable<string> requestedModules,
+            IEnumerable<string>? existingModules,
+            bool preserveExisting)
+        {
+            var result = new HashSet<string>(
+                requestedModules.Where(key => !string.IsNullOrWhiteSpace(key)),
+                StringComparer.OrdinalIgnoreCase);
+            if (preserveExisting && existingModules is not null)
+            {
+                var known = new HashSet<string>(KnownLicenseModules, StringComparer.OrdinalIgnoreCase);
+                foreach (var module in existingModules)
+                {
+                    if (known.Contains(module))
+                        result.Add(module);
+                }
+            }
+
+            return result.OrderBy(key => key, StringComparer.Ordinal).ToArray();
+        }
+
         /// <summary>
         /// Resolves a customer-selected add-on set to the signed request scope.
         /// Core ERP modules are always included; unknown or unenforced modules are rejected.
