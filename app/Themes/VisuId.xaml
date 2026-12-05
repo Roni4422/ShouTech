@@ -2144,14 +2144,14 @@
             <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource VisuTextBoxStyle}">
                 <Setter Property="Height" Value="{DynamicResource TableRowHeight}"/>
                 <Setter Property="FontSize" Value="{DynamicResource TableFontSize}"/>
-                <Setter Property="Padding" Value="3,0"/>
+                <Setter Property="Padding" Value="1,0"/>
                 <Setter Property="BorderThickness" Value="0"/>
                 <Setter Property="VerticalContentAlignment" Value="Center"/>
             </Style>
             <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource VisuComboBoxStyle}">
                 <Setter Property="Height" Value="{DynamicResource TableRowHeight}"/>
                 <Setter Property="FontSize" Value="{DynamicResource TableFontSize}"/>
-                <Setter Property="Padding" Value="3,0"/>
+                <Setter Property="Padding" Value="1,0"/>
                 <Setter Property="BorderThickness" Value="0"/>
                 <Setter Property="VerticalContentAlignment" Value="Center"/>
             </Style>
