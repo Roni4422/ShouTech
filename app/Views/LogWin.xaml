@@ -38,7 +38,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,2"/>
+            <Setter Property="Padding" Value="5,0"/>
             <Setter Property="FontSize" Value="{DynamicResource StartupDialogFontSize}"/>
             <Setter Property="Height" Value="{StaticResource StartupFieldHeight}"/>
             <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
@@ -64,7 +64,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,2"/>
+            <Setter Property="Padding" Value="5,0"/>
             <Setter Property="FontSize" Value="{DynamicResource StartupDialogFontSize}"/>
             <Setter Property="Height" Value="{StaticResource StartupFieldHeight}"/>
             <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
@@ -152,7 +152,7 @@
                                        Margin="0,0,0,2"/>
                             <TextBox x:Name="txtUsername"
                                      HorizontalAlignment="Stretch"
-                                     Padding="10,2"
+                                     Padding="5,0"
                                      Style="{StaticResource LoginTextBoxStyle}"
                                      Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                                      IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolean}}"
@@ -194,7 +194,7 @@
                                              AutomationProperties.HelpText="Enter password"/>
                             <TextBox x:Name="txtPasswordVisible"
                                      HorizontalAlignment="Stretch"
-                                     Padding="10,2"
+                                     Padding="5,0"
                                      Style="{StaticResource LoginTextBoxStyle}"
                                          Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
                                          Visibility="{Binding PasswordTextVisibility}"
