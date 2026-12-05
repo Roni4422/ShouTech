@@ -1,6 +1,6 @@
 # File Impact Report
 
-Generated from commit: `24e90b2f95aebbcc1437e8b61a6fbba2896eb0dd`
+Generated from commit: `15df4b3031f7e76875ecdde225a968544b426dcf`
 
 This report ranks files by the number of distinct tracked source files that reference them in the current best-effort semantic graph. A high count means a change may have a wider impact; it is not a measure of file quality or proof of runtime usage.
 
@@ -8,9 +8,9 @@ This report ranks files by the number of distinct tracked source files that refe
 
 | File | Direct dependents |
 |---|---:|
-| `src/Dom/ErrorCodes.cs` | 242 |
-| `app/SvcApp/AppHost.cs` | 200 |
-| `app/SvcApp/ErrorCatalog.cs` | 149 |
+| `src/Dom/ErrorCodes.cs` | 243 |
+| `app/SvcApp/AppHost.cs` | 201 |
+| `app/SvcApp/ErrorCatalog.cs` | 150 |
 | `src/Dom/AppError.cs` | 147 |
 | `app/Views/BaseWin.cs` | 123 |
 | `app/SvcApp/Permissions.cs` | 118 |
@@ -24,11 +24,11 @@ This report ranks files by the number of distinct tracked source files that refe
 | `app/SvcApp/SchMig.cs` | 49 |
 | `app/InvDoc.cs` | 48 |
 | `App.xaml.cs` | 39 |
-| `app/SvcApp/Localization.cs` | 37 |
+| `app/SvcApp/Localization.cs` | 38 |
 | `src/Infra/JrnRp.cs` | 37 |
+| `app/UsrPref.cs` | 35 |
 | `src/Dom/Entty/ComDoc.cs` | 35 |
 | `src/Dom/Intfc/ICommDocRepo.cs` | 34 |
-| `app/UsrPref.cs` | 33 |
 | `src/Infra/GlPosting.cs` | 33 |
 | `src/Infra/AccStR.cs` | 32 |
 | `app/SvcApp/InvRepo.cs` | 29 |
@@ -54,6 +54,6 @@ See `project_graph`, `dependency_injection` and `window_catalog` in `FILE_SEMANT
 3. Search for reflection, dependency-injection registrations, resource keys, generated code and runtime-composed paths; these may not be represented.
 4. Build the affected projects and run their tests. Do not delete a file solely because this report shows no dependents.
 
-Scope: 462 C# files, 30 XAML files and 25 native C/C++ files; 3711 C# edges, 76 XAML edges and 52 native include edges.
+Scope: 465 C# files, 30 XAML files and 25 native C/C++ files; 3721 C# edges, 76 XAML edges and 52 native include edges.
 
 The graph is best-effort. Unresolved framework or cross-project symbols, conditional native includes, compiler include paths, reflection, runtime DI, generated code, dynamic resource keys and runtime-composed paths can be absent.
