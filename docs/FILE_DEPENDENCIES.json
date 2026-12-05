@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "17f8dec0c7e523646084a3f82d167b0ea5fe8295",
+  "generated_from_commit": "3bc6be1710cd2d8969838d7d16811a529875be4d",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2395,10 +2395,10 @@
     },
     {
       "path": "app/Views/MWin.xaml.cs",
-      "bytes": 87286,
-      "lines": 2442,
-      "sha256": "0b31db13c1577fa6cdf3390e31be4cfab3cd59f06c63b9488ba945cf14c86209",
-      "git_blob": "380dc4355755f449608f559be0848231bfa1c2bf",
+      "bytes": 69534,
+      "lines": 2031,
+      "sha256": "76aee73bd3c61ce51a089f3bf44b6017d607a030be4b9ad790935218eaa45334",
+      "git_blob": "b046ff47bd881839132574adeffba3ec936c3055",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shell Options consumers: toolbar/status-bar visibility and the idle auto-lock follow the saved user preferences. Auto-lock re-opens the login dialog after the configured idle minutes (0 = never)."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "d0dcdfc603176a59b2e3f882c40fb991bd94426d7ebc9a2992fbf035b66e1d3a",
-      "git_blob": "b739757c22ba60bf489e6363f60b7873565b6705",
+      "sha256": "83a2df634d811f41b7e4baa19865622c163e9f94d45e3f01285e12d2c326ffbf",
+      "git_blob": "c461687c9e344e2b89a577864d0963a09de51764",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "0e0bec3e78965d5c4e01be5930b67e6c6d7950aa86731e37f1b77b1848d2e305",
-      "git_blob": "8939ea8c0d9f8c458e53fe87f5672abc182753df",
+      "sha256": "d3b38aba95a79a08b7cd915a51111cef688aed68884c1cb625bdd6508f42dc6f",
+      "git_blob": "72dfe4ed13726bfcb5206fd87516d987c59d4da7",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "872971a1f0edaf2b5b4a4d2f8205bd23dbe4c64925c68e43afee1d686344a675",
-      "git_blob": "4ec580e8e83847c5245056d4cdb6cb9492aef78e",
+      "sha256": "c5f25ea565ced56f0a1a949e090970002f26de8d8bc57f029216ae598ece22e2",
+      "git_blob": "d73392ef57830e22274d3e287086be679cea8b8b",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "4f42a1788ba7bf48de4902c1cce0179ce21b4333421ab63fb28e20b24e58da6b",
-      "git_blob": "5f75407c01b02469af0692cdc21dc5c8f331c7bc",
+      "sha256": "f23f6fe50725ab9891b425f157a4c55d4f54a32ae9ddcd044e5706b563ef6a11",
+      "git_blob": "ae38627207e33a6d7ce4a9d779ff03577173271c",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -7415,10 +7415,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 32303,
-      "lines": 657,
-      "sha256": "fc7d84978637d433e6fd9eb25a7aca0feeeca1a1f8bf9fae2aa1d3b764229835",
-      "git_blob": "c70efe7e68a253f0d6f586727c4ceb0d4f5b0462",
+      "bytes": 33477,
+      "lines": 677,
+      "sha256": "fa0f280d3dbd0617007fc933a51fa0cdfa85b439782eb1af95a7684cc4439c86",
+      "git_blob": "92d13a9375d8b14d4a94ee338ca91922bcd8bf32",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
