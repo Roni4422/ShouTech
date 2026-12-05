@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "732a9375e66b14a1eb107e15c84aba0a983f966c",
+  "generated_from_commit": "be983d6e3bc5e11a7516677342da854277e7de37",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2395,10 +2395,10 @@
     },
     {
       "path": "app/Views/MWin.xaml.cs",
-      "bytes": 85591,
-      "lines": 2393,
-      "sha256": "68d96c37426f09296207257aee639d1b0286648658b27fa6cad85b38aecd7fdc",
-      "git_blob": "0e19f9d2b6eff10db04c9c747db57ab4beeb686e",
+      "bytes": 82519,
+      "lines": 2324,
+      "sha256": "27ae6e8fe8a90ef17b2b17c48e20c35ed27f1fd05c5971013ea12b6d94add7a4",
+      "git_blob": "88acc1165f9de0ff48a0081394868d93f68ba40b",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shell Options consumers: toolbar/status-bar visibility and the idle auto-lock follow the saved user preferences. Auto-lock re-opens the login dialog after the configured idle minutes (0 = never)."
@@ -3168,7 +3168,7 @@
       "bytes": 102476,
       "lines": 2290,
       "sha256": "1eb50346175f5abd0f7618526d8b1df45bfcba7b7a6f64c33017e4c100b0e6fc",
-      "git_blob": "ae0c0a64cf1504c93ea818122ca5e4e22973cd66",
+      "git_blob": "6734b95e29699ab848fa03e626feb4aeb2faf134",
       "role": "Structured configuration, localization, or data",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Structured configuration, localization, or data"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "583eae3a1fca15b14073a3f9fc475d67c919c04507e65533e8cebf91f405c1b2",
-      "git_blob": "1c3a465f7d5998a3931b9e1e1a1a840e5d35dd45",
+      "sha256": "e6eaadf645e0edf2dba0bd50b65c31774d5416e532c5866f41b0f0c67b0aab07",
+      "git_blob": "3b7644b6ebb63aa313a3d6f7c36c3726c08faf18",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "65f7cbe28d060f82238c53baa5efd580c37a8c1067125fb9ae846c56438ead6d",
-      "git_blob": "6b7d819cc8d09b2beda39f52e68e474d9c3ebd07",
+      "sha256": "ff73f06bad97fc1ce809bfb6565a0739480ef5ffd38e699611435b9633959e6e",
+      "git_blob": "e0a7cc96b37ca06619570f127d88a638a9ebe446",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
