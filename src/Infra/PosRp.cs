@@ -1,5 +1,6 @@
 using System.Data.Common;
 using System.Globalization;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using Npgsql;
 using ShouTech.Domain;
@@ -379,12 +380,47 @@ public sealed class PosRepository : IPosRepository
         RequireCompany(companyId);
         if (limit <= 0) limit = 60;
         if (limit > 500) limit = 500;
-        var text = (term ?? string.Empty).Trim();
+        var text = NormalizeSearchTerm(term ?? string.Empty);
         await using var connection = CreateConnection();
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         var deleted = _provider == "PostgreSQL" ? "COALESCE(is_deleted, false) = false" : "COALESCE(is_deleted, 0) = 0";
         var activeStockBalance = _provider == "PostgreSQL" ? "sb.is_deleted = FALSE" : "COALESCE(sb.is_deleted, 0) = 0";
-        var likeOperator = _provider == "PostgreSQL" ? "ILIKE" : "LIKE";
+
+        static string SearchColumn(string column)
+        {
+            var expression = $"LOWER(COALESCE({column}, ''))";
+            var alef = '\u0627';
+            foreach (var variant in new[] { '\u0622', '\u0623', '\u0625', '\u0671' })
+                expression = $"REPLACE({expression}, '{variant}', '{alef}')";
+            expression = $"REPLACE({expression}, '\u0649', '\u064A')";
+            for (var mark = '\u064B'; mark <= '\u065F'; mark++)
+                expression = $"REPLACE({expression}, '{mark}', '')";
+            expression = $"REPLACE(REPLACE({expression}, '\u0670', ''), '\u0640', '')";
+            return expression;
+        }
+
+        var searchColumns = new[]
+        {
+            "code", "name", "pos_name", "short_name", "search_name",
+            "alt_code", "old_code", "supplier_code", "customer_code",
+            "manufacturer_code", "hs_code", "gtin", "sku_external",
+            "unit1_barcode", "unit2_barcode", "unit3_barcode", "unit4_barcode", "unit5_barcode",
+            "group_code", "category", "sub_category", "brand", "model", "color",
+            "size_spec", "grade", "class1", "class2", "class3", "class4", "class5",
+            "product_line", "abc_class", "season", "item_type", "manufacturer",
+            "brand_owner", "catalogue_ref", "origin_country", "tags"
+        };
+        var predicates = string.Join(" OR ", searchColumns.Select(column => $"{SearchColumn(column)} LIKE @like"));
+        var exactColumns = new[]
+        {
+            "code", "alt_code", "old_code", "gtin", "sku_external",
+            "unit1_barcode", "unit2_barcode", "unit3_barcode", "unit4_barcode", "unit5_barcode"
+        };
+        var exactPredicates = string.Join(" OR ", exactColumns.Select(column => $"{SearchColumn(column)} = @term"));
+        var orderBy = text.Length == 0
+            ? "code"
+            : $"CASE WHEN ({exactPredicates}) THEN 0 ELSE 1 END, code";
+
         var sql = $"""
             SELECT material_id, code,
                    COALESCE(NULLIF(pos_name,''), NULLIF(name,''), code),
@@ -402,36 +438,8 @@ public sealed class PosRepository : IPosRepository
                          AND {activeStockBalance}), 0)
             FROM materials
             WHERE company_id = @company AND {deleted}
-            """ + (text.Length == 0 ? "" : $"""
-              AND (code {likeOperator} @like
-                   OR alt_code {likeOperator} @like OR old_code {likeOperator} @like
-                   OR gtin {likeOperator} @like OR sku_external {likeOperator} @like
-                   OR unit1_barcode {likeOperator} @like OR unit2_barcode {likeOperator} @like
-                   OR unit3_barcode {likeOperator} @like OR unit4_barcode {likeOperator} @like
-                   OR unit5_barcode {likeOperator} @like
-                   OR name {likeOperator} @like OR pos_name {likeOperator} @like
-                   OR short_name {likeOperator} @like OR search_name {likeOperator} @like
-                   OR supplier_code {likeOperator} @like OR customer_code {likeOperator} @like
-                   OR manufacturer_code {likeOperator} @like OR hs_code {likeOperator} @like
-                   OR manufacturer {likeOperator} @like OR brand_owner {likeOperator} @like
-                   OR group_code {likeOperator} @like OR category {likeOperator} @like
-                   OR sub_category {likeOperator} @like OR brand {likeOperator} @like
-                   OR model {likeOperator} @like OR color {likeOperator} @like
-                   OR size_spec {likeOperator} @like OR grade {likeOperator} @like
-                   OR class1 {likeOperator} @like OR class2 {likeOperator} @like
-                   OR class3 {likeOperator} @like OR class4 {likeOperator} @like
-                   OR class5 {likeOperator} @like OR product_line {likeOperator} @like
-                   OR abc_class {likeOperator} @like OR season {likeOperator} @like
-                   OR item_type {likeOperator} @like OR tags {likeOperator} @like
-                   OR catalogue_ref {likeOperator} @like OR origin_country {likeOperator} @like)
-            """) + $"""
-            ORDER BY {(text.Length == 0 ? "code" : """
-                CASE WHEN code = @term OR alt_code = @term OR old_code = @term
-                      OR gtin = @term OR sku_external = @term
-                      OR unit1_barcode = @term OR unit2_barcode = @term OR unit3_barcode = @term
-                      OR unit4_barcode = @term OR unit5_barcode = @term
-                     THEN 0 ELSE 1 END, code
-                """)}
+            """ + (text.Length == 0 ? string.Empty : $" AND ({predicates})") + $"""
+            ORDER BY {orderBy}
             LIMIT {limit}
             """;
         await using var command = CreateCommand(connection, null, sql);
@@ -439,7 +447,7 @@ public sealed class PosRepository : IPosRepository
         Add(command, "@warehouse", warehouseId.HasValue ? warehouseId.Value : DBNull.Value);
         if (text.Length > 0)
         {
-            Add(command, "@like", "%" + text + "%");
+            Add(command, "@like", $"%{text}%");
             Add(command, "@term", text);
         }
         var result = new List<PosProduct>();
