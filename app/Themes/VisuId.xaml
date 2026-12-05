@@ -259,10 +259,19 @@
          one consistent 22px height in every window, including startup
          dialogs and inline table editors. Buttons keep ControlHeight. -->
     <System:Double x:Key="FieldHeight">22</System:Double>
-    <System:Double x:Key="StartupFieldHeight">32</System:Double>
+    <System:Double x:Key="StartupFieldHeight">22</System:Double>
     <System:Double x:Key="StartupMultilineFieldHeight">64</System:Double>
     <System:Double x:Key="StartupFormWidth">376</System:Double>
     <System:Double x:Key="StartupListItemHeight">44</System:Double>
+    <System:Double x:Key="StartupCompanyWindowWidth">900</System:Double>
+    <System:Double x:Key="StartupCompanyWindowHeight">620</System:Double>
+    <System:Double x:Key="StartupLoginWindowWidth">520</System:Double>
+    <System:Double x:Key="StartupLoginWindowHeight">460</System:Double>
+    <System:Double x:Key="StartupLoginCompactHeight">410</System:Double>
+    <System:Double x:Key="StartupLanguageWindowWidth">560</System:Double>
+    <System:Double x:Key="StartupLanguageWindowHeight">420</System:Double>
+    <System:Double x:Key="StartupSplashWindowWidth">720</System:Double>
+    <System:Double x:Key="StartupSplashWindowHeight">420</System:Double>
 
     <System:Double x:Key="StandardSpacing">8</System:Double>
     <System:Double x:Key="LargeSpacing">16</System:Double>
