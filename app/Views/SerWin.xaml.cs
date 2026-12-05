@@ -317,7 +317,10 @@ public partial class SerWin : BaseWin
     }
 
     internal static MatRepo.MatRec? PickMaterial(Window? owner, string initialQuery = "")
-        => PickMaterials(owner, initialQuery).FirstOrDefault();
+    {
+        var picked = PickMaterials(owner, initialQuery);
+        return picked.Count > 0 ? picked[0] : null;
+    }
 
     internal static IReadOnlyList<MatRepo.MatRec> PickMaterials(Window? owner, string initialQuery = "")
     {
