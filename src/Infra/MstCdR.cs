@@ -836,6 +836,15 @@ public sealed class MasterCardRepository : IMasterCardRepository
                 sql = sql.Replace(
                     $"OR mobile {like} @q ESCAPE '\\'",
                     $"OR mobile {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(mobile, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
+                sql = sql.Replace(
+                    $"OR pc.phone {like} @q ESCAPE '\\'",
+                    $"OR pc.phone {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(pc.phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits");
+                sql = sql.Replace(
+                    $"OR pc.mobile {like} @q ESCAPE '\\'",
+                    $"OR pc.mobile {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(pc.mobile, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits");
+                sql = sql.Replace(
+                    $"OR pb.phone {like} @q ESCAPE '\\'",
+                    $"OR pb.phone {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(pb.phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits");
             }
         }
         sql += $" ORDER BY kind, code LIMIT {ListLimit}";
