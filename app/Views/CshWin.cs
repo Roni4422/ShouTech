@@ -95,6 +95,7 @@ public sealed class CshWin : BaseWin, IWindowMode
     private DataGridTextColumn _invoiceRefColumn = null!;
     private DataGridTextColumn _memoColumn = null!;
     private LookupSuggest<AccRepo.AccRec>? _accountSuggest;
+    private LookupSuggest<AccRepo.AccRec>? _boxAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
     private readonly Button _btnColumns = new();
 
@@ -218,6 +219,22 @@ public sealed class CshWin : BaseWin, IWindowMode
         AddFormField(headerForm, 0, 0, "Vouchers.VoucherNo", _txtDocNo);
         AddFormField(headerForm, 0, 1, "Vouchers.Date", _dtDate);
         AddFormField(headerForm, 0, 2, "Vouchers.Treasury", _txtBox);
+        _boxAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            _txtBox,
+            query => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
+            {
+                _accountLookupCache ??= AccRepo.LoadAll()
+                    .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                return LookupSearch.Rank(
+                    _accountLookupCache,
+                    query,
+                    account => $"{account.Code} {account.Name} {account.NameEn}",
+                    account => account.Code,
+                    take: 8);
+            }),
+            account => $"{AccountDisplayName(account)}  |  {account.Code}",
+            account => _txtBox.Text = account.Code);
         AddFormField(headerForm, 0, 3, _kind == CshKind.Receipt ? "Vouchers.ReceivedFrom" : "Vouchers.PaidTo", _txtParty);
         AddFormField(headerForm, 1, 0, "Invoice.Total", _txtAmount);
         AddFormField(headerForm, 1, 1, "Vouchers.Currency", _txtCur);
