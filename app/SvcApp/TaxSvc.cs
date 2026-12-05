@@ -1181,26 +1181,161 @@ public static class TaxSvc
             COALESCE(tax_code, '')
             """;
         const string exactPredicate = """
-            code=$code OR alt_code=$code OR old_code=$code OR gtin=$code OR sku_external=$code
-            OR unit1_barcode=$code OR unit2_barcode=$code OR unit3_barcode=$code
-            OR unit4_barcode=$code OR unit5_barcode=$code
-            OR name=$code OR pos_name=$code OR short_name=$code OR search_name=$code
+            LOWER(COALESCE(code,''))=LOWER($code)
+            OR LOWER(COALESCE(alt_code,''))=LOWER($code)
+            OR LOWER(COALESCE(old_code,''))=LOWER($code)
+            OR LOWER(COALESCE(supplier_code,''))=LOWER($code)
+            OR LOWER(COALESCE(customer_code,''))=LOWER($code)
+            OR LOWER(COALESCE(manufacturer_code,''))=LOWER($code)
+            OR LOWER(COALESCE(hs_code,''))=LOWER($code)
+            OR LOWER(COALESCE(gtin,''))=LOWER($code)
+            OR LOWER(COALESCE(sku_external,''))=LOWER($code)
+            OR LOWER(COALESCE(name,''))=LOWER($code)
+            OR LOWER(COALESCE(name_ar,''))=LOWER($code)
+            OR LOWER(COALESCE(name_en,''))=LOWER($code)
+            OR LOWER(COALESCE(name_print_ar,''))=LOWER($code)
+            OR LOWER(COALESCE(name_print_en,''))=LOWER($code)
+            OR LOWER(COALESCE(pos_name,''))=LOWER($code)
+            OR LOWER(COALESCE(short_name,''))=LOWER($code)
+            OR LOWER(COALESCE(search_name,''))=LOWER($code)
+            OR LOWER(COALESCE(group_code,''))=LOWER($code)
+            OR LOWER(COALESCE(category,''))=LOWER($code)
+            OR LOWER(COALESCE(sub_category,''))=LOWER($code)
+            OR LOWER(COALESCE(brand,''))=LOWER($code)
+            OR LOWER(COALESCE(model,''))=LOWER($code)
+            OR LOWER(COALESCE(color,''))=LOWER($code)
+            OR LOWER(COALESCE(size_spec,''))=LOWER($code)
+            OR LOWER(COALESCE(grade,''))=LOWER($code)
+            OR LOWER(COALESCE(product_line,''))=LOWER($code)
+            OR LOWER(COALESCE(tags,''))=LOWER($code)
+            OR LOWER(COALESCE(unit1_barcode,''))=LOWER($code)
+            OR LOWER(COALESCE(unit2_barcode,''))=LOWER($code)
+            OR LOWER(COALESCE(unit3_barcode,''))=LOWER($code)
+            OR LOWER(COALESCE(unit4_barcode,''))=LOWER($code)
+            OR LOWER(COALESCE(unit5_barcode,''))=LOWER($code)
+            OR EXISTS (
+                SELECT 1 FROM material_extra_barcodes eb
+                WHERE eb.company_id=materials.company_id
+                  AND eb.material_id=materials.material_id
+                  AND LOWER(eb.barcode)=LOWER($code))
+            OR EXISTS (
+                SELECT 1 FROM material_suppliers ms
+                WHERE ms.company_id=materials.company_id
+                  AND ms.material_id=materials.material_id
+                  AND LOWER(COALESCE(ms.supplier_item_code,''))=LOWER($code))
+            OR EXISTS (
+                SELECT 1 FROM material_attributes ma
+                WHERE ma.company_id=materials.company_id
+                  AND ma.material_id=materials.material_id
+                  AND (LOWER(ma.attr_value)=LOWER($code)
+                       OR LOWER(ma.attr_key)=LOWER($code)
+                       OR LOWER(ma.attr_group)=LOWER($code)))
             """;
         // Options -> Display: search by word beginnings narrows
         // the partial match to name starts / word starts; the
-        // default stays Man's contains rule.
+        // default stays Man's contains rule. The same search covers
+        // identifiers, product descriptors, unit barcodes, supplier
+        // item codes, extra barcodes and user-defined attributes.
         var wordBeginnings = SearchMatch.CurrentWordBeginnings;
         var partialPredicate = wordBeginnings
             ? """
-              (name LIKE $like OR name LIKE $likeWord)
-              OR (pos_name LIKE $like OR pos_name LIKE $likeWord)
-              OR (short_name LIKE $like OR short_name LIKE $likeWord)
-              OR (search_name LIKE $like OR search_name LIKE $likeWord)
+              (LOWER(COALESCE(name,'')) LIKE LOWER($like) OR LOWER(COALESCE(name,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(name_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(name_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_en,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(name_print_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_print_en,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(pos_name,'')) LIKE LOWER($like) OR LOWER(COALESCE(pos_name,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(short_name,'')) LIKE LOWER($like) OR LOWER(COALESCE(short_name,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(search_name,'')) LIKE LOWER($like) OR LOWER(COALESCE(search_name,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(code,'')) LIKE LOWER($like) OR LOWER(COALESCE(code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(alt_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(alt_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(old_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(old_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(supplier_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(supplier_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(customer_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(customer_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(manufacturer_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(manufacturer_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(hs_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(hs_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(gtin,'')) LIKE LOWER($like) OR LOWER(COALESCE(gtin,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(sku_external,'')) LIKE LOWER($like) OR LOWER(COALESCE(sku_external,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(group_code,'')) LIKE LOWER($like) OR LOWER(COALESCE(group_code,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(category,'')) LIKE LOWER($like) OR LOWER(COALESCE(category,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(sub_category,'')) LIKE LOWER($like) OR LOWER(COALESCE(sub_category,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(brand,'')) LIKE LOWER($like) OR LOWER(COALESCE(brand,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(model,'')) LIKE LOWER($like) OR LOWER(COALESCE(model,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(color,'')) LIKE LOWER($like) OR LOWER(COALESCE(color,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(size_spec,'')) LIKE LOWER($like) OR LOWER(COALESCE(size_spec,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(grade,'')) LIKE LOWER($like) OR LOWER(COALESCE(grade,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(product_line,'')) LIKE LOWER($like) OR LOWER(COALESCE(product_line,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(tags,'')) LIKE LOWER($like) OR LOWER(COALESCE(tags,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(unit1_barcode,'')) LIKE LOWER($like) OR LOWER(COALESCE(unit1_barcode,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(unit2_barcode,'')) LIKE LOWER($like) OR LOWER(COALESCE(unit2_barcode,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(unit3_barcode,'')) LIKE LOWER($like) OR LOWER(COALESCE(unit3_barcode,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(unit4_barcode,'')) LIKE LOWER($like) OR LOWER(COALESCE(unit4_barcode,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(unit5_barcode,'')) LIKE LOWER($like) OR LOWER(COALESCE(unit5_barcode,'')) LIKE LOWER($likeWord))
+              OR EXISTS (
+                  SELECT 1 FROM material_extra_barcodes eb
+                  WHERE eb.company_id=materials.company_id AND eb.material_id=materials.material_id
+                    AND (LOWER(eb.barcode) LIKE LOWER($like) OR LOWER(eb.barcode) LIKE LOWER($likeWord)))
+              OR EXISTS (
+                  SELECT 1 FROM material_suppliers ms
+                  WHERE ms.company_id=materials.company_id AND ms.material_id=materials.material_id
+                    AND (LOWER(COALESCE(ms.supplier_item_code,'')) LIKE LOWER($like)
+                         OR LOWER(COALESCE(ms.supplier_item_code,'')) LIKE LOWER($likeWord)))
+              OR EXISTS (
+                  SELECT 1 FROM material_attributes ma
+                  WHERE ma.company_id=materials.company_id AND ma.material_id=materials.material_id
+                    AND (LOWER(ma.attr_value) LIKE LOWER($like) OR LOWER(ma.attr_value) LIKE LOWER($likeWord)
+                         OR LOWER(ma.attr_key) LIKE LOWER($like) OR LOWER(ma.attr_key) LIKE LOWER($likeWord)
+                         OR LOWER(ma.attr_group) LIKE LOWER($like) OR LOWER(ma.attr_group) LIKE LOWER($likeWord)))
               """
             : """
-              name LIKE $like
-              OR pos_name LIKE $like OR short_name LIKE $like OR search_name LIKE $like
+              LOWER(COALESCE(name,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(name_en,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(name_print_en,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(pos_name,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(short_name,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(search_name,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(alt_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(old_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(supplier_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(customer_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(manufacturer_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(hs_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(gtin,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(sku_external,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(group_code,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(category,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(sub_category,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(brand,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(model,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(color,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(size_spec,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(grade,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(product_line,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(tags,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(unit1_barcode,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(unit2_barcode,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(unit3_barcode,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(unit4_barcode,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(unit5_barcode,'')) LIKE LOWER($like)
+              OR EXISTS (
+                  SELECT 1 FROM material_extra_barcodes eb
+                  WHERE eb.company_id=materials.company_id AND eb.material_id=materials.material_id
+                    AND LOWER(eb.barcode) LIKE LOWER($like))
+              OR EXISTS (
+                  SELECT 1 FROM material_suppliers ms
+                  WHERE ms.company_id=materials.company_id AND ms.material_id=materials.material_id
+                    AND LOWER(COALESCE(ms.supplier_item_code,'')) LIKE LOWER($like))
+              OR EXISTS (
+                  SELECT 1 FROM material_attributes ma
+                  WHERE ma.company_id=materials.company_id AND ma.material_id=materials.material_id
+                    AND (LOWER(ma.attr_value) LIKE LOWER($like)
+                         OR LOWER(ma.attr_key) LIKE LOWER($like)
+                         OR LOWER(ma.attr_group) LIKE LOWER($like)))
               """;
+
 
         try
         {
