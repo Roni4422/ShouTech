@@ -66,13 +66,13 @@ public sealed class LookupSearchTests
     {
         var rows = new[]
         {
-            new SearchRow("", "M-10", "\\u0623\\u062D\\u0645\\u062F Trading"),
+            new SearchRow("", "M-10", "\u0623\u062D\u0645\u062F Trading"),
             new SearchRow("legacy searchable text", "M-20", "Other material")
         };
 
         var result = LookupSearch.Rank(
             rows,
-            "\\u0627\\u062D\\u0645\\u062F",
+            "\u0627\u062D\u0645\u062F",
             x => string.Join(" ", new[] { x.SearchText, x.Code, x.Name }));
 
         Assert.Single(result);
