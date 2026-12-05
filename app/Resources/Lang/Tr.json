@@ -1333,7 +1333,6 @@
     "DecimalPlacesInvalid": "Ondalık basamaklar 0 ile 6 arasında bir sayı olmalıdır.",
     "FiscalDatesInvalid": "Her iki mali yıl tarihini de girin ve bitiş tarihinin başlangıç tarihinden önce olmadığından emin olun.",
     "SavedLocallyDbFailed": "Şirket bilgileri yerel olarak kaydedildi ancak veritabanı güncellenemedi.",
-    "Name": "Ad",
     "NameRequired": "Şirket adı gereklidir.",
     "Saved": "Şirket bilgileri kaydedildi."
   },
@@ -3057,7 +3056,6 @@
     "Kind": "Tür",
     "Load": "Yükle",
     "Name": "Ad",
-    "Name": "Ad",
     "NewChild": "Yeni Alt Öğe",
     "NotFound": "Bu kodla kayıt bulunamadı.",
     "Notes": "Notlar",
@@ -3879,10 +3877,17 @@
     "TrialExpiredBody": "15 günlük deneme süresi sona erdi. Verileriniz korunuyor; program, lisans etkinleştirilene kadar salt görüntüleme modunda açılır.\n\nŞimdi lisans etkinleştirilsin mi?",
     "TrialStarted": "Deneme başlangıcı",
     "TrialEnds": "Deneme bitişi",
-    "ActivationRequest":"Özel paket iste",
+    "ActivationRequest": "Özel paket iste",
     "CustomPackage": "Özel modül paketi",
     "CustomPackageHint": "Temel ERP modülleri otomatik olarak dahildir. Mevcut lisanslı modüller yükseltme isteklerinde korunur. Özel paket istemek için ek modülleri seçin. Tedarikçi ticari siparişi onaylar ve imzalı lisans oluşturur; lisans içe aktarılana kadar hiçbir modül etkinleştirilmez.",
-    "Module": {"CRM":"CRM","HR":"İnsan kaynakları","MFG":"Üretim","POS":"Satış noktası","AI":"Yapay zeka desteği","ADV_RPT":"Gelişmiş raporlar"},
+    "Module": {
+      "CRM": "CRM",
+      "HR": "İnsan kaynakları",
+      "MFG": "Üretim",
+      "POS": "Satış noktası",
+      "AI": "Yapay zeka desteği",
+      "ADV_RPT": "Gelişmiş raporlar"
+    },
     "ActivationRequestAskOnline": "Etkinleştirme isteği şimdi sunucuya gönderilsin mi? Dosya olarak kaydetmek için Hayır'ı seçin.",
     "ActivationRequestSaved": "Etkinleştirme isteği kaydedildi. Dosyayı tedarikçinize gönderin; gelen etkinleştirme dosyasını içe aktarın.",
     "ActivationRequestSent": "Etkinleştirme tamamlandı.",
@@ -5375,7 +5380,6 @@
   "PosTerm": {
     "Title": "POS Terminali Tanımı",
     "Code": "Kod",
-    "Name": "Ad",
     "Name": "Ad",
     "Warehouse": "Depo",
     "CashAccount": "Kasa hesabı",

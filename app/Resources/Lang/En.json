@@ -399,10 +399,9 @@
     "Columns": {
       "material_id": "Internal ID",
       "code": "Item No",
-      "name": "Material Name",
+      "name": "Name",
       "category": "Category",
       "group_code": "Group Code",
-      "name": "Name",
       "name_en": "English Name"
     },
     "SkippedDuplicates": "Skipped duplicates"
@@ -1572,7 +1571,6 @@
     "DecimalPlacesInvalid": "Decimal places must be a number from 0 to 6.",
     "FiscalDatesInvalid": "Enter both fiscal year dates and make sure the end date is not before the start date.",
     "SavedLocallyDbFailed": "Company details were saved locally, but the database could not be updated.",
-    "Name": "Name",
     "NameRequired": "Company name is required.",
     "Saved": "Company details saved."
   },
@@ -3153,7 +3151,6 @@
     "Kind": "Kind",
     "Load": "Load",
     "Name": "Name",
-    "Name": "Name",
     "NewChild": "New Child",
     "NotFound": "No record was found with this code.",
     "Notes": "Notes",
@@ -3963,10 +3960,17 @@
     "TrialExpiredBody": "The 15-day trial has ended. Your data is preserved; the program opens in view-only mode until a license is activated.\n\nActivate a license now?",
     "TrialStarted": "Trial started",
     "TrialEnds": "Trial ends",
-    "ActivationRequest":"Request custom package",
+    "ActivationRequest": "Request custom package",
     "CustomPackage": "Custom module package",
     "CustomPackageHint": "Core ERP modules are included automatically. Already licensed modules remain included in upgrade requests. Select optional modules to request a custom package. Your supplier confirms the commercial order and issues a signed license; no module is enabled until that license is imported.",
-    "Module": {"CRM":"CRM","HR":"Human Resources","MFG":"Manufacturing","POS":"Point of Sale","AI":"AI assistance","ADV_RPT":"Advanced reports"},
+    "Module": {
+      "CRM": "CRM",
+      "HR": "Human Resources",
+      "MFG": "Manufacturing",
+      "POS": "Point of Sale",
+      "AI": "AI assistance",
+      "ADV_RPT": "Advanced reports"
+    },
     "ActivationRequestAskOnline": "Send the activation request to the server now? Choose No to save it as a file instead.",
     "ActivationRequestSaved": "Activation request saved. Send the file to your supplier; import the activation file you receive.",
     "ActivationRequestSent": "Activation completed.",
@@ -5456,7 +5460,6 @@
   "PosTerm": {
     "Title": "POS Terminal Definition",
     "Code": "Code",
-    "Name": "Name",
     "Name": "Name",
     "Warehouse": "Warehouse",
     "CashAccount": "Cash account",

@@ -1315,7 +1315,6 @@
     "DecimalPlacesInvalid": "Les décimales doivent être un nombre de 0 à 6.",
     "FiscalDatesInvalid": "Saisissez les deux dates de l'exercice et vérifiez que la date de fin n'est pas antérieure à la date de début.",
     "SavedLocallyDbFailed": "Les données de la société ont été enregistrées localement, mais la base de données n'a pas pu être mise à jour.",
-    "Name": "Nom",
     "NameRequired": "Le nom de la société est requis.",
     "Saved": "Détails de la société enregistrés."
   },
@@ -3057,7 +3056,6 @@
     "Kind": "Type",
     "Load": "Charger",
     "Name": "Nom",
-    "Name": "Nom",
     "NewChild": "Nouvel enfant",
     "NotFound": "Aucun enregistrement trouvé avec ce code.",
     "Notes": "Remarques",
@@ -3879,10 +3877,17 @@
     "TrialExpiredBody": "La période d'essai de 15 jours est terminée. Vos données sont conservées ; le programme s'ouvre en lecture seule jusqu'à l'activation d'une licence.\n\nActiver une licence maintenant ?",
     "TrialStarted": "Début de l'essai",
     "TrialEnds": "Fin de l'essai",
-    "ActivationRequest":"Demander un pack personnalisé",
+    "ActivationRequest": "Demander un pack personnalisé",
     "CustomPackage": "Pack de modules personnalisé",
     "CustomPackageHint": "Les modules ERP de base sont inclus automatiquement. Les modules déjà sous licence restent inclus dans les demandes de mise à niveau. Sélectionnez les modules complémentaires pour demander un pack personnalisé. Le fournisseur confirme la commande commerciale et émet une licence signée ; aucun module n'est activé avant l'importation de cette licence.",
-    "Module": {"CRM":"CRM","HR":"Ressources humaines","MFG":"Fabrication","POS":"Point de vente","AI":"Assistance IA","ADV_RPT":"Rapports avancés"},
+    "Module": {
+      "CRM": "CRM",
+      "HR": "Ressources humaines",
+      "MFG": "Fabrication",
+      "POS": "Point de vente",
+      "AI": "Assistance IA",
+      "ADV_RPT": "Rapports avancés"
+    },
     "ActivationRequestAskOnline": "Envoyer la demande d'activation au serveur maintenant ? Choisissez Non pour l'enregistrer comme fichier.",
     "ActivationRequestSaved": "Demande d'activation enregistrée. Envoyez le fichier à votre fournisseur, puis importez le fichier d'activation reçu.",
     "ActivationRequestSent": "Activation terminée.",
@@ -5375,7 +5380,6 @@
   "PosTerm": {
     "Title": "Définition du terminal de caisse",
     "Code": "Code",
-    "Name": "Nom",
     "Name": "Nom",
     "Warehouse": "Entrepôt",
     "CashAccount": "Compte de caisse",
