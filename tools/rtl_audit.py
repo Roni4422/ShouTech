@@ -63,12 +63,11 @@ VIEWS = ROOT / "app" / "Views"
 ALLOW = {
     # Print visual (793x1122 document panel), not a window surface.
     ("OrdWin.cs", "HorizontalAlignment.Right"): "print total, not window layout",
-    # Recycle-bin layer: LTR coordinate canvas; the default corner
-    # mirrors in code (IsArabicUi) and a dragged position is the
-    # user's own placement.
+    # Recycle-bin layer spans content and dock rows; its bottom edge stays
+    # six DIPs above the status bar and its corner mirrors for RTL.
     ("MWin.xaml", 'Canvas.Left="24"'): "recycle-bin default mirrors in code",
-    ("MWin.xaml.cs", "Canvas.SetLeft"): "user-dragged bin position",
-    ("MWin.xaml.cs", "Canvas.GetLeft"): "user-dragged bin position",
+    ("MWin.xaml.cs", "Canvas.SetLeft"): "status-bar-anchored recycle bin position",
+    ("MWin.xaml.cs", "Canvas.GetLeft"): "status-bar-anchored recycle bin bounds check",
     # Caption buttons and title sit inside WindowChromeBar (FlowDirection=LeftToRight):
     # caption buttons stay on visual right, window title stays on visual left.
     ("MWin.xaml", 'HorizontalAlignment="Right"'): "caption cluster in LeftToRight titlebar chrome",
@@ -610,6 +609,24 @@ def census_failures():
     return failures
 
 
+def recycle_bin_layout_failures():
+    xaml = (VIEWS / "MWin.xaml").read_text(encoding="utf-8")
+    code = (VIEWS / "MWin.xaml.cs").read_text(encoding="utf-8")
+    failures = []
+    layer = xaml.split('<Canvas x:Name="RecycleBinLayer"', 1)
+    if len(layer) != 2 or 'Grid.RowSpan="2"' not in layer[1].split("</Canvas>", 1)[0]:
+        failures.append("recycle bin layer must span content and dock rows")
+    if 'Canvas.Bottom="6"' not in xaml:
+        failures.append("recycle bin XAML fallback gap must be six DIPs")
+    if "height - buttonHeight - 6" not in code:
+        failures.append("recycle bin must be positioned six DIPs above the status bar")
+    if "RecycleBin_MouseLeftButton" in xaml or "RecycleBin_MouseMove" in xaml:
+        failures.append("recycle bin must not use stale draggable coordinates")
+    if "RecycleBinLeft" in code or "RecycleBinTop" in code:
+        failures.append("obsolete saved recycle-bin coordinates must not override status-bar anchoring")
+    return failures
+
+
 def main():
     classes = window_classes()
     pins_by_file = {}
@@ -650,7 +667,10 @@ def main():
     census = census_failures()
     for failure in census:
         print(f"  CENSUS {failure}")
-    return 1 if (failures or style_failures or census) else 0
+    recycle_bin = recycle_bin_layout_failures()
+    for failure in recycle_bin:
+        print(f"  RECYCLE BIN {failure}")
+    return 1 if (failures or style_failures or census or recycle_bin) else 0
 
 
 if __name__ == "__main__":
