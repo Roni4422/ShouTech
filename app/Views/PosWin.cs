@@ -77,7 +77,6 @@ public sealed class PosWin : BaseWin, IInfoContextProvider
     private string _partyName = string.Empty;
     private readonly TextBlock _sessionLabel = new() { FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(12), FontWeight = FontWeights.Bold, Foreground = Muted };
     private readonly TextBox _customerCode = new() { MinWidth = 110, Height = 34 };
-    private LookupSuggest<ShouTech.Domain.Entities.Party>? _customerSuggest;
     private readonly TextBlock _customerName = new() { FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(12), Foreground = Muted, TextWrapping = TextWrapping.Wrap };
     private readonly TextBox _billDiscount = new() { Text = "0", Width = 90, Height = 32 };
     private readonly TextBlock _discountLabel = new() { FontSize = ShouTech.App.Services.VisuId.ResolveFontSize(13), Foreground = Muted };
@@ -382,7 +381,7 @@ public sealed class PosWin : BaseWin, IInfoContextProvider
         totals.Children.Add(customerTitle);
         _customerCode.ToolTip = "Customer code (blank = walk-in)";
         _customerCode.LostFocus += (_, _) => { ResolveCustomer(); PublishInfoSelection(); };
-        _customerSuggest = new LookupSuggest<ShouTech.Domain.Entities.Party>(
+        _ = new LookupSuggest<ShouTech.Domain.Entities.Party>(
             _customerCode,
             async query =>
             {
