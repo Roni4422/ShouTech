@@ -166,7 +166,8 @@ public static class LangDirSv
 
 			SetAlignmentResource(app.Resources, "AppFlowDirection",
 				isRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
-			SetAlignmentResource(app.Resources, "FieldTextAlignment", fieldLabelAlignment);
+			SetAlignmentResource(app.Resources, "FieldTextAlignment", alignment);
+			SetAlignmentResource(app.Resources, "FormLabelTextAlignment", fieldLabelAlignment);
 			SetAlignmentResource(app.Resources, "GridHeaderTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "GridCellTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "FieldContentAlignment", contentAlignment);
