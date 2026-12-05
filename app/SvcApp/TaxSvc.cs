@@ -1190,7 +1190,7 @@ public static class TaxSvc
             OR LOWER(COALESCE(hs_code,''))=LOWER($code)
             OR LOWER(COALESCE(gtin,''))=LOWER($code)
             OR LOWER(COALESCE(sku_external,''))=LOWER($code)
-            OR LOWER(COALESCE(name,''))=LOWER($code)
+            OR LOWER(COALESCE(name_en,''))=LOWER($code)
             OR LOWER(COALESCE(name_ar,''))=LOWER($code)
             OR LOWER(COALESCE(name_en,''))=LOWER($code)
             OR LOWER(COALESCE(name_print_ar,''))=LOWER($code)
@@ -1239,7 +1239,7 @@ public static class TaxSvc
         var wordBeginnings = SearchMatch.CurrentWordBeginnings;
         var partialPredicate = wordBeginnings
             ? """
-              (LOWER(COALESCE(name,'')) LIKE LOWER($like) OR LOWER(COALESCE(name,'')) LIKE LOWER($likeWord))
+              (LOWER(COALESCE(name_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_en,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_en,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($likeWord))
@@ -1288,7 +1288,7 @@ public static class TaxSvc
                          OR LOWER(ma.attr_group) LIKE LOWER($like) OR LOWER(ma.attr_group) LIKE LOWER($likeWord)))
               """
             : """
-              LOWER(COALESCE(name,'')) LIKE LOWER($like)
+              LOWER(COALESCE(name_en,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_en,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like)
