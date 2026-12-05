@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "9c99b72f715787f955778e14f5ee0e6154e0c5b5",
+  "generated_from_commit": "3e34b8f9a480742bd667ee499f2e53fe90436a72",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -1415,10 +1415,10 @@
     },
     {
       "path": "app/UsrPref.cs",
-      "bytes": 26969,
-      "lines": 807,
-      "sha256": "1eb85cf21673ef465a8a9399059da1df1fde38d654a0939c0464322518fcd786",
-      "git_blob": "52bbc5ba6470cc012fae987d2457ef35f029edd2",
+      "bytes": 27054,
+      "lines": 808,
+      "sha256": "1c02f60bfbd447dafa9b014d4655b44984e5c31f9a8f7d62d1f906d03e5472d4",
+      "git_blob": "544c1b917180d1d9ae47e71a791f6d70b2d7d3f8",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Safe user preference identifying only the company and its selected database engine."
@@ -2385,20 +2385,20 @@
     },
     {
       "path": "app/Views/MWin.xaml",
-      "bytes": 80910,
+      "bytes": 80931,
       "lines": 982,
-      "sha256": "a31a09543b27757209dbde07372068f5277482c1076b107a9a07565735f64d99",
-      "git_blob": "e95549d28b42720710ab2341a5079e3c7770e10f",
+      "sha256": "f8844850a865187c5d564b69ae06c0a468cf6bec9b824fc80284928059b8ce9f",
+      "git_blob": "9d73a3ae9acd98f45ef65c1d3b207f7c3b577604",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.MWin"
     },
     {
       "path": "app/Views/MWin.xaml.cs",
-      "bytes": 86992,
-      "lines": 2438,
-      "sha256": "dfd50d171c8063738b46123bab6e6eabf458ad32f2e5875a74d527737201d99c",
-      "git_blob": "5e67e348aec2a00e13ba696a83ef69d7443a439b",
+      "bytes": 87286,
+      "lines": 2442,
+      "sha256": "0b31db13c1577fa6cdf3390e31be4cfab3cd59f06c63b9488ba945cf14c86209",
+      "git_blob": "380dc4355755f449608f559be0848231bfa1c2bf",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shell Options consumers: toolbar/status-bar visibility and the idle auto-lock follow the saved user preferences. Auto-lock re-opens the login dialog after the configured idle minutes (0 = never)."
@@ -3815,10 +3815,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 639988,
-      "lines": 14971,
-      "sha256": "b0c7e1ebe7442d350dd8789474f3dccc7fa428f0a49519beb45d05bdf9fbdd50",
-      "git_blob": "90cb3964710e18e2f90e33f752bc4fb6aa8a98fb",
+      "bytes": 640449,
+      "lines": 14981,
+      "sha256": "0dac6fdf89456a2a9eb8ee3d3c6f118950844613603de5117ac5b0d0a653d0a9",
+      "git_blob": "eb703e9e09e9a7e578638485d2b770717517e924",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,28 +3827,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "5d0bef99b55b5a81054ab32d386db1276cfa7fc00f8f5dfd4cb86a7e32f273d8",
-      "git_blob": "58e6042cf77f23a0f6530760fbed33c03b837154",
+      "sha256": "e94100ccbd7994d7815b55793e85f2977e1b43e7d8a5351a84e61eb483a454bd",
+      "git_blob": "dfebd3f6c9a9a0f9db92e5bff8702939ad8efdb5",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 221995,
-      "lines": 870,
-      "sha256": "0727183d72316b7f0d48599ed6a840c00add189c9b2ce6e17b8522a113aafb64",
-      "git_blob": "de25ce804682b92ee855c1f61d60275a9ae67677",
+      "bytes": 222200,
+      "lines": 871,
+      "sha256": "25125e982d7e45698681f5dac61f458573f7a3880bc9d186e46ba71abdc6110b",
+      "git_blob": "87acbf55ebe1326fcbab0aeaa8c147a836990c38",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 365106,
-      "lines": 11898,
-      "sha256": "6ce36d85bce4e0e6adf136e798247ce9b85876a9bfdd7e185da412edeadf974a",
-      "git_blob": "529c36c7e55104c1b7f6c7e74be1013fa5a9f8b5",
+      "bytes": 365228,
+      "lines": 11902,
+      "sha256": "171b2889ecd57f8e4040c7a6373207e81c11bcc854d03d1322fc609d3abea0d2",
+      "git_blob": "a6527b3229250a7962e2756cdaccb5b455726f62",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -4315,10 +4315,10 @@
     },
     {
       "path": "docs/RTL_MIRROR_AUDIT.md",
-      "bytes": 36107,
-      "lines": 544,
-      "sha256": "1b35ebff4daa85a7d46b64656880bed5b46b6023bfdc7a18d5a135c5e87dc5a6",
-      "git_blob": "e1e1765b249dbcb027a550e68daab45acd01aa07",
+      "bytes": 37871,
+      "lines": 558,
+      "sha256": "cb09fe5ce704f8fac2dc8b8d5603b65684e01315a1f272a33bbf62313a3226eb",
+      "git_blob": "333233a8a48ad5bd36707f8f64419e9e8b24b3cb",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: RTL whole-window mirroring audit (owner directive 2026-11-24 14:55)"
@@ -7405,10 +7405,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 22302,
-      "lines": 478,
-      "sha256": "8686bccc925db632ed3a441d75ec3887ceb50f78a83d255dae40bd1e1591ff92",
-      "git_blob": "2f48e69114167dc8e4701867466aac3050976da8",
+      "bytes": 24843,
+      "lines": 513,
+      "sha256": "c8a5a6df7eecabde9e3ae6195d1e9d7be6f950b7d4c70b31bb6564caa1df159c",
+      "git_blob": "983439d6499348c8f1f4d9e7fb80c461e861eb14",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
@@ -8812,6 +8812,7 @@
       "tests/Kern.Tests/InvPcT.cs",
       "tests/Kern.Tests/JrnRvT.cs",
       "tests/Kern.Tests/Kern.Tests.csproj",
+      "tests/Kern.Tests/LangDirT.cs",
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
@@ -9588,6 +9589,7 @@
       "tests/Kern.Tests/InvPcT.cs",
       "tests/Kern.Tests/JrnRvT.cs",
       "tests/Kern.Tests/Kern.Tests.csproj",
+      "tests/Kern.Tests/LangDirT.cs",
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
@@ -10149,6 +10151,7 @@
       "tests/Kern.Tests/InvPcT.cs",
       "tests/Kern.Tests/JrnRvT.cs",
       "tests/Kern.Tests/Kern.Tests.csproj",
+      "tests/Kern.Tests/LangDirT.cs",
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
@@ -14349,6 +14352,11 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "docs/STOCK_RESERVATION_STUDY.md",
       "README.md"
+    ],
+    "tests/Kern.Tests/LangDirT.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
     "tests/Kern.Tests/LicT.cs": [
       "docs/FILE_ABBR.md",
