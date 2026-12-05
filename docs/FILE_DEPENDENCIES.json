@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "9ccf7a9b793b99b2ea34eab81d11a6850b48496d",
+  "generated_from_commit": "004f0215a950f0cda46bc92e6c04a81adfd86dc1",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -538,7 +538,7 @@
       "bytes": 321936,
       "lines": 6004,
       "sha256": "e44db68a790a2ac02541e4bfe15d0c8103d3cee905e733327605c96bc30c17fd",
-      "git_blob": "079de0f64e4eab617dd1b82449a884508cdd0b1c",
+      "git_blob": "668d9e8a474369c6b4f3e6d3e0edc8c0c1cbae9d",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
       "description": "Structured configuration, localization, or data"
@@ -548,7 +548,7 @@
       "bytes": 240429,
       "lines": 5874,
       "sha256": "590118f58ab3d3c259bccfcb2d478ebbb699e11e8cc4fb5f652dbd28942de640",
-      "git_blob": "8d86fc6d28eab02d940314f3d4d69ed9544e1745",
+      "git_blob": "559d0bae0b2411fe1a74166a40e913166b61dcf0",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
       "description": "Structured configuration, localization, or data"
@@ -558,7 +558,7 @@
       "bytes": 262329,
       "lines": 5805,
       "sha256": "0278f1519cd9ff5ba8e39031e4479ea810960a05f9a8a7ac6958c89002ceeeb1",
-      "git_blob": "d3c87550597ba64a1c6e46f7b7a1bfbc061dc467",
+      "git_blob": "033f3b068b4466b06ddf85c0080eb2d816b024af",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
       "description": "Structured configuration, localization, or data"
@@ -568,7 +568,7 @@
       "bytes": 246906,
       "lines": 5805,
       "sha256": "a5037d8b8d0ef8ed9821518ba6af3078c08e2b8108720153ad78e534a009ee95",
-      "git_blob": "d20b486f86e2d0566dd49470ce0e3aa51dbe8479",
+      "git_blob": "9dd08201b106cd179fe04483d155a3d276ed3f11",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
       "description": "Structured configuration, localization, or data"
@@ -2215,10 +2215,10 @@
     },
     {
       "path": "app/Views/LogWin.xaml",
-      "bytes": 18343,
+      "bytes": 18339,
       "lines": 294,
-      "sha256": "0c3aafea9334ffbd678f61a5147cc8ff54bb295a8cbe33fe4ec69e01c434531a",
-      "git_blob": "7b8ee0bdeba5f3f4f179a0e46c2c8569512611af",
+      "sha256": "b9dea09ed5b22cae5e1b8b3488759a2b698e422cabca9322f578529b9e6a93c6",
+      "git_blob": "ca8f25ca6b20d37d58a72f56a7120731c6787a12",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.LogWin"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "ae6f34146a8ca29e9390d026f9df36c34dfc4acaf6940f8fd2ca43a9cad29b5e",
-      "git_blob": "32d35b41f1598a3e6c758015a835f723b3d8e263",
+      "sha256": "e4d164a50e7854f352d48255c58fe330c8ed0cbc7faefd8e992621e1fb623a84",
+      "git_blob": "e0c0b771fb014ba9caa52a73fcae64156cf4894a",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "cc4a12864c878c657886ba66cd4def59c41e053397943e8da49c9d8f0f93a5ff",
-      "git_blob": "19b5a8fef94861dcdfb864c7ddfa47dc40964193",
+      "sha256": "a780b83f8d52b8d6ba869071f0e6faf733f1a9550282646785da82029b7da974",
+      "git_blob": "43745884ce6997a1be1077eec0c1463454eac027",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
