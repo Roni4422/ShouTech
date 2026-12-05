@@ -44,20 +44,46 @@ public static class GridLayoutBehavior
         };
         States.Add(grid, state);
 
+        ApplyBoundaryLayout(grid);
         grid.Loaded += (_, _) =>
         {
+            ApplyBoundaryLayout(grid);
             Restore(grid, state);
             HookColumns(grid, state);
         };
-        grid.LayoutUpdated += (_, _) => HookColumns(grid, state);
+        grid.LayoutUpdated += (_, _) =>
+        {
+            ApplyBoundaryLayout(grid);
+            HookColumns(grid, state);
+        };
+        DependencyPropertyDescriptor.FromProperty(FrameworkElement.FlowDirectionProperty, typeof(DataGrid))
+            ?.AddValueChanged(grid, (_, _) => ApplyBoundaryLayout(grid));
         grid.ColumnReordered += (_, _) => QueueSave(grid, state);
         grid.ColumnDisplayIndexChanged += (_, _) => QueueSave(grid, state);
         grid.Unloaded += (_, _) => Save(grid, state);
+        owner.Closed += (_, _) => Save(grid, state);
 
         if (grid.IsLoaded)
         {
+            ApplyBoundaryLayout(grid);
             Restore(grid, state);
             HookColumns(grid, state);
+        }
+    }
+
+    private static void ApplyBoundaryLayout(DataGrid grid)
+    {
+        // FlowAlign: keep the table edge beside its last column in the
+        // logical reading direction instead of stretching blank rows
+        // across the unused part of the window.
+        grid.HorizontalAlignment = grid.FlowDirection == FlowDirection.RightToLeft
+            ? HorizontalAlignment.Right
+            : HorizontalAlignment.Left;
+        grid.ColumnWidth = DataGridLength.Auto;
+        foreach (var column in grid.Columns)
+        {
+            if (column.Width.IsStar)
+                column.Width = DataGridLength.Auto;
         }
     }
 
