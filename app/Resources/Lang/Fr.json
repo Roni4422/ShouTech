@@ -5367,7 +5367,19 @@
     "RestorePriceOnUnitChange": "Restaurer le prix par défaut au changement d'unité",
     "ScalePriceOnUnitChange": "Multiplier le prix par le facteur au changement d'unité",
     "CompanySaveFailed": "Impossible d'enregistrer les options de la société.",
-    "ConfirmExitPrompt": "Quitter le programme ?"
+    "ConfirmExitPrompt": "Quitter le programme ?",
+    "FontScope": {
+      "Application": "Toute l’application",
+      "GridCells": "Lignes des tableaux",
+      "GridHeaders": "En-têtes des tableaux",
+      "Fields": "Champs de saisie",
+      "FieldLabels": "Libellés des champs",
+      "Buttons": "Boutons",
+      "Menus": "Menus",
+      "WindowTitles": "Titres des fenêtres",
+      "Ribbon": "Barre d’outils et ruban",
+      "StatusBar": "Barre d’état"
+    }
   },
   "Print": {
     "Tel": "Tél",

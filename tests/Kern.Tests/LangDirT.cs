@@ -44,6 +44,12 @@ public sealed class LanguageDirectionTests
     }
 
     [Fact]
+    public void PairedFormLabelsUseTheFieldFacingLogicalEdge()
+    {
+        Assert.Equal(TextAlignment.Right, LangDirSv.GetFieldLabelTextAlignment());
+    }
+
+    [Fact]
     public void LiveCatalogLanguageWinsOverCommandAndSavedPreference()
     {
         Assert.Equal("ar", LangDirSv.ResolveLanguageCode(" AR-kw ", "en", "fr"));

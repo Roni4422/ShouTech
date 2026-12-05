@@ -5367,7 +5367,19 @@
     "RestorePriceOnUnitChange": "Birim değişiminde varsayılan fiyatı geri yükle",
     "ScalePriceOnUnitChange": "Birim değişiminde fiyatı faktörle çarp",
     "CompanySaveFailed": "Şirket seçenekleri kaydedilemedi.",
-    "ConfirmExitPrompt": "Programdan çıkılsın mı?"
+    "ConfirmExitPrompt": "Programdan çıkılsın mı?",
+    "FontScope": {
+      "Application": "Tüm uygulama",
+      "GridCells": "Tablo satırları",
+      "GridHeaders": "Tablo başlıkları",
+      "Fields": "Giriş alanları",
+      "FieldLabels": "Alan etiketleri",
+      "Buttons": "Düğmeler",
+      "Menus": "Menüler",
+      "WindowTitles": "Pencere başlıkları",
+      "Ribbon": "Araç çubuğu ve şerit",
+      "StatusBar": "Durum çubuğu"
+    }
   },
   "Print": {
     "Tel": "Tel",

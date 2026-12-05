@@ -139,7 +139,7 @@ TARGET_RE = re.compile(r'TargetType="(?:\{x:Type )?(\w+)\}?"')
 REQUIRED_STYLES = {
     "VisuTextStyle": "FieldTextAlignment",
     "VisuLabelStyle": "FieldContentAlignment",
-    "VisuTextBlockLabelStyle": "FieldTextAlignment",
+    "VisuTextBlockLabelStyle": "FormLabelTextAlignment",
     "VisuTextBoxStyle": "FieldTextAlignment",
     "VisuPasswordBoxStyle": "FieldContentAlignment",
     "VisuComboBoxStyle": "FieldContentAlignment",
@@ -171,7 +171,7 @@ TEXT_STYLE_TARGETS = {
 }
 
 ALIGNMENT_TOKENS = (
-    "FieldTextAlignment", "FieldContentAlignment",
+    "FieldTextAlignment", "FormLabelTextAlignment", "FieldContentAlignment",
     "GridHeaderTextAlignment", "GridCellTextAlignment",
 )
 
@@ -276,7 +276,7 @@ def central_style_failures():
 
     loc = (ROOT / "app" / "SvcApp" / "Localization.cs").read_text(
         encoding="utf-8", errors="ignore")
-    for token in ("FieldTextAlignment", "FieldContentAlignment",
+    for token in ("FieldTextAlignment", "FormLabelTextAlignment", "FieldContentAlignment",
                   "GridHeaderTextAlignment", "GridCellTextAlignment"):
         if f'Resources["{token}"]' not in loc and f'"{token}"' not in loc:
             failures.append(f"LangDirSv does not set {token}")

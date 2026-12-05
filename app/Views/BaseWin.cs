@@ -367,7 +367,7 @@ public abstract class BaseWin : Window
     protected static readonly Thickness FormFieldMargin = new(0, 0, 0, 2);
 
     /// <summary>Two-pixel row rhythm for labels, aligned with their fields.</summary>
-    protected static readonly Thickness FormLabelMargin = new(0, 0, 0, 2);
+    protected static readonly Thickness FormLabelMargin = new(2, 0, 2, 1);
 
     /// <summary>
     /// Creates the one shared column grid of a form: <paramref name="pairs"/>
@@ -1050,6 +1050,7 @@ public abstract class BaseWin : Window
         ApplyFlowDirection();
         ApplyFormLabelStyles();
         ApplyCompactFields();
+        UiScaleSvc.ApplyWindow(this);
         ApplyScheduleTint();
         ApplyLocalizedText();
         ApplyAutomationNames(this);
@@ -1487,6 +1488,7 @@ public abstract class BaseWin : Window
             ApplyFlowDirection();
             ApplyFormLabelStyles();
             ApplyCompactFields();
+            UiScaleSvc.ApplyWindow(this);
             ApplyLocalizedText();
             ApplyAutomationNames(this);
             RelocalizeOverflowMenus();

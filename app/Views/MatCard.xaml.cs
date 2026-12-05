@@ -380,6 +380,35 @@ public partial class MatCard : BaseWin, IInfoContextProvider
         }
     }
 
+    public void SetNewGroup(string? groupCode)
+    {
+        if (!_isNew || !_isEditing || string.IsNullOrWhiteSpace(groupCode))
+            return;
+
+        SetCombo(CmbGroup, groupCode.Trim());
+        RefreshNewMaterialCodePreview();
+    }
+
+    private void RefreshNewMaterialCodePreview()
+    {
+        if (!_isNew || !_isEditing)
+            return;
+
+        try
+        {
+            TxtCode.Text = ToWesternDigits(MatRepo.PreviewCode(GetComboKey(CmbGroup)));
+            TxtCode.IsReadOnly = false;
+        }
+        catch (Exception ex)
+        {
+            AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, ex, "MatCard.RefreshNewMaterialCodePreview");
+            TxtCode.Clear();
+            MessageBox.Show(this,
+                L("MatCard.ErrNumberGeneration", "A new material number could not be generated. Check the company database and numbering configuration, then try again."),
+                Title, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     // ================================================================
     //  Restore owner window when this dialog closes
     // ================================================================
@@ -1850,7 +1879,7 @@ public partial class MatCard : BaseWin, IInfoContextProvider
         }
         try
         {
-            TxtCode.Text = ToWesternDigits(MatRepo.PreviewCode());
+            TxtCode.Text = ToWesternDigits(MatRepo.PreviewCode(GetComboKey(CmbGroup)));
         }
         catch (Exception exL1320)
         {
@@ -2238,6 +2267,12 @@ public partial class MatCard : BaseWin, IInfoContextProvider
     // ================================================================
     //  Color VisuId
     // ================================================================
+    private void Group_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isNew && _isEditing)
+            RefreshNewMaterialCodePreview();
+    }
+
     private void Color_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // The selected color is persisted with the material record on save
