@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "9ec6cc1ab8336587324a908ddd85a5af2f31d76a",
+  "generated_from_commit": "87a4d2d64525be2c820272b714b84077fa48ed78",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3835,10 +3835,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 641474,
-      "lines": 15007,
-      "sha256": "930cc0d74ff036a8f4f15397712b084f1ab625dc456951fd4a6039a9f2e9ee9d",
-      "git_blob": "7131437f74d9672f1d22f1136979f69eddceb8b9",
+      "bytes": 644184,
+      "lines": 15073,
+      "sha256": "c8dbdc18c5a01f5b13114325965378bdfc69598f6e9940bc5dfdcee3a30b7488",
+      "git_blob": "e1fff4da218a6327e9fc02b50c8b1bb7b546dba3",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3855,10 +3855,10 @@
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222411,
-      "lines": 872,
-      "sha256": "352a9ab6c5def136ae51997b8d64bd9962f8182774464ad9aff040b4591da0d3",
-      "git_blob": "1fd8753c144f58ee8ce24df480acce819533de83",
+      "bytes": 222994,
+      "lines": 875,
+      "sha256": "1cb6717566c54b36e3e85770960c1075d5a763b906248e13675ccd191cfc77a0",
+      "git_blob": "d8c8f09215a49f98f23d687fac4fef7a02b20140",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -8357,6 +8357,7 @@
       "app/SvcApp/TaxSvc.cs",
       "app/SvcApp/Trial.cs",
       "app/SvcApp/TxRpS.cs",
+      "app/SvcApp/UiScaleSvc.cs",
       "app/SvcApp/VisuId.cs",
       "app/SvcApp/WarnGate.cs",
       "app/SvcApp/Win11Chrome.cs",
@@ -8901,6 +8902,7 @@
       "tests/Kern.Tests/StiRtT.cs",
       "tests/Kern.Tests/TaxEgT.cs",
       "tests/Kern.Tests/TstAsm.cs",
+      "tests/Kern.Tests/UiScaleMetricsT.cs",
       "tests/Kern.Tests/Unt1.cs",
       "tests/Kern.Tests/UntPsT.cs",
       "tests/Kern.Tests/UsrPfT.cs",
@@ -9135,6 +9137,7 @@
       "app/SvcApp/TaxSvc.cs",
       "app/SvcApp/Trial.cs",
       "app/SvcApp/TxRpS.cs",
+      "app/SvcApp/UiScaleSvc.cs",
       "app/SvcApp/VisuId.cs",
       "app/SvcApp/WarnGate.cs",
       "app/SvcApp/Win11Chrome.cs",
@@ -9679,6 +9682,7 @@
       "tests/Kern.Tests/StiRtT.cs",
       "tests/Kern.Tests/TaxEgT.cs",
       "tests/Kern.Tests/TstAsm.cs",
+      "tests/Kern.Tests/UiScaleMetricsT.cs",
       "tests/Kern.Tests/Unt1.cs",
       "tests/Kern.Tests/UntPsT.cs",
       "tests/Kern.Tests/UsrPfT.cs",
@@ -11412,7 +11416,9 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
     "app/SvcApp/UiScaleSvc.cs": [
-      ".github/workflows/ui-scaling-ci.yml"
+      ".github/workflows/ui-scaling-ci.yml",
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
     ],
     "app/SvcApp/VisuId.cs": [
       ".github/workflows/ui-scaling-ci.yml",
@@ -14611,7 +14617,9 @@
       "docs/FILE_INDEX.md"
     ],
     "tests/Kern.Tests/UiScaleMetricsT.cs": [
-      ".github/workflows/ui-scaling-ci.yml"
+      ".github/workflows/ui-scaling-ci.yml",
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
     ],
     "tests/Kern.Tests/Unt1.cs": [
       "docs/FILE_ABBR.md",
