@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json;
 using ShouTech.App.Configuration;
+using ShouTech.App.Services;
 using ShouTech.App.Views;
 using Xunit;
 
@@ -14,6 +15,18 @@ namespace Kern.Tests;
 // while a choice saved at the current prefs version is honored.
 public class UsrPrefTests
 {
+    [Theory]
+    [InlineData("ar-SA", "en", "fr", "ar")]
+    [InlineData(null, "fr-CA", "ar", "fr")]
+    [InlineData(null, null, "tr-TR", "tr")]
+    [InlineData(null, null, null, "en")]
+    public void LanguageDirection_UsesOneOrderedLanguageSource(
+        string? liveLanguage, string? commandedLanguage, string? preferenceLanguage, string expected)
+    {
+        Assert.Equal(expected, LangDirSv.ResolveLanguageCode(
+            liveLanguage, commandedLanguage, preferenceLanguage));
+    }
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
