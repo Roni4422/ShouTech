@@ -2083,6 +2083,307 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         WinPref.SaveReportColumns(ColumnScope(), recs);
     }
 
+    private void OnInvoiceGridPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter
+            && e.Key != Key.F4
+            && !(e.Key == Key.Down && Keyboard.Modifiers.HasFlag(ModifierKeys.Alt)))
+            return;
+        if (!ReferenceEquals(_grid.CurrentCell.Column, _unitColumn)
+            || _grid.SelectedItem is not LineVm line
+            || line.MaterialId is not > 0)
+            return;
+
+        e.Handled = true;
+        _grid.CommitEdit(DataGridEditingUnit.Cell, true);
+        _grid.CommitEdit(DataGridEditingUnit.Row, true);
+        PickInvoiceUnit(line);
+    }
+
+    private void LoadLineUnitOptions(LineVm line, MatRepo.MatRec? material = null)
+    {
+        material ??= line.MaterialId is > 0 ? MatRepo.LoadById(line.MaterialId.Value) : null;
+        line.UnitOptions.Clear();
+        if (material is null)
+        {
+            if (!string.IsNullOrWhiteSpace(line.Unit))
+            {
+                var factor = line.MaterialId is > 0
+                    ? WarnGate.UnitEquivalent(line.MaterialId.Value, line.Unit)
+                    : 1m;
+                line.UnitOptions.Add(new InvoiceUnitOption
+                {
+                    Unit = line.Unit,
+                    Factor = factor > 0 ? factor : 1m,
+                    Barcode = line.BarcodeText,
+                    Price = ParseDec(line.UnitPriceText, 0),
+                    TaxCode = line.TaxCode,
+                    TaxRate = line.TaxRate
+                });
+            }
+            return;
+        }
+
+        var currentUnit = line.Unit;
+        var currentPrice = ParseDec(line.UnitPriceText, 0);
+        var currentFactor = string.IsNullOrWhiteSpace(currentUnit)
+            ? 1m
+            : WarnGate.UnitEquivalent(material.Id, currentUnit);
+        if (currentFactor <= 0) currentFactor = 1m;
+
+        var units = new List<(string? Name, decimal Factor, string? Barcode)>
+        {
+            (material.Unit1, material.Unit1Factor, material.Unit1Barcode),
+            (material.Unit2, material.Unit2Factor, material.Unit2Barcode),
+            (material.Unit3, material.Unit3Factor, material.Unit3Barcode),
+            (material.Unit4, material.Unit4Factor, material.Unit4Barcode),
+            (material.Unit5, material.Unit5Factor, material.Unit5Barcode)
+        };
+
+        var preferredUnit = _doc.IsSalesSide ? material.SalesUnit : material.PurchaseUnit;
+        if (!string.IsNullOrWhiteSpace(preferredUnit))
+            units.Add((preferredUnit, 0m, null));
+        if (!string.IsNullOrWhiteSpace(material.DefaultUnit))
+            units.Add((material.DefaultUnit, 0m, null));
+        if (!string.IsNullOrWhiteSpace(currentUnit))
+            units.Add((currentUnit, 0m, line.BarcodeText));
+
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var source in units)
+        {
+            var name = source.Name?.Trim();
+            if (string.IsNullOrWhiteSpace(name) || !seen.Add(name))
+                continue;
+
+            var factor = source.Factor > 0
+                ? source.Factor
+                : WarnGate.UnitEquivalent(material.Id, name);
+            if (factor <= 0) factor = 1m;
+
+            var barcode = source.Barcode?.Trim() ?? string.Empty;
+            if (barcode.Length == 0)
+                barcode = material.ExtraBarcodes.FirstOrDefault(item =>
+                    string.Equals(item.UnitName, name, StringComparison.OrdinalIgnoreCase))?.Barcode ?? string.Empty;
+            if (barcode.Length == 0
+                && string.Equals(name, material.DefaultUnit, StringComparison.OrdinalIgnoreCase))
+                barcode = material.Gtin ?? string.Empty;
+
+            var scaledPrice = currentPrice > 0
+                ? currentPrice * factor / currentFactor
+                : 0m;
+            var specificPrice = FindUnitPrice(material, name);
+            var price = specificPrice > 0 ? specificPrice : scaledPrice;
+            line.UnitOptions.Add(new InvoiceUnitOption
+            {
+                Unit = name,
+                Factor = factor,
+                Barcode = barcode,
+                Price = price,
+                TaxCode = line.TaxCode,
+                TaxRate = line.TaxRate
+            });
+        }
+
+        var selected = line.UnitOptions.FirstOrDefault(item =>
+            string.Equals(item.Unit, currentUnit, StringComparison.OrdinalIgnoreCase));
+        selected ??= line.UnitOptions.FirstOrDefault(item =>
+            string.Equals(item.Unit, preferredUnit, StringComparison.OrdinalIgnoreCase));
+        selected ??= line.UnitOptions.FirstOrDefault();
+        if (selected is not null)
+            ApplyUnitMetadata(line, selected);
+    }
+
+    private decimal FindUnitPrice(MatRepo.MatRec material, string unit)
+    {
+        var levels = _doc.IsSalesSide
+            ? new[] { "Customer", "Sale", "Retail", "Special", "Wholesale", "HalfWholesale", "Distributor", "Export", "Online" }
+            : new[] { "Purchase", "LastPurchase" };
+        var candidates = material.PriceLines
+            .Where(item => item.Price > 0
+                && string.Equals(item.UnitName, unit, StringComparison.OrdinalIgnoreCase)
+                && IsPriceLineValid(item.ValidFrom, item.ValidTo))
+            .OrderBy(item =>
+            {
+                var index = Array.FindIndex(levels, level =>
+                    string.Equals(level, item.PriceLevel, StringComparison.OrdinalIgnoreCase));
+                return index < 0 ? int.MaxValue : index;
+            });
+        return candidates.FirstOrDefault()?.Price ?? 0m;
+    }
+
+    private bool IsPriceLineValid(string? validFrom, string? validTo)
+    {
+        var date = _doc.DocDate.Date;
+        if (DateTime.TryParse(validFrom, CultureInfo.InvariantCulture, DateTimeStyles.None, out var from)
+            && from.Date > date)
+            return false;
+        if (DateTime.TryParse(validTo, CultureInfo.InvariantCulture, DateTimeStyles.None, out var to)
+            && to.Date < date)
+            return false;
+        return true;
+    }
+
+    private static void ApplyUnitMetadata(LineVm line, InvoiceUnitOption option)
+    {
+        line.BarcodeText = option.Barcode;
+        line.UnitFactorText = option.FactorText;
+    }
+
+    private void PickInvoiceUnit(LineVm line)
+    {
+        if (line.MaterialId is not > 0)
+            return;
+        if (line.UnitOptions.Count == 0)
+            LoadLineUnitOptions(line);
+        if (line.UnitOptions.Count == 0)
+            return;
+
+        var picker = new Window
+        {
+            Title = Tf("Invoice.SelectUnit", "Select material unit"),
+            Width = 720,
+            MinWidth = 560,
+            Height = 390,
+            MinHeight = 280,
+            Owner = this,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ResizeMode = ResizeMode.CanResizeWithGrip,
+            FlowDirection = FlowDirection,
+            FontFamily = FontFamily,
+            FontSize = FontSize
+        };
+        picker.SetResourceReference(Window.BackgroundProperty, "BackgroundBrush");
+        picker.SetResourceReference(Window.ForegroundProperty, "TextBrush");
+
+        var root = new DockPanel { Margin = new Thickness(10), LastChildFill = true };
+        var actions = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(0, 8, 0, 0)
+        };
+        var choose = new Button
+        {
+            Content = Tf("Common.Select", "Select"),
+            MinWidth = 92,
+            MinHeight = 28,
+            Margin = new Thickness(4, 0, 0, 0),
+            IsDefault = true
+        };
+        var cancel = new Button
+        {
+            Content = Tf("Common.Cancel", "Cancel"),
+            MinWidth = 92,
+            MinHeight = 28,
+            Margin = new Thickness(4, 0, 0, 0),
+            IsCancel = true
+        };
+        var table = new DataGrid
+        {
+            AutoGenerateColumns = false,
+            ItemsSource = line.UnitOptions,
+            IsReadOnly = true,
+            CanUserAddRows = false,
+            CanUserDeleteRows = false,
+            CanUserResizeRows = false,
+            SelectionMode = DataGridSelectionMode.Single,
+            SelectionUnit = DataGridSelectionUnit.FullRow,
+            HeadersVisibility = DataGridHeadersVisibility.Column,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            FlowDirection = FlowDirection,
+            SelectedItem = line.UnitOptions.FirstOrDefault(item =>
+                string.Equals(item.Unit, line.Unit, StringComparison.OrdinalIgnoreCase))
+        };
+        table.SetResourceReference(StyleProperty, "VisuDataGridStyle");
+        table.SetResourceReference(DataGrid.ColumnHeaderStyleProperty, "VisuDataGridHeaderStyle");
+        table.SetResourceReference(DataGrid.RowStyleProperty, "VisuDataGridRowStyle");
+        table.SetResourceReference(DataGrid.RowBackgroundProperty, "TableSurfaceBrush");
+        table.SetResourceReference(DataGrid.AlternatingRowBackgroundProperty, "TableAlternateRowBrush");
+
+        void AddColumn(string header, string binding, double width)
+        {
+            table.Columns.Add(new DataGridTextColumn
+            {
+                Header = header,
+                Binding = new Binding(binding),
+                Width = width,
+                IsReadOnly = true
+            });
+        }
+
+        AddColumn(Tf("Invoice.ColUnit", "Unit"), nameof(InvoiceUnitOption.Unit), 105);
+        AddColumn(Tf("Invoice.ColUnitFactor", "Equivalent"), nameof(InvoiceUnitOption.FactorText), 90);
+        AddColumn(Tf("Invoice.ColBarcode", "Barcode"), nameof(InvoiceUnitOption.Barcode), 155);
+        AddColumn(Tf("Invoice.ColUnitPrice", "Unit price"), nameof(InvoiceUnitOption.PriceText), 105);
+        AddColumn(Tf("Invoice.ColTaxCode", "Tax code"), nameof(InvoiceUnitOption.TaxCode), 95);
+        AddColumn(Tf("Invoice.ColTax", "Tax %"), nameof(InvoiceUnitOption.TaxRateText), 70);
+
+        void Accept()
+        {
+            if (table.SelectedItem is not InvoiceUnitOption selected)
+                return;
+            picker.Tag = selected;
+            picker.DialogResult = true;
+        }
+
+        choose.Click += (_, _) => Accept();
+        actions.Children.Add(choose);
+        actions.Children.Add(cancel);
+        DockPanel.SetDock(actions, Dock.Bottom);
+        root.Children.Add(actions);
+        root.Children.Add(table);
+        picker.Content = root;
+        table.MouseDoubleClick += (_, _) => Accept();
+        picker.PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter)
+            {
+                Accept();
+                e.Handled = true;
+            }
+        };
+
+        if (picker.ShowDialog() == true && picker.Tag is InvoiceUnitOption selectedUnit)
+            ApplyInvoiceUnit(line, selectedUnit);
+    }
+
+    private void ApplyInvoiceUnit(LineVm line, InvoiceUnitOption selected)
+    {
+        var oldUnit = line.Unit;
+        var oldFactor = line.MaterialId is > 0 && !string.IsNullOrWhiteSpace(oldUnit)
+            ? WarnGate.UnitEquivalent(line.MaterialId.Value, oldUnit)
+            : 1m;
+        if (oldFactor <= 0) oldFactor = 1m;
+
+        var price = selected.Price;
+        if (_doc.IsSalesSide)
+        {
+            var resolution = TaxSvc.ResolveSalesPrice(
+                _doc.PartyCode, line.MaterialId, line.MaterialCode,
+                ParseDec(line.QtyText, 1), selected.Unit, _doc.CurrencyCode);
+            if (resolution is not null && resolution.Price > 0)
+            {
+                price = resolution.Price;
+                if (resolution.DiscountPct > ParseDec(line.DiscountPctText, 0))
+                    line.DiscountPctText = resolution.DiscountPct.ToString("0.##", CultureInfo.InvariantCulture);
+            }
+        }
+        if (price <= 0 && ParseDec(line.UnitPriceText, 0) > 0)
+            price = ParseDec(line.UnitPriceText, 0) * selected.Factor / oldFactor;
+
+        line.Unit = selected.Unit;
+        line.PreviousUnit = selected.Unit;
+        if (price > 0)
+            line.UnitPriceText = price.ToString("0.####", CultureInfo.InvariantCulture);
+        line.TaxCode = selected.TaxCode;
+        line.TaxRate = selected.TaxRate;
+        ApplyUnitMetadata(line, selected);
+        line.NotifyTotals();
+        WarnDirty = true;
+        RefreshTotals();
+    }
+
     private void AttachMaterialSuggestions(object? sender, DataGridPreparingCellForEditEventArgs e)
     {
         if ((!ReferenceEquals(e.Column, _descColumn) && !ReferenceEquals(e.Column, _codeColumn))
