@@ -48,9 +48,9 @@ internal sealed class LookupSuggest<T> : IDisposable where T : class
             BorderThickness = new Thickness(0),
             Padding = new Thickness(2),
             FlowDirection = _target.FlowDirection,
-            DisplayMemberPath = nameof(Suggestion.Display),
-            KeyboardNavigation.DirectionalNavigation = KeyboardNavigationMode.Cycle
+            DisplayMemberPath = nameof(Suggestion.Display)
         };
+        KeyboardNavigation.SetDirectionalNavigation(_list, KeyboardNavigationMode.Cycle);
         _list.MouseLeftButtonUp += (_, _) => AcceptSelected();
 
         _list.SetResourceReference(Control.BackgroundProperty, "AccentLight");
