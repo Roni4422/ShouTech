@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "be983d6e3bc5e11a7516677342da854277e7de37",
+  "generated_from_commit": "f059fa7ab76c07132cd755c75a14bf267b25e3b3",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3168,7 +3168,7 @@
       "bytes": 102476,
       "lines": 2290,
       "sha256": "1eb50346175f5abd0f7618526d8b1df45bfcba7b7a6f64c33017e4c100b0e6fc",
-      "git_blob": "6734b95e29699ab848fa03e626feb4aeb2faf134",
+      "git_blob": "0a2e59cdf9c63eb4c60e2dbe5bfdb0927d1c4c7c",
       "role": "Structured configuration, localization, or data",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Structured configuration, localization, or data"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "e6eaadf645e0edf2dba0bd50b65c31774d5416e532c5866f41b0f0c67b0aab07",
-      "git_blob": "3b7644b6ebb63aa313a3d6f7c36c3726c08faf18",
+      "sha256": "ed4d4cd3f9235b9596c34a6ddc99299337af958c7caeaa1373ec04d9be418438",
+      "git_blob": "09296a3b867764c6e23bd4edd4c7ae6ea48d3a70",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "ff73f06bad97fc1ce809bfb6565a0739480ef5ffd38e699611435b9633959e6e",
-      "git_blob": "e0a7cc96b37ca06619570f127d88a638a9ebe446",
+      "sha256": "86b11eb4ded33d62d9589b233442cb95ed8f9276ba7908a25509f4b7ae07b1e7",
+      "git_blob": "1b977138ceab06a188ca313329cce85304041df5",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
