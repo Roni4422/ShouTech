@@ -441,14 +441,13 @@ public partial class SerWin : BaseWin
 
         _view.Clear();
 
-        IEnumerable<SerWinItem> src = _all;
-
-        if (!string.IsNullOrEmpty(q))
-        {
-            src = _all.Where(x =>
-                !string.IsNullOrEmpty(x.SearchText) &&
-                x.SearchText.Contains(q, StringComparison.OrdinalIgnoreCase));
-        }
+        // Shared relevance ranking keeps exact codes and name prefixes
+        // ahead of interior matches, with Arabic normalization handled once.
+        var src = LookupSearch.Rank(
+            _all,
+            q,
+            item => item.SearchText,
+            take: 500);
 
         foreach (var it in src)
             _view.Add(it);
