@@ -780,50 +780,50 @@ public sealed class MasterCardRepository : IMasterCardRepository
             var childNotDeleted = _provider == "PostgreSQL" ? "is_deleted = false" : "is_deleted = 0";
             sql += $"""
                  AND (
-                    code {like} @q ESCAPE '\\'
-                    OR name_en {like} @q ESCAPE '\\'
-                    OR name_ar {like} @q ESCAPE '\\'
-                    OR tax_no {like} @q ESCAPE '\\'
-                    OR commercial_reg_no {like} @q ESCAPE '\\'
-                    OR phone {like} @q ESCAPE '\\'
-                    OR mobile {like} @q ESCAPE '\\'
-                    OR email {like} @q ESCAPE '\\'
-                    OR address {like} @q ESCAPE '\\'
-                    OR notes {like} @q ESCAPE '\\'
+                    code {like} @q ESCAPE '\'
+                    OR name_en {like} @q ESCAPE '\'
+                    OR name_ar {like} @q ESCAPE '\'
+                    OR tax_no {like} @q ESCAPE '\'
+                    OR commercial_reg_no {like} @q ESCAPE '\'
+                    OR phone {like} @q ESCAPE '\'
+                    OR mobile {like} @q ESCAPE '\'
+                    OR email {like} @q ESCAPE '\'
+                    OR address {like} @q ESCAPE '\'
+                    OR notes {like} @q ESCAPE '\'
                     OR EXISTS (
                         SELECT 1 FROM party_contacts pc
                         WHERE pc.company_id = parties.company_id
                           AND pc.party_id = parties.id
                           AND pc.{childNotDeleted}
-                          AND (pc.name {like} @q ESCAPE '\\'
-                            OR pc.role {like} @q ESCAPE '\\'
-                            OR pc.phone {like} @q ESCAPE '\\'
-                            OR pc.mobile {like} @q ESCAPE '\\'
-                            OR pc.email {like} @q ESCAPE '\\'
-                            OR pc.notes {like} @q ESCAPE '\\')
+                          AND (pc.name {like} @q ESCAPE '\'
+                            OR pc.role {like} @q ESCAPE '\'
+                            OR pc.phone {like} @q ESCAPE '\'
+                            OR pc.mobile {like} @q ESCAPE '\'
+                            OR pc.email {like} @q ESCAPE '\'
+                            OR pc.notes {like} @q ESCAPE '\')
                     )
                     OR EXISTS (
                         SELECT 1 FROM party_addresses pa
                         WHERE pa.company_id = parties.company_id
                           AND pa.party_id = parties.id
                           AND pa.{childNotDeleted}
-                          AND (pa.city {like} @q ESCAPE '\\'
-                            OR pa.country {like} @q ESCAPE '\\'
-                            OR pa.postal_code {like} @q ESCAPE '\\'
-                            OR pa.address {like} @q ESCAPE '\\'
-                            OR pa.building_no {like} @q ESCAPE '\\'
-                            OR pa.district {like} @q ESCAPE '\\'
-                            OR pa.notes {like} @q ESCAPE '\\')
+                          AND (pa.city {like} @q ESCAPE '\'
+                            OR pa.country {like} @q ESCAPE '\'
+                            OR pa.postal_code {like} @q ESCAPE '\'
+                            OR pa.address {like} @q ESCAPE '\'
+                            OR pa.building_no {like} @q ESCAPE '\'
+                            OR pa.district {like} @q ESCAPE '\'
+                            OR pa.notes {like} @q ESCAPE '\')
                     )
                     OR EXISTS (
                         SELECT 1 FROM party_branches pb
                         WHERE pb.company_id = parties.company_id
                           AND pb.party_id = parties.id
                           AND pb.{childNotDeleted}
-                          AND (pb.name {like} @q ESCAPE '\\'
-                            OR pb.address {like} @q ESCAPE '\\'
-                            OR pb.phone {like} @q ESCAPE '\\'
-                            OR pb.notes {like} @q ESCAPE '\\')
+                          AND (pb.name {like} @q ESCAPE '\'
+                            OR pb.address {like} @q ESCAPE '\'
+                            OR pb.phone {like} @q ESCAPE '\'
+                            OR pb.notes {like} @q ESCAPE '\')
                     )
                  )
                 """;
