@@ -347,7 +347,59 @@ def central_style_failures():
         if "FallbackValue=LeftToRight" in text:
             failures.append(f"{path.name} carries a local LeftToRight FlowDirection fallback")
 
+    failures.extend(invoice_layout_failures())
     failures.extend(local_style_failures())
+    return failures
+
+
+def invoice_layout_failures():
+    """Guard the invoice F3 strip, currency equivalence and numeric columns."""
+    failures = []
+    source = (VIEWS / "InvoiceWin.cs").read_text(encoding="utf-8", errors="ignore")
+
+    f3_start = source.find("var searchPanel = new Grid")
+    f3_end = source.find("var colPanel =", f3_start)
+    f3 = source[f3_start:f3_end] if f3_start >= 0 and f3_end > f3_start else ""
+    for needle, label in (
+        ("MinWidth = 360", "F3 strip minimum width"),
+        ("MinWidth = 128", "F3 caption minimum width"),
+        ("TextWrapping = TextWrapping.NoWrap", "F3 caption no-wrap"),
+        ("TextTrimming = TextTrimming.None", "F3 caption no-trimming"),
+        ("TextAlignment = TextAlignment.Right", "F3 caption right alignment"),
+    ):
+        if needle not in f3:
+            failures.append(f"InvoiceWin {label} is missing")
+
+    currency_start = source.find("private Grid BuildCurrencyField()")
+    currency_end = source.find("private ", currency_start + 20)
+    currency = source[currency_start:currency_end] if currency_start >= 0 and currency_end > currency_start else ""
+    for needle, label in (
+        ("MinWidth = 212", "currency/equivalence reserved width"),
+        ("new GridLength(76)", "equivalence field width"),
+        ("equivalenceLabel.MinWidth = 76", "equivalence label minimum width"),
+        ("_txtEquivalence.MinWidth = 64", "equivalence input minimum width"),
+        ("TextWrapping = TextWrapping.NoWrap", "equivalence label no-wrap"),
+    ):
+        if needle not in currency:
+            failures.append(f"InvoiceWin {label} is missing")
+
+    numeric_helper = re.search(
+        r"private DataGridTextColumn NumericTextCol\(.*?\n    }", source, re.S)
+    if numeric_helper is None or "numericCellStyle" not in numeric_helper.group(0):
+        failures.append("InvoiceWin NumericTextCol does not apply the shared numeric cell style")
+    for field, label in (
+        ("_lineTotalColumn", "line total"),
+        ("_marginColumn", "margin"),
+    ):
+        block = re.search(
+            re.escape(field) + r"\s*=\s*new DataGridTextColumn\s*\{.*?\n        \};",
+            source, re.S)
+        if block is None or "VisuDataGridNumericCellStyle" not in block.group(0):
+            failures.append(f"InvoiceWin {label} column is not centered by the shared numeric style")
+
+    for binding in ("QtyText", "UnitPriceText", "DiscountPctText", "TaxRateText"):
+        if f"NumericTextCol(nameof(LineVm.{binding})" not in source:
+            failures.append(f"InvoiceWin numeric column {binding} is not routed through NumericTextCol")
     return failures
 
 
@@ -412,10 +464,10 @@ def classify_pin(path, lines, i, line):
     # Right pin elsewhere.
     numeric_context = "\n".join(lines[max(0, i - 12): i + 8])
     if "TextAlignment.Right" in line or 'TextAlignment" Value="Right"' in line:
-        return "numeric Right convention"
+        return "legacy numeric alignment pin (reviewed)"
     if "NumericCell" in numeric_context \
             and ("Right" in line):
-        return "numeric Right convention"
+        return "legacy numeric alignment pin (reviewed)"
     if name == "CalcW.cs":
         return "calculator numeric display"
     if name in ("F2WinUi.cs", "RptBase.cs"):
