@@ -157,13 +157,13 @@ def audit_material_name_schema() -> None:
         inventory_text = inventory.read_text(encoding="utf-8")
         system_text = system.read_text(encoding="utf-8")
 
-        if not re.search(r"CREATE TABLE IF NOT EXISTS materials\\s*\\([\\s\\S]*?\\bname\\s+TEXT\\s+NOT NULL", inventory_text, re.IGNORECASE):
+        if not re.search(r"CREATE TABLE IF NOT EXISTS materials\s*\([\s\\S]*?\bname\s+TEXT\s+NOT NULL", inventory_text, re.IGNORECASE):
             raise RuntimeError(f"{provider}: materials schema must define the canonical name column")
 
         convergence = system_text[system_text.find("140_migration_variant_convergence.sql"):]
-        if not convergence or re.search(r"ALTER TABLE materials DROP COLUMN(?: IF EXISTS)? name\\s*;", convergence, re.IGNORECASE):
+        if not convergence or re.search(r"ALTER TABLE materials DROP COLUMN(?: IF EXISTS)? name\s*;", convergence, re.IGNORECASE):
             raise RuntimeError(f"{provider}: migration convergence must never drop materials.name")
-        if re.search(r"UPDATE materials SET name\\s*=\\s*name\\b", convergence, re.IGNORECASE):
+        if re.search(r"UPDATE materials SET name\s*=\s*name\b", convergence, re.IGNORECASE):
             raise RuntimeError(f"{provider}: migration convergence contains a destructive self-copy")
         if "UPDATE materials SET name = code" not in convergence:
             raise RuntimeError(f"{provider}: migration convergence must backfill empty material names from code")
