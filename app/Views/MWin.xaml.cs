@@ -138,10 +138,10 @@ namespace ShouTech.App.Views
             catch (Exception ex)
             {
                 AppHost.Errors.Report(ErrorCodes.ShellOperationFailed, ex, "MWin.xaml.MWin");
-                var message = string.Format(
-                    System.Globalization.CultureInfo.CurrentCulture,
-                    Loc.Get("Application.StartupFailed", "The application could not start: {0}"),
-                    ex.Message);
+                var message = Loc.Get(
+                    "Application.StartupFailed",
+                    "The application could not start: {0}")
+                    .Replace("{0}", ex.Message, StringComparison.Ordinal);
                 MessageBox.Show(
                     this,
                     message,
