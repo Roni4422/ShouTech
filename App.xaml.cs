@@ -505,10 +505,12 @@ namespace ShouTech.App
             {
                 pref = UsrPref.Load();
 
-                if (string.IsNullOrWhiteSpace(pref.Lang))
-                    pref.Lang = "en";
-
-                pref.Lang = NormalizeLanguageCode(pref.Lang);
+                var configuredDefaultLanguage = AppCfgSvc.Current.Languages?.Default;
+                pref.Lang = NormalizeLanguageCode(
+                    LangDirSv.ResolveStartupLanguageCode(
+                        pref.LangSet,
+                        pref.Lang,
+                        configuredDefaultLanguage));
             }
             catch (Exception exL363)
             {
@@ -1003,13 +1005,13 @@ namespace ShouTech.App
             if (!pref.LangSet)
             {
                 bool accepted = false;
-                string chosen = "en";
+                string chosen = NormalizeLanguageCode(pref.Lang);
 
                 try
                 {
                     var langWin =
                         _serviceProvider?.GetService<Lang>()
-                        ?? new Lang();
+                        ?? new Lang(pref.Lang);
 
                     accepted = langWin.ShowDialog() == true;
 
