@@ -105,6 +105,8 @@ public partial class SerWin : BaseWin
     public SerWinItem? SelectedItem { get; private set; }
     public IReadOnlyList<SerWinItem> SelectedItems { get; private set; } = Array.Empty<SerWinItem>();
     private bool _allowMultiple;
+    private bool _suppressSelectionTracking;
+    private readonly HashSet<SerWinItem> _multiSelection = new();
 
     // ================================================================
     //  Constructor
@@ -449,7 +451,7 @@ public partial class SerWin : BaseWin
         dlg.DgResults.SelectionMode = DataGridSelectionMode.Extended;
         dlg.TxtSearch.ToolTip = Loc.Get(
             "SerWin.MultiSelectHint",
-            "Use Ctrl+click or Shift+click to select multiple materials.");
+            "Click each row to select or clear it. Use OK to add all selected materials.");
         dlg.Title = title ?? "Search";
         dlg.Configure(items, columns, initialQuery);
         return dlg.ShowDialog() == true ? dlg.SelectedItems : Array.Empty<SerWinItem>();
@@ -521,29 +523,74 @@ public partial class SerWin : BaseWin
     {
         var q = TxtSearch.Text?.Trim() ?? "";
 
-        _view.Clear();
-
-        IEnumerable<SerWinItem> src = _all;
-
-        if (!string.IsNullOrEmpty(q))
+        _suppressSelectionTracking = true;
+        try
         {
-            var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            src = _all.Where(x =>
+            DgResults.SelectedItems.Clear();
+            _view.Clear();
+
+            IEnumerable<SerWinItem> src = _all;
+
+            if (!string.IsNullOrEmpty(q))
             {
-                if (string.IsNullOrWhiteSpace(x.SearchText))
-                    return false;
-                return terms.All(term =>
-                    x.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase));
-            });
+                var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                src = _all.Where(x =>
+                {
+                    if (string.IsNullOrWhiteSpace(x.SearchText))
+                        return false;
+                    return terms.All(term =>
+                        x.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase));
+                });
+            }
+
+            foreach (var it in src)
+                _view.Add(it);
+
+            if (_allowMultiple)
+            {
+                foreach (var it in _view)
+                {
+                    if (_multiSelection.Contains(it))
+                        DgResults.SelectedItems.Add(it);
+                }
+            }
+            else if (_view.Count > 0)
+            {
+                DgResults.SelectedIndex = 0;
+            }
         }
+        finally
+        {
+            _suppressSelectionTracking = false;
+        }
+    }
 
-        foreach (var it in src)
-            _view.Add(it);
+    private void DgResults_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_allowMultiple || _suppressSelectionTracking)
+            return;
 
-        if (_view.Count > 0)
-            DgResults.SelectedIndex = 0;
-        else
-            DgResults.SelectedItem = null;
+        foreach (var item in e.RemovedItems.OfType<SerWinItem>())
+            _multiSelection.Remove(item);
+        foreach (var item in e.AddedItems.OfType<SerWinItem>())
+            _multiSelection.Add(item);
+    }
+
+    private void DgResults_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!_allowMultiple)
+            return;
+
+        DependencyObject? current = e.OriginalSource as DependencyObject;
+        while (current != null && current is not DataGridRow)
+            current = VisualTreeHelper.GetParent(current);
+
+        if (current is not DataGridRow row || row.Item is not SerWinItem)
+            return;
+
+        row.IsSelected = !row.IsSelected;
+        DgResults.Focus();
+        e.Handled = true;
     }
 
     // ================================================================
@@ -603,7 +650,8 @@ public partial class SerWin : BaseWin
 
         if (source is not DataGridRow) return;
 
-        Accept();
+        if (!_allowMultiple)
+            Accept();
     }
 
     private void MoveSelection(int delta)
@@ -632,9 +680,7 @@ public partial class SerWin : BaseWin
     {
         if (_allowMultiple)
         {
-            var selected = DgResults.SelectedItems
-                .OfType<SerWinItem>()
-                .ToList();
+            var selected = _multiSelection.ToList();
             if (selected.Count == 0) return;
             SelectedItems = selected;
             SelectedItem = selected[0];
