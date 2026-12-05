@@ -75,6 +75,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private DataGridTextColumn _taxRateColumn = new();
     private DataGridTextColumn _warehouseColumn = new();
     private DataGridTextColumn _notesColumn = new();
+    private DataGridTextColumn _barcodeColumn = new();
+    private DataGridTextColumn _unitFactorColumn = new();
     private readonly List<Button> _navButtons = new();
     private Grid? _docNoHost;
     private readonly List<(System.Windows.Shapes.Path Path, bool PointToStart)> _docNoChevrons = new();
@@ -1696,6 +1698,12 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _grid.Columns.Add(_marginColumn);
         _warehouseColumn = TextCol(nameof(LineVm.WarehouseName), 110, Tf("Invoice.ColWarehouse", "Warehouse"));
         _grid.Columns.Add(_warehouseColumn);
+        _barcodeColumn = TextCol(nameof(LineVm.BarcodeText), 125, Tf("Invoice.ColBarcode", "Barcode"));
+        _barcodeColumn.IsReadOnly = true;
+        _grid.Columns.Add(_barcodeColumn);
+        _unitFactorColumn = NumericTextCol(nameof(LineVm.UnitFactorText), 80, Tf("Invoice.ColUnitFactor", "Equivalent"));
+        _unitFactorColumn.IsReadOnly = true;
+        _grid.Columns.Add(_unitFactorColumn);
         // Every other optional column starts hidden; the chooser
         // (visibility + placement) reveals them per user.
         _codeColumn.Visibility = Visibility.Collapsed;
@@ -1704,6 +1712,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _taxRateColumn.Visibility = Visibility.Collapsed;
         _warehouseColumn.Visibility = Visibility.Collapsed;
         _marginColumn.Visibility = Visibility.Collapsed;
+        _barcodeColumn.Visibility = Visibility.Collapsed;
+        _unitFactorColumn.Visibility = Visibility.Collapsed;
 
         ApplySavedColumnLayout();
 
@@ -2002,6 +2012,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         new("TaxRate", _taxRateColumn, "Invoice.ColTax"),
         new("Margin", _marginColumn, "Invoice.ColMargin"),
         new("Warehouse", _warehouseColumn, "Invoice.ColWarehouse"),
+        new("Barcode", _barcodeColumn, "Invoice.ColBarcode"),
+        new("UnitFactor", _unitFactorColumn, "Invoice.ColUnitFactor"),
     };
 
     private string ColumnScope()
