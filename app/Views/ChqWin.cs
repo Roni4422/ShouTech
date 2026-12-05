@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
+using WpfApp = System.Windows.Application;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -642,7 +643,7 @@ public sealed class ChqWin : BaseWin, IWindowMode
             Width = width,
             IsReadOnly = readOnly
         };
-        if (numeric && Application.Current?.TryFindResource("VisuDataGridNumericCellStyle") is Style numericStyle)
+        if (numeric && WpfApp.Current?.TryFindResource("VisuDataGridNumericCellStyle") is Style numericStyle)
             column.CellStyle = numericStyle;
         return column;
     }
