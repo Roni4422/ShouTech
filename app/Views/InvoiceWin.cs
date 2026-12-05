@@ -879,7 +879,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         // Column-chooser strip: the Columns button sits at the END of
         // the grid's header strip (spec item 4), end-aligned so it
         // mirrors with the window.
-        var gridDock = new DockPanel();
+        var gridDock = new DockPanel { LastChildFill = false };
         // Strip above the grid: quick search (F3) at the START side,
         // the column-chooser button at the END of the header strip
         // (owner spec items 3-4 + the Phenix F3 reference); both
@@ -919,6 +919,9 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                 e.Handled = true;
             }
         };
+        DockPanel.SetDock(_grid, Dock.Left);
+        _grid.HorizontalAlignment = HorizontalAlignment.Left;
+        _grid.HorizontalContentAlignment = HorizontalAlignment.Left;
         gridDock.Children.Add(_grid);
         var gridHost = new Border
         {
@@ -1650,6 +1653,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _descColumn = TextCol(nameof(LineVm.Description), 180, Tf("Invoice.ColMaterial", "Material"));
         _grid.Columns.Add(_descColumn);
         _unitColumn = TextCol(nameof(LineVm.Unit), 70, Tf("Invoice.ColUnit", "Unit"));
+        _unitColumn.IsReadOnly = true;
         _grid.Columns.Add(_unitColumn);
         _qtyColumn = NumericTextCol(nameof(LineVm.QtyText), 60, Tf("Invoice.ColQty", "Qty"));
         _grid.Columns.Add(_qtyColumn);
@@ -1719,6 +1723,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
 
         _grid.CellEditEnding += OnCellEditEnding;
         _grid.PreparingCellForEdit += AttachMaterialSuggestions;
+        _grid.PreviewKeyDown += OnInvoiceGridPreviewKeyDown;
         _grid.PreviewMouseRightButtonDown += (_, e) =>
         {
             var row = FindGridRow(e.OriginalSource as DependencyObject);
