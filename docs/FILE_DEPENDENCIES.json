@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "facb209cc4b89979660d7bbc1a713a498a22bda2",
+  "generated_from_commit": "77d5b07b9891b56ec9ab53c495c8ce7123820d98",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2165,20 +2165,20 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 185657,
-      "lines": 3912,
-      "sha256": "948125d0d6b92354bcf1038a5649397f612081ffb696bcc6b6e840c6a1568c43",
-      "git_blob": "cef96d9e4badda3062eceb44e0d218fe828cf7c3",
+      "bytes": 185172,
+      "lines": 3906,
+      "sha256": "96fe2d23998a1ae072d1d47405b212a6c1293fd692f6e188ad6da052142e2c30",
+      "git_blob": "14c01acc11ce67d72c2b54f6b3b14b9363220186",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
     },
     {
       "path": "app/Views/JrnWin.cs",
-      "bytes": 57509,
+      "bytes": 57508,
       "lines": 1250,
-      "sha256": "8805a1a49877b3bb60b2ce7ca1032a2abc3c4370b1007adbdec1959e6d88ef61",
-      "git_blob": "6e7a76d03c3048c4b9be6da9f7cb463186ea4a2e",
+      "sha256": "54b0c19c08c48707f87f3cb01ec610382cc31339db35568fe917be428fdc8e39",
+      "git_blob": "2812f7fe4a715df424583f4cc25c0cd258c73811",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Centralized styling, live balancing badge, and two-tone alternating row DataGrid (#FFFFFF / #E4F4F8)."
@@ -2245,10 +2245,10 @@
     },
     {
       "path": "app/Views/LookupSuggest.cs",
-      "bytes": 7106,
+      "bytes": 7090,
       "lines": 216,
-      "sha256": "272471c28b0ed51f103c310f8b2bfa3c95b6a31bb9427ec161690f550984ba39",
-      "git_blob": "6f2235e1447e94f8ca807041b307692bd94e7802",
+      "sha256": "7911eb5d699ade3244ae067cb9dab264b99c222b2d340d8ed2842761e12ba6c8",
+      "git_blob": "f1fb99fc28df76a58363a6f72caa0fb69cdec63d",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Lightweight keyboard-first suggestion popup for a lookup TextBox. The caller owns data scope, permissions, and final selection validation."
@@ -2555,10 +2555,10 @@
     },
     {
       "path": "app/Views/PosWin.cs",
-      "bytes": 97182,
-      "lines": 1590,
-      "sha256": "c31537369c79d1ac7693300819ef994f4c4b9061a6a666e43d5db6766118f651",
-      "git_blob": "40273876ffc181bf7ef29fad54c0c8b9d1fe15aa",
+      "bytes": 97089,
+      "lines": 1589,
+      "sha256": "9c552adc425ebd5402d2ea2916eda97f00c1c5ba5eb5bb640b957a9603f15d28",
+      "git_blob": "60313a5f87084791e5cb1fa589cb94e615bc9399",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Retail cashier workspace. Final invoice posting remains in the existing invoice workflow."
@@ -3835,40 +3835,40 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 641114,
-      "lines": 14991,
-      "sha256": "b5c4a32fa9aeda9450e632ca80ac50d15b91a56fc85312eaae06352bd0505780",
-      "git_blob": "56eed66fcd37d260d9748f28e1ed7c8a24e06105",
+      "bytes": 642246,
+      "lines": 15017,
+      "sha256": "8755cda98b9c51afae03c4f9930f2e4b442fe4a75c590f52cd3c54f3c8c43d90",
+      "git_blob": "52e0eae943199cf83e65e50d5a9733aa49edfad9",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
     },
     {
       "path": "docs/FILE_IMPACT_REPORT.md",
-      "bytes": 2660,
+      "bytes": 2662,
       "lines": 59,
-      "sha256": "ec0596b609e6a0699b923f1f6f0f372325ba141882bb1807df5f61b5a5237676",
-      "git_blob": "a8ddb350c98aaa96dd6f182b13fc733a2032a4a0",
+      "sha256": "1c00a632ab57d9428cb94a27b25717da84afd437df5de9c91469b242df49c061",
+      "git_blob": "760f3cbbce4d48d75d2a35e001c92c03bcc33cf1",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222609,
-      "lines": 872,
-      "sha256": "e336c600d440f336d805c5438c7d4b10a44234bc64a6f4359fc0166112fc5017",
-      "git_blob": "cd7f0f71b4eea0bb7fd14fc04c956a40b3eafe08",
+      "bytes": 222903,
+      "lines": 873,
+      "sha256": "8f4e4f5f2bd65a91c722df848ca6f0c9ac44bdf926d7f8c2de61cead3dd20fde",
+      "git_blob": "8cdc3b434b98de01a440892bb672cdf2d5a5873d",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 365573,
-      "lines": 11912,
-      "sha256": "caf8e4c7fd2f6111c91e795fb61a33d882997e9782fa180e21ab876a98bf5ddc",
-      "git_blob": "ac0d635b787d4e3357cf1b40c9f9a4dc2526f168",
+      "bytes": 366543,
+      "lines": 11942,
+      "sha256": "b46df844b1f24777b176f34e9dc142a3977f78376c25415d9f0c71ce06ef0156",
+      "git_blob": "a4f3c4837a97849e34afeac5be9016f148bbe256",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -8413,6 +8413,7 @@
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml",
@@ -8965,7 +8966,7 @@
       "app/Views/F2WinUi.cs",
       "src/Dom/AppError.cs",
       "src/Dom/Entty/ComDoc.cs",
-      "src/Dom/Entty/GlPosting.cs",
+      "src/Dom/Entty/MasterCards.cs",
       "src/Dom/ErrorCodes.cs",
       "src/Dom/Intfc/ICommDocRepo.cs",
       "src/Infra/AccStR.cs",
@@ -9191,6 +9192,7 @@
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml",
@@ -9900,6 +9902,7 @@
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml",
@@ -11947,6 +11950,11 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "docs/new_look_coverage.tsv"
     ],
+    "app/Views/LookupSuggest.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
     "app/Views/LoyaltyWin.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
@@ -13758,7 +13766,6 @@
     ],
     "src/Dom/Entty/GlPosting.cs": [
       "docs/FILE_DEPENDENCIES.json",
-      "docs/FILE_IMPACT_REPORT.md",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
@@ -13784,6 +13791,7 @@
     ],
     "src/Dom/Entty/MasterCards.cs": [
       "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_IMPACT_REPORT.md",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
