@@ -1452,7 +1452,7 @@ public static class RptQuery
                     : (string.IsNullOrWhiteSpace(primaryName) ? nameEn : primaryName);
                 list.Add(new(
                     Convert.ToString(values[0], CultureInfo.InvariantCulture) ?? "",
-                    $"{code} — {name}"));
+                    $"{code} — {displayName}"));
             }
         }
         return list;
