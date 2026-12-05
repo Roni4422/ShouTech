@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "4ed8c7f1cf753df1d616491909e495c3883a7b10",
+  "generated_from_commit": "87ca70853edfdfc12c9db33a8090abf25216e8ed",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2155,10 +2155,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 178715,
-      "lines": 3762,
-      "sha256": "d8433d16517938e32768d3f41409ac799c72f0252685dc91101ae2963ee32f54",
-      "git_blob": "b8778b4864ca403f81f7262d01be883caa49fb62",
+      "bytes": 179826,
+      "lines": 3783,
+      "sha256": "a7b781da1feaf2edaa708997ffa5cac0a6c597844e4ff4b442a123b393cd2cb2",
+      "git_blob": "2f787a0121c85a5a80434a2cef008de200f6d034",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 640726,
       "lines": 14989,
-      "sha256": "3c7d253ad42ec7700e2c9430415dbfd85f83fbf3c2775f90f803e9bcc5895587",
-      "git_blob": "6569152f133441b90b6a9e2a326f37e22709204e",
+      "sha256": "5f69d305f8ae9560877fb1bc99b379246296cc6ecb1cc7d365855b5b9bbc36de",
+      "git_blob": "299f9e2e5b1dfa5e68d3fe96d3a2c515f6eb69f7",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "da844d601226a94f95ba8d9c6cda589ceb063cc4ae40f987ec4c44df08ab1059",
-      "git_blob": "c667bb69b58b0ca2bbba96a3a36c8fd48f3c3244",
+      "sha256": "488ba49e4779d59f860638e7dbbf6277b2e0d535d2c7e4909cdc2b95b8f4c792",
+      "git_blob": "9e1e943d6351cefa8e5f8f3072b667059e782b93",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222200,
       "lines": 871,
-      "sha256": "4ca633687ee604b21564715e77b3f52a85025729de77e982ea2aec51ff0aa66a",
-      "git_blob": "77e8f33bc83f185ffca18db70fb1eb440362c588",
+      "sha256": "9a8213c3c3cec9b78d8101a9cf76eff67e6b91f4b0bbff8170633589b72f08c2",
+      "git_blob": "45892f6c19096b1532d92c6a6419a380c5f8ec8f",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "7470aa580445d844292bb9a25197e1c0543f96fc0b1fb0a912e642d7ffe7f826",
-      "git_blob": "5890f7bbfec2fea3df38ff645de80e46a69201fc",
+      "sha256": "0a90278fcd79490c11b2680f80881e6b2d2c399e9f0884d2590d54c5a0193373",
+      "git_blob": "6437d7ee2a4ac4bd58de94a2aa0a56eda59ccce3",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -4315,10 +4315,10 @@
     },
     {
       "path": "docs/RTL_MIRROR_AUDIT.md",
-      "bytes": 37871,
-      "lines": 558,
-      "sha256": "cb09fe5ce704f8fac2dc8b8d5603b65684e01315a1f272a33bbf62313a3226eb",
-      "git_blob": "333233a8a48ad5bd36707f8f64419e9e8b24b3cb",
+      "bytes": 39179,
+      "lines": 568,
+      "sha256": "eca4ebc4f3a043d25102f39eacd840597b92275624770e2d61c8746d1294e87a",
+      "git_blob": "5dcd2dce1d0526a0fdf4bec52e623171497396b5",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: RTL whole-window mirroring audit (owner directive 2026-11-24 14:55)"
@@ -7405,10 +7405,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 24898,
-      "lines": 513,
-      "sha256": "c222a3f46abcf74a59b04f91d805c9cb0348a415cd5461efab29ae037379f534",
-      "git_blob": "b4dfbd69335fd26b1ab497c9d73e4206e9cced26",
+      "bytes": 27713,
+      "lines": 563,
+      "sha256": "1dfaaaca572aab6f92760d1ec342887c12e44d8e725d3c18b284bee4203da95e",
+      "git_blob": "da44e9d5a42ea60fb12970714b777c450d0edf3f",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
