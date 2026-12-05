@@ -151,7 +151,7 @@ complete until each entry has an acceptance result.
   - Grid rows: 19 / 20 / 23 / 27 / 29 / 32px.
   - Grid headers: 21 / 22 / 25 / 29 / 32 / 35px.
   - Buttons: 31 / 32 / 35 / 39 / 41 / 44px.
-- Internal padding stays deliberately small: 2px horizontal and 0px vertical for fields; 2px horizontal and 0px vertical for grid cells; 3px horizontal for headers; 5px horizontal and 1px vertical for buttons. Options label-to-field spacing uses a content-sized label column and a 2px gap rather than a fixed 120px column.
+- Internal padding stays deliberately small in both the live visual-tree applier and the base WPF styles, including controls generated after window load: 2px horizontal and 0px vertical for fields; 2px horizontal and 0px vertical for grid cells; 3px horizontal and 0px vertical for headers; 5px horizontal and 1px vertical for buttons. Paired form labels align to the field-facing edge in LTR and RTL; Options label-to-field spacing is 2px rather than 8px.
 - Grid rows and headers use compact minimum heights with automatic height enabled, so wrapped content can expand instead of being clipped. Inline grid editors inherit the grid font and row minimum. Multiline text fields retain their existing extra-line space and grow only when the selected font requires it.
 - The POS touch surfaces remain exempt from desktop compact scaling. RTL/LTR continues to come from the existing shell language-direction service; this change does not set a fixed flow direction.
 - **Microsoft comparison:** follows Fluent's centralized typography/metric-token principle and Excel's dense grid presentation. The current automated source audits are not a substitute for Windows DPI, keyboard, screen-reader, high-contrast and runtime text-clipping checks.
