@@ -467,7 +467,14 @@ public partial class SerWin : BaseWin
         var src = LookupSearch.Rank(
             _all,
             q,
-            item => item.SearchText,
+            item => string.Join(
+                " ",
+                new[] { item.SearchText }.Concat(
+                    item.Values.Values.Select(value =>
+                        Convert.ToString(value, CultureInfo.InvariantCulture)))),
+            item => item.Values.TryGetValue("Code", out var code)
+                ? Convert.ToString(code, CultureInfo.InvariantCulture)
+                : null,
             take: 500);
 
         foreach (var it in src)
