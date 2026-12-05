@@ -17,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ShouTech.Domain.Enums;
 
 namespace ShouTech.App.Navigation
@@ -108,5 +109,42 @@ namespace ShouTech.App.Navigation
             (ModKey.Ai, false),
             (ModKey.AdvRpt, false)
         };
+
+        /// <summary>Core ERP entitlements are always included in a customer request.</summary>
+        public static IReadOnlyList<string> CoreEntitlementModules { get; } = new[]
+        {
+            ModKey.Acc, ModKey.Inv, ModKey.Sales, ModKey.Purch
+        };
+
+        /// <summary>Only modules enforced by the live license gate are offered as add-ons.</summary>
+        public static IReadOnlyList<string> PurchasableAddOnModules { get; } =
+            AllModules.Where(module => !module.IsCore)
+                .Select(module => module.ModuleKey)
+                .ToArray();
+
+        /// <summary>
+        /// Resolves a customer-selected add-on set to the signed request scope.
+        /// Core ERP modules are always included; unknown or unenforced modules are rejected.
+        /// Null means the legacy full-scope request.
+        /// </summary>
+        public static IReadOnlyList<string> ResolveRequestedModules(IEnumerable<string>? selectedAddOns)
+        {
+            var allowed = new HashSet<string>(PurchasableAddOnModules, StringComparer.OrdinalIgnoreCase);
+            var selected = selectedAddOns is null
+                ? allowed
+                : new HashSet<string>(selectedAddOns.Where(key => !string.IsNullOrWhiteSpace(key))
+                    .Select(key => key.Trim()), StringComparer.OrdinalIgnoreCase);
+
+            var unknown = selected.Where(key => !allowed.Contains(key)).ToArray();
+            if (unknown.Length > 0)
+                throw new ArgumentException(
+                    $"Unsupported or unenforced module key(s): {string.Join(", ", unknown)}.",
+                    nameof(selectedAddOns));
+
+            return CoreEntitlementModules.Concat(selected)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(key => key, StringComparer.Ordinal)
+                .ToArray();
+        }
     }
 }
