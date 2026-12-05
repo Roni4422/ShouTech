@@ -5,7 +5,7 @@
         xmlns:loc="clr-namespace:ShouTech.App.Localization"
         xmlns:local="clr-namespace:ShouTech.App.Views"
         Title="{Binding WindowTitle}"
-        Width="440" Height="370"
+        Width="{StaticResource StartupLoginWindowWidth}" Height="{StaticResource StartupLoginWindowHeight}"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Background="{DynamicResource BackgroundBrush}"
@@ -17,10 +17,10 @@
         AutomationProperties.Name="Login">
     <Window.Style>
         <Style TargetType="Window" BasedOn="{StaticResource VisuWindowStyle}">
-            <Setter Property="Height" Value="370"/>
+            <Setter Property="Height" Value="{StaticResource StartupLoginWindowHeight}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding HideUsernameField}" Value="True">
-                    <Setter Property="Height" Value="320"/>
+                    <Setter Property="Height" Value="{StaticResource StartupLoginCompactHeight}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
