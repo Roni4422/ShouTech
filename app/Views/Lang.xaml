@@ -5,8 +5,6 @@
         Title="Select Language"
         Width="{StaticResource StartupLanguageWindowWidth}"
         Height="{StaticResource StartupLanguageWindowHeight}"
-        MinWidth="{StaticResource StartupLanguageWindowWidth}"
-        MinHeight="{StaticResource StartupLanguageWindowHeight}"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Style="{StaticResource VisuWindowStyle}"
