@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "697a98e3c9c55dea0fa266b06da4bb3dc2fbacd7",
+  "generated_from_commit": "a5d3b5d36ba1b3325efb62458b7d52b99d1e9235",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -914,6 +914,16 @@
       "description": "Application-wide policy for editable and read-only data tables. Domain windows own their columns and persistence; this engine owns shared Excel-like interaction, virtualization and visual defaults."
     },
     {
+      "path": "app/SvcApp/GridLayoutBehavior.cs",
+      "bytes": 6215,
+      "lines": 165,
+      "sha256": "1dbcd92274b525a36a124b61e172b1405bf7a6f048e8679d4fbcd9181cc48a46",
+      "git_blob": "aceab3b2ddbb87bd78429b2ff76913f8b5c1b3f5",
+      "role": "C# source; inspect declarations and callers for semantic impact",
+      "area": "Desktop presentation layer and user interaction",
+      "description": "Persists every table's column order, visibility, and user-resized width in the current company/user preference bag. The owner window supplies a stable per-window grid ordinal when no explicit grid name exists."
+    },
+    {
       "path": "app/SvcApp/GridSearchBehavior.cs",
       "bytes": 9760,
       "lines": 303,
@@ -1545,10 +1555,10 @@
     },
     {
       "path": "app/Views/BaseWin.cs",
-      "bytes": 70176,
-      "lines": 1665,
-      "sha256": "e648a93eecbe442ef5d1d2e6362442357e3c5cfe780c8f81935656ccb333e7d2",
-      "git_blob": "6e091e622f5111efeb7c843670bcfa0474ff5190",
+      "bytes": 70475,
+      "lines": 1674,
+      "sha256": "0c7a447a58907c05f703e23046b74c5ebfc88433ec73fce3c1cb072246370231",
+      "git_blob": "585fda43b831022e447607968e89087addd4df36",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Mandatory abstract base class for every secondary window in ShouTech ERP. Enforces the shell contract automatically for all derived windows: 1. Language - re-localizes live when the shell language changes. 2. Flow direction - RTL/LTR derive"
@@ -2175,10 +2185,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 185172,
-      "lines": 3906,
-      "sha256": "96fe2d23998a1ae072d1d47405b212a6c1293fd692f6e188ad6da052142e2c30",
-      "git_blob": "14c01acc11ce67d72c2b54f6b3b14b9363220186",
+      "bytes": 200312,
+      "lines": 4245,
+      "sha256": "7a7c2144e79512302973cb18afd80f06f297a974d5d786a278fd30ba9d84d795",
+      "git_blob": "a489cabfab7bdefa181b8717a8253fa594797209",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -3845,10 +3855,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 643120,
-      "lines": 15035,
-      "sha256": "867edb589b24a5cc28434b67c3233c93123c33bbc7d999d2123f26a2646fde2e",
-      "git_blob": "9ba1c938af46e0dfaeed6f2908df141269d2faab",
+      "bytes": 643413,
+      "lines": 15043,
+      "sha256": "1024282662fe7489fdc9b9585232dd6b8caca7b22c6b5d903b52bb3464f47962",
+      "git_blob": "8588a6b1920346603716d4684d434ad2cd842305",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3857,8 +3867,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "7d77f63dc6f0ae70522ee1914f21c6e5a88a801d233754e7c22469979dbd94f8",
-      "git_blob": "e4a91897a7a61ec2ba685a0d53cf4ef8a1a2bbee",
+      "sha256": "91f74ea97489a6b14fdccebcb1ac15f6eae9536d0b5bdae305dc8ccb166c9ab9",
+      "git_blob": "7443421e6b8801ade513a377ca8ae70d442d0f7d",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3867,8 +3877,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 223250,
       "lines": 874,
-      "sha256": "f0f14ac39963ea012b01ea2c923b535e528af122ab27d81848221d7d18dce93e",
-      "git_blob": "ad05a7a1ee466fb309b973d8b2a7d3c9bb9763bc",
+      "sha256": "b26bf7316f0e20159ca0c5c0d5f95d1a9349e5af44f00054104ba340fa529940",
+      "git_blob": "305c8fc047660b54bcc03e24389501715f82bee0",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3877,8 +3887,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 367808,
       "lines": 11980,
-      "sha256": "2d3fa1f890ba5034b1fff054406f041a400c34c1bdf3039bedad6596fb28eb79",
-      "git_blob": "046805176e994db60efd6600d206975d7a5deea8",
+      "sha256": "78cb7b81541f4b843029e350070029af887a57b688fb6ec035838ec71807e309",
+      "git_blob": "ee75afe52c9b0b540e50bd580d83e28606731eb1",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"

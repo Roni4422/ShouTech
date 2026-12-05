@@ -1,6 +1,6 @@
 # File Impact Report
 
-Generated from commit: `697a98e3c9c55dea0fa266b06da4bb3dc2fbacd7`
+Generated from commit: `a5d3b5d36ba1b3325efb62458b7d52b99d1e9235`
 
 This report ranks files by the number of distinct tracked source files that reference them in the current best-effort semantic graph. A high count means a change may have a wider impact; it is not a measure of file quality or proof of runtime usage.
 
@@ -8,18 +8,18 @@ This report ranks files by the number of distinct tracked source files that refe
 
 | File | Direct dependents |
 |---|---:|
-| `src/Dom/ErrorCodes.cs` | 241 |
-| `app/SvcApp/AppHost.cs` | 199 |
-| `app/SvcApp/ErrorCatalog.cs` | 148 |
+| `src/Dom/ErrorCodes.cs` | 242 |
+| `app/SvcApp/AppHost.cs` | 200 |
+| `app/SvcApp/ErrorCatalog.cs` | 149 |
 | `src/Dom/AppError.cs` | 147 |
 | `app/Views/BaseWin.cs` | 123 |
 | `app/SvcApp/Permissions.cs` | 118 |
-| `app/Views/AppState.cs` | 108 |
+| `app/Views/AppState.cs` | 109 |
 | `app/Views/F2WinUi.cs` | 98 |
 | `app/SvcApp/VisuId.cs` | 79 |
 | `app/AppConfig.cs` | 73 |
 | `app/SvcApp/Data.cs` | 61 |
-| `app/SvcApp/Auth.cs` | 54 |
+| `app/SvcApp/Auth.cs` | 55 |
 | `app/SvcApp/IServices.cs` | 49 |
 | `app/SvcApp/SchMig.cs` | 49 |
 | `app/InvDoc.cs` | 48 |
@@ -54,6 +54,6 @@ See `project_graph`, `dependency_injection` and `window_catalog` in `FILE_SEMANT
 3. Search for reflection, dependency-injection registrations, resource keys, generated code and runtime-composed paths; these may not be represented.
 4. Build the affected projects and run their tests. Do not delete a file solely because this report shows no dependents.
 
-Scope: 461 C# files, 30 XAML files and 25 native C/C++ files; 3703 C# edges, 76 XAML edges and 52 native include edges.
+Scope: 462 C# files, 30 XAML files and 25 native C/C++ files; 3710 C# edges, 76 XAML edges and 52 native include edges.
 
 The graph is best-effort. Unresolved framework or cross-project symbols, conditional native includes, compiler include paths, reflection, runtime DI, generated code, dynamic resource keys and runtime-composed paths can be absent.
