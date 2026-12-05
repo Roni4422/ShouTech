@@ -8,10 +8,10 @@ public sealed class LookupSearchTests
 {
     [Theory]
     [InlineData("AL NOOR", "al noor")]
-    [InlineData("أحمد", "احمد")]
-    [InlineData("إبراهيم", "ابراهيم")]
-    [InlineData("مُحَمَّد", "محمد")]
-    [InlineData("على", "علي")]
+    [InlineData("\u0623\u062D\u0645\u062F", "\u0627\u062D\u0645\u062F")]
+    [InlineData("\u0625\u0628\u0631\u0627\u0647\u064A\u0645", "\u0627\u0628\u0631\u0627\u0647\u064A\u0645")]
+    [InlineData("\u0645\u064F\u062D\u064E\u0645\u064E\u0651\u062F", "\u0645\u062D\u0645\u062F")]
+    [InlineData("\u0639\u0644\u0649", "\u0639\u0644\u064A")]
     public void Normalize_HandlesCaseAndCommonArabicVariants(string input, string expected)
     {
         Assert.Equal(expected, LookupSearch.Normalize(input));
