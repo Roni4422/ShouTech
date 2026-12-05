@@ -109,6 +109,9 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private readonly TextBox _txtCostCenter = new();
     private readonly TextBox _txtPartyAccount = new();
     private readonly TextBox _txtGoodsAccount = new();
+    private LookupSuggest<AccRepo.AccRec>? _partyAccountSuggest;
+    private LookupSuggest<AccRepo.AccRec>? _goodsAccountSuggest;
+    private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
 
     // ---- Export header (W5, migration 102) ----
     /// <summary>Export section: shown ONLY for sales invoices (the
@@ -330,6 +333,31 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             });
 
         _txtParty.LostFocus += (_, _) => ResolveParty();
+
+        Task<IReadOnlyList<AccRepo.AccRec>> SearchAccountsAsync(string query)
+        {
+            _accountLookupCache ??= AccRepo.LoadAll()
+                .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            return Task.FromResult(LookupSearch.Rank(
+                _accountLookupCache,
+                query,
+                account => $"{account.Code} {account.Name} {account.NameEn}",
+                account => account.Code,
+                take: 8));
+        }
+
+        _partyAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            _txtPartyAccount,
+            SearchAccountsAsync,
+            account => $"{AccountDisplayName(account)}  |  {account.Code}",
+            account => _txtPartyAccount.Text = AccountDisplayName(account));
+        _goodsAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            _txtGoodsAccount,
+            SearchAccountsAsync,
+            account => $"{AccountDisplayName(account)}  |  {account.Code}",
+            account => _txtGoodsAccount.Text = AccountDisplayName(account));
+
         _txtCurrency.LostFocus += (_, _) => ResolveCurrencyField(fromSearch: false);
         _txtTax.LostFocus += (_, _) => ResolveTaxField(fromSearch: false);
         _txtSalesRep.LostFocus += (_, _) => ResolveLookupField(_txtSalesRep, CardStore.LoadSalesReps(), useCode: false, fromSearch: false);
