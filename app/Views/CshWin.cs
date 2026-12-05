@@ -255,16 +255,26 @@ public sealed class CshWin : BaseWin, IWindowMode
             return $"{name}  |  {party.Code}  |  {party.Phone}  |  {party.Mobile}  |  {party.Address}";
         }
 
+        void WireVoucherPartySuggestions()
+        {
+            _partyNameSuggest?.Detach();
+            _partyCodeSuggest?.Detach();
+            _partyNameSuggest = new LookupSuggest<Party>(_txtParty, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
+            _partyCodeSuggest = new LookupSuggest<Party>(_txtPartyCode, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
+        }
+
         void ApplyVoucherParty(Party party)
         {
             var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
                 && !string.IsNullOrWhiteSpace(party.NameAr) ? party.NameAr : party.NameEn;
+            _partyNameSuggest?.Detach();
+            _partyCodeSuggest?.Detach();
             _txtPartyCode.Text = party.Code;
             _txtParty.Text = name;
+            WireVoucherPartySuggestions();
         }
 
-        _partyNameSuggest = new LookupSuggest<Party>(_txtParty, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
-        _partyCodeSuggest = new LookupSuggest<Party>(_txtPartyCode, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
+        WireVoucherPartySuggestions();
         if (_kind == CshKind.Payment)
         {
             AddFormField(headerForm, 4, 0, "Vouchers.AdvanceForPo", _chkAdvance);
