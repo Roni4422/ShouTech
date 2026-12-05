@@ -919,9 +919,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                 e.Handled = true;
             }
         };
-        DockPanel.SetDock(_grid, Dock.Left);
-        _grid.HorizontalAlignment = HorizontalAlignment.Left;
-        _grid.HorizontalContentAlignment = HorizontalAlignment.Left;
+        DockPanel.SetDock(_grid, FlowDirection == FlowDirection.RightToLeft ? Dock.Right : Dock.Left);
         gridDock.Children.Add(_grid);
         var gridHost = new Border
         {
