@@ -6,15 +6,22 @@ on:
     branches: [ "main", "reduce", "reduce-latest-2026-12-04" ]
   push:
     branches: [ "reduce", "reduce-latest-2026-12-04" ]
+  workflow_run:
+    workflows: ["Windows CI"]
+    types: [completed]
+    branches: [reduce]
 
 jobs:
   test-parity:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     strategy:
       matrix:
         db-provider: ['sqlite', 'postgresql']
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event_name == 'workflow_run' && 'reduce' || github.sha }}
 
     - name: Setup .NET 10 SDK
       uses: actions/setup-dotnet@v4
