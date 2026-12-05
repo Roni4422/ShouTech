@@ -1028,7 +1028,7 @@ public static class TaxSvc
             var deletedPredicate = DatabaseRuntime.IsPostgreSql() ? "is_deleted = FALSE" : "is_deleted = 0";
             var activePredicate = DatabaseRuntime.IsPostgreSql() ? "is_active = TRUE" : "is_active = 1";
             cmd.CommandText = $"""
-                SELECT ledger_id, COALESCE(NULLIF(name_en, ''), name_ar, '')
+                SELECT ledger_id, COALESCE(NULLIF(name_en, ''), name, '')
                 FROM parties
                 WHERE company_id=$c AND kind=$kind AND code=$code AND {deletedPredicate} AND {activePredicate}
                 LIMIT 1;
@@ -1064,7 +1064,7 @@ public static class TaxSvc
             var activeMaterialPredicate = DatabaseRuntime.IsPostgreSql() ? "is_deleted = FALSE" : "COALESCE(is_deleted,0)=0";
             cmd.CommandText = $"""
                 SELECT material_id,
-                       COALESCE(NULLIF(pos_name,''), NULLIF(name_en,''), NULLIF(name_ar,''), code),
+                       COALESCE(NULLIF(pos_name,''), NULLIF(name_en,''), NULLIF(name,''), code),
                        COALESCE(price_retail, price_list, 0),
                        COALESCE(default_unit, unit1, ''),
                        COALESCE(tax_rate, 0),
@@ -1076,15 +1076,15 @@ public static class TaxSvc
                     code=$code OR alt_code=$code OR old_code=$code OR gtin=$code OR sku_external=$code
                     OR unit1_barcode=$code OR unit2_barcode=$code OR unit3_barcode=$code
                     OR unit4_barcode=$code OR unit5_barcode=$code
-                    OR name_en=$code OR name_ar=$code OR pos_name=$code OR short_name=$code
+                    OR name_en=$code OR name=$code OR pos_name=$code OR short_name=$code
                     OR search_name=$code
-                    OR name_en LIKE $like OR name_ar LIKE $like
+                    OR name_en LIKE $like OR name LIKE $like
                     OR pos_name LIKE $like OR short_name LIKE $like OR search_name LIKE $like
                   )
                 ORDER BY CASE WHEN code=$code OR alt_code=$code OR old_code=$code OR gtin=$code
                     OR unit1_barcode=$code OR unit2_barcode=$code OR unit3_barcode=$code
                     OR unit4_barcode=$code OR unit5_barcode=$code THEN 0 ELSE 1 END,
-                    COALESCE(NULLIF(name_en,''), name_ar, code)
+                    COALESCE(NULLIF(name_en,''), name, code)
                 LIMIT 1;
                 """;
             Add(cmd, "$c", company);
@@ -1176,7 +1176,7 @@ public static class TaxSvc
 
         const string columns = """
             material_id, code,
-            COALESCE(NULLIF(pos_name,''), NULLIF(name_en,''), NULLIF(name_ar,''), code),
+            COALESCE(NULLIF(pos_name,''), NULLIF(name_en,''), NULLIF(name,''), code),
             COALESCE(default_unit, unit1, ''),
             COALESCE(price_retail, price_list, 0),
             COALESCE(tax_rate, 0),
@@ -1194,7 +1194,7 @@ public static class TaxSvc
             OR LOWER(COALESCE(sku_external,''))=LOWER($code)
             OR CAST(material_id AS TEXT)=LOWER($code)
             OR LOWER(COALESCE(name_en,''))=LOWER($code)
-            OR LOWER(COALESCE(name_ar,''))=LOWER($code)
+            OR LOWER(COALESCE(name,''))=LOWER($code)
             OR LOWER(COALESCE(name_print_ar,''))=LOWER($code)
             OR LOWER(COALESCE(name_print_en,''))=LOWER($code)
             OR LOWER(COALESCE(pos_name,''))=LOWER($code)
@@ -1266,7 +1266,7 @@ public static class TaxSvc
         var partialPredicate = wordBeginnings
             ? """
               (LOWER(COALESCE(name_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_en,'')) LIKE LOWER($likeWord))
-              OR (LOWER(COALESCE(name_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($likeWord))
+              OR (LOWER(COALESCE(name,'')) LIKE LOWER($like) OR LOWER(COALESCE(name,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_en,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($likeWord))
               OR (LOWER(COALESCE(name_print_en,'')) LIKE LOWER($like) OR LOWER(COALESCE(name_print_en,'')) LIKE LOWER($likeWord))
@@ -1340,7 +1340,7 @@ public static class TaxSvc
               """
             : """
               LOWER(COALESCE(name_en,'')) LIKE LOWER($like)
-              OR LOWER(COALESCE(name_ar,'')) LIKE LOWER($like)
+              OR LOWER(COALESCE(name,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_en,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_print_ar,'')) LIKE LOWER($like)
               OR LOWER(COALESCE(name_print_en,'')) LIKE LOWER($like)
@@ -1440,7 +1440,7 @@ public static class TaxSvc
                 cmd.CommandText = $"""
                     SELECT {columns} FROM materials
                     WHERE company_id=$c AND {activeMaterialPredicate} AND ({exactPredicate})
-                    ORDER BY COALESCE(NULLIF(name_en,''), name_ar, code) LIMIT 2
+                    ORDER BY COALESCE(NULLIF(name_en,''), name, code) LIMIT 2
                     """;
                 Add(cmd, "$c", company);
                 Add(cmd, "$code", needle);
@@ -1485,7 +1485,7 @@ public static class TaxSvc
                 cmd.CommandText = $"""
                     SELECT {columns} FROM materials
                     WHERE company_id=$c AND {activeMaterialPredicate} AND ({partialPredicate})
-                    ORDER BY COALESCE(NULLIF(name_en,''), name_ar, code) LIMIT 1
+                    ORDER BY COALESCE(NULLIF(name_en,''), name, code) LIMIT 1
                     """;
                 Add(cmd, "$c", company);
                 Add(cmd, "$like", wordBeginnings ? needle + "%" : "%" + needle + "%");

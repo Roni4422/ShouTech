@@ -141,12 +141,12 @@ public sealed class MatComboOption
 
 public sealed class MatCategoryOption
 {
-    public MatCategoryOption(string key, string display, string code = "", string nameAr = "", string nameEn = "")
+    public MatCategoryOption(string key, string display, string code = "", string name = "", string nameEn = "")
     {
         Key = key;
         Display = display;
         Code = code;
-        Name = nameAr;
+        Name = name;
         NameEn = nameEn;
     }
 

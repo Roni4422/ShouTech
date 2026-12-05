@@ -731,7 +731,7 @@ namespace ShouTech.App.Views
 
             SetText("lblPage2Section", "Company master data" );
 
-            SetText("lblCompanyNameAr", "Company name (local) *" );
+            SetText("lblCompanyName", "Company name (local) *" );
 
             SetText("lblCompanyNameEn", "Company name (English)" );
 
@@ -1547,7 +1547,7 @@ namespace ShouTech.App.Views
                 AppHost.Logging.LogInfo(
                     "CompanyCreation",
                     $"Starting company creation: " +
-                    $"{request.CompanyNameAr}");
+                    $"{request.CompanyName}");
 
                 var result =
                     await AppHost.CompanyCreation
@@ -1773,7 +1773,7 @@ namespace ShouTech.App.Views
 
             return new NewCoReq
             {
-                CompanyNameAr =
+                CompanyName =
                     txtCompanyName.Text.Trim(),
 
                 CompanyNameEn =

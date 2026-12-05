@@ -366,7 +366,7 @@ internal static class AccRepo
 
     private static string SelectColumnsSql() => $"""
         SELECT CAST(a.account_id AS TEXT), a.account_code, p.account_code,
-               COALESCE(a.name_ar, a.account_name), a.account_name,
+               COALESCE(a.name, a.account_name), a.account_name,
                CASE WHEN a.is_postable THEN 'Postable' ELSE 'Summary' END,
                CASE WHEN a.is_active THEN 'Active' ELSE 'Disabled' END,
                a.risk, a.cost_center_mode, a.allow_reconcile,
@@ -1085,7 +1085,7 @@ internal static class AccRepo
     }
 
     private static string InsertSql() => $"""
-        INSERT INTO chart_of_accounts(account_id,company_id,account_code,account_name,name_ar,account_type,
+        INSERT INTO chart_of_accounts(account_id,company_id,account_code,account_name,name,account_type,
             parent_account_id,is_postable,is_active,is_deleted,risk,cost_center_mode,
             allow_reconcile,taxable,foreign_currency,cost_required,budget,is_default,tax_rate,description,
             closing_account_id,warning_side,account_side,estimated_budget,currency_code,exchange_parity,reconciliation_date)
@@ -1094,7 +1094,7 @@ internal static class AccRepo
         """;
 
     private static string UpdateSql() => $"""
-        UPDATE chart_of_accounts SET account_code=$code,account_name=$en,name_ar=$ar,account_type=$type,
+        UPDATE chart_of_accounts SET account_code=$code,account_name=$en,name=$ar,account_type=$type,
             parent_account_id=$parent,is_postable=$postable,is_active=$active,risk=$risk,cost_center_mode=$cc,
             allow_reconcile=$reconcile,taxable=$taxable,foreign_currency=$foreign,cost_required=$costreq,
             budget=$budget,is_default=$default,tax_rate=$tax,description=$desc,

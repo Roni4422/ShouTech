@@ -396,7 +396,7 @@ def material_search_failures():
         ("material_suppliers", "supplier item-code lookup"),
         ("material_attributes", "material attribute lookup"),
         ("unit1_barcode", "unit barcode lookup"),
-        ("name_ar", "Arabic name lookup"),
+        ("name", "Arabic name lookup"),
         ("name_en", "English name lookup"),
         ("CAST(material_id AS TEXT)", "numeric material ID lookup"),
     ):

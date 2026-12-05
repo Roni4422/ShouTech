@@ -1328,11 +1328,11 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
 
     private sealed class ImportedAccount
     {
-        public ImportedAccount(string code, string parentCode, string nameAr, string nameEn, string typeLabel)
+        public ImportedAccount(string code, string parentCode, string name, string nameEn, string typeLabel)
         {
             Code = code;
             ParentCode = parentCode;
-            Name = nameAr;
+            Name = name;
             NameEn = nameEn;
             TypeLabel = typeLabel;
         }

@@ -293,7 +293,7 @@ namespace ShouTech.App.Services
                 return new
                 {
                     code = record.Code,
-                    nameAr = record.Name,
+                    name = record.Name,
                     nameEn = record.NameEn,
                     taxNumber = record.TaxNumber,
                     email = record.Email,

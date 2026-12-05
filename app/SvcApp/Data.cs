@@ -1498,7 +1498,7 @@ internal static class SqliteSchemaBootstrapper
 
         foreach (var g in groups)
             Execute(connection,
-                "INSERT OR IGNORE INTO permission_groups(group_code,name_ar,name_en,display_order) VALUES($c,$a,$e,$o);",
+                "INSERT OR IGNORE INTO permission_groups(group_code,name,name_en,display_order) VALUES($c,$a,$e,$o);",
                 ("$c", g.Code), ("$a", g.Ar), ("$e", g.En), ("$o", g.Order));
 
         // Protected permission codes
@@ -1547,13 +1547,13 @@ internal static class SqliteSchemaBootstrapper
             Execute(connection, """
                 INSERT INTO permissions(
                     permission_code, permission_name, group_code, feature_code, operation_code,
-                    name_ar, name_en, description, display_order, is_sensitive)
+                    name, name_en, description, display_order, is_sensitive)
                 VALUES($c, $n, $g, $f, $o, $ar, $en, $d, $ord, $sens)
                 ON CONFLICT(permission_code) DO UPDATE SET
                     group_code = excluded.group_code,
                     feature_code = excluded.feature_code,
                     operation_code = excluded.operation_code,
-                    name_ar = excluded.name_ar,
+                    name = excluded.name,
                     name_en = excluded.name_en,
                     description = excluded.description,
                     display_order = excluded.display_order,

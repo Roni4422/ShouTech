@@ -188,7 +188,7 @@ internal partial class AccCardPanel : UserControl
     {
         if (_readOnlyMode) return;
         LoadAccount(null, parentCode);
-        TxtNameAr.Focus();
+        TxtName.Focus();
     }
 
     /// <summary>Blank read-only card (no selection).</summary>
@@ -198,7 +198,7 @@ internal partial class AccCardPanel : UserControl
         _isNew = false;
         _isEditing = false;
         TxtCode.Clear();
-        TxtNameAr.Clear();
+        TxtName.Clear();
         TxtNameEn.Clear();
         TxtDescription.Clear();
         TxtTaxRate.Text = "0";
@@ -223,7 +223,7 @@ internal partial class AccCardPanel : UserControl
         RecordChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void FocusName() => TxtNameAr.Focus();
+    public void FocusName() => TxtName.Focus();
 
     /// <summary>Overrides the displayed debit/credit totals (balance = debit − credit).</summary>
     public void SetBalances(decimal debit, decimal credit)
@@ -235,7 +235,7 @@ internal partial class AccCardPanel : UserControl
 
     private void SetFieldsEditable(bool editable)
     {
-        foreach (var box in new[] { TxtNameAr, TxtNameEn, TxtDescription, TxtTaxRate, TxtEstBudget, TxtParity })
+        foreach (var box in new[] { TxtName, TxtNameEn, TxtDescription, TxtTaxRate, TxtEstBudget, TxtParity })
             box.IsReadOnly = !editable;
         foreach (var combo in new[] { CmbParent, CmbStatus, CmbRisk, CmbPostingMode, CmbCostCenter, CmbClosing, CmbWarningSide, CmbAccountSide, CmbCurrency })
             combo.IsEnabled = editable;
@@ -250,7 +250,7 @@ internal partial class AccCardPanel : UserControl
         if (_current is null)
         {
             TxtCode.Clear();
-            TxtNameAr.Clear();
+            TxtName.Clear();
             TxtNameEn.Clear();
             TxtDescription.Clear();
             TxtTaxRate.Text = "0";
@@ -279,7 +279,7 @@ internal partial class AccCardPanel : UserControl
         }
 
         TxtCode.Text = _current.Code;
-        TxtNameAr.Text = _current.Name;
+        TxtName.Text = _current.Name;
         TxtNameEn.Text = _current.NameEn;
         SelectParent(_current.ParentCode);
         SelectValue(CmbStatus, _current.Status);
@@ -307,7 +307,7 @@ internal partial class AccCardPanel : UserControl
     }
 
     private string Snapshot() => string.Join("\u001f",
-        TxtCode.Text, TxtNameAr.Text, TxtNameEn.Text, TxtDescription.Text,
+        TxtCode.Text, TxtName.Text, TxtNameEn.Text, TxtDescription.Text,
         TxtTaxRate.Text, TxtEstBudget.Text, TxtParity.Text, CmbCurrency.Text,
         SelectedValue(CmbStatus), SelectedValue(CmbRisk), SelectedValue(CmbPostingMode),
         SelectedValue(CmbCostCenter), SelectedValue(CmbWarningSide), SelectedValue(CmbAccountSide),
@@ -392,7 +392,7 @@ internal partial class AccCardPanel : UserControl
         _isEditing = true;
         SetFieldsEditable(true);
         _snapshot = Snapshot();
-        TxtNameAr.Focus();
+        TxtName.Focus();
     }
 
     /// <summary>Validates and persists the card. Returns true when saved.</summary>
@@ -406,8 +406,8 @@ internal partial class AccCardPanel : UserControl
         }
 
         var code = TxtCode.Text.Trim();
-        var nameAr = TxtNameAr.Text.Trim();
-        if (code.Length == 0 || nameAr.Length == 0)
+        var name = TxtName.Text.Trim();
+        if (code.Length == 0 || name.Length == 0)
         {
             ShowMsg(T("AccCard.MsgMissingData"), T("AccCard.MissingDataTitle"), MessageBoxImage.Warning);
             return false;
@@ -458,7 +458,7 @@ internal partial class AccCardPanel : UserControl
         }
 
         var value = new AccRepo.AccRec(
-            _current?.Id ?? string.Empty, code, parent, nameAr, TxtNameEn.Text.Trim(),
+            _current?.Id ?? string.Empty, code, parent, name, TxtNameEn.Text.Trim(),
             SelectedValue(CmbPostingMode) ?? "Postable",
             SelectedValue(CmbStatus) ?? "Active", SelectedValue(CmbRisk) ?? "Low",
             SelectedValue(CmbCostCenter) ?? "Unspecified", ChkReconcile.IsChecked == true,

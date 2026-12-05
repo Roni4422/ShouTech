@@ -1103,11 +1103,11 @@ public sealed class StkAdjRptWin : RptBase
     private static string FormatWarehouse(IReadOnlyDictionary<string, object?> row)
     {
         var code = Convert.ToString(row.GetValueOrDefault("Warehouse"), CultureInfo.InvariantCulture) ?? "";
-        var nameAr = Convert.ToString(row.GetValueOrDefault("WarehouseName"), CultureInfo.InvariantCulture) ?? "";
+        var name = Convert.ToString(row.GetValueOrDefault("WarehouseName"), CultureInfo.InvariantCulture) ?? "";
         var nameEn = Convert.ToString(row.GetValueOrDefault("WarehouseNameEn"), CultureInfo.InvariantCulture) ?? "";
         var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
             || string.IsNullOrWhiteSpace(nameEn)
-            ? nameAr
+            ? name
             : nameEn;
         return string.IsNullOrWhiteSpace(name) ? code : $"{code} — {name}";
     }

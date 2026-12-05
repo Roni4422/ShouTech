@@ -184,7 +184,7 @@ public class CoaUnificationTests
                 using var reader = cmd.ExecuteReader();
                 while (reader.Read()) columns.Add(reader.GetString(1));
             }
-            Assert.Contains("name_ar", columns);
+            Assert.Contains("name", columns);
             Assert.Contains("tax_rate", columns);
             Assert.DoesNotContain("balance", columns);
         }

@@ -31,7 +31,7 @@ namespace ShouTech.App.Services
     // ========== CoModels.cs ==========
 public sealed class NewCoReq
     {
-        public string CompanyNameAr { get; set; } = string.Empty;
+        public string CompanyName { get; set; } = string.Empty;
         public string CompanyNameEn { get; set; } = string.Empty;
         public string TaxNumber { get; set; } = string.Empty;
         public string License { get; set; } = string.Empty;
@@ -88,7 +88,7 @@ public sealed class NewCoReq
         /// <summary>Catalog error code (AUTH-2xxx) when creation is refused.</summary>
         public string? ErrorCode { get; init; }
         public string CompanyCode { get; init; } = string.Empty;
-        public string CompanyNameAr { get; init; } = string.Empty;
+        public string CompanyName { get; init; } = string.Empty;
         public bool SavedToDatabase { get; init; }
         public bool SavedLocally { get; init; }
     }
@@ -1682,7 +1682,7 @@ public static class CoLocalStore
         {
             await using var cmd = new SqliteCommand("""
                 UPDATE companies SET
-                    company_name_ar = @nameAr,
+                    company_name_ar = @name,
                     company_name_en = @nameEn,
                     email = @email,
                     phone = @phone,
@@ -1715,7 +1715,7 @@ public static class CoLocalStore
                      currency_code, language_code, decimal_places, calendar_type,
                      number_grouping, coa_template_code)
                 VALUES
-                    (@id, @code, @nameAr, @nameEn, @email, @phone, @mobile,
+                    (@id, @code, @name, @nameEn, @email, @phone, @mobile,
                      @address, @address2, @city, @country, @license, @tax, @website,
                      @notes, @currency, @language, @decimals, @calendar, @grouping, @coa)
                 ON CONFLICT(company_code) DO NOTHING
@@ -1732,7 +1732,7 @@ public static class CoLocalStore
 
         private static void BindCompanyProfileSqlite(SqliteCommand cmd, StoredCoRec profile)
         {
-            cmd.Parameters.AddWithValue("@nameAr", profile.Name ?? "");
+            cmd.Parameters.AddWithValue("@name", profile.Name ?? "");
             cmd.Parameters.AddWithValue("@nameEn", profile.NameEn ?? profile.Name ?? "");
             cmd.Parameters.AddWithValue("@email", (object?)profile.Email ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@phone", (object?)profile.Phone ?? DBNull.Value);
@@ -1759,7 +1759,7 @@ public static class CoLocalStore
         {
             await using var cmd = new NpgsqlCommand("""
                 UPDATE public.companies SET
-                    company_name_ar = @nameAr,
+                    company_name_ar = @name,
                     company_name_en = @nameEn,
                     email = @email,
                     phone = @phone,
@@ -1792,7 +1792,7 @@ public static class CoLocalStore
                      currency_code, language_code, decimal_places, calendar_type,
                      number_grouping, coa_template_code)
                 VALUES
-                    (@id, @code, @nameAr, @nameEn, @email, @phone, @mobile,
+                    (@id, @code, @name, @nameEn, @email, @phone, @mobile,
                      @address, @address2, @city, @country, @license, @tax, @website,
                      @notes, @currency, @language, @decimals, @calendar, @grouping, @coa)
                 ON CONFLICT(company_code) DO NOTHING
@@ -1809,7 +1809,7 @@ public static class CoLocalStore
 
         private static void BindCompanyProfilePostgreSql(NpgsqlCommand cmd, StoredCoRec profile)
         {
-            cmd.Parameters.AddWithValue("nameAr", profile.Name ?? "");
+            cmd.Parameters.AddWithValue("name", profile.Name ?? "");
             cmd.Parameters.AddWithValue("nameEn", profile.NameEn ?? profile.Name ?? "");
             cmd.Parameters.AddWithValue("email", (object?)profile.Email ?? DBNull.Value);
             cmd.Parameters.AddWithValue("phone", (object?)profile.Phone ?? DBNull.Value);
@@ -2284,7 +2284,7 @@ public sealed class CoCreateSvc : ICoCreateSvc
             {
                 CompanyId = companyId,
                 Code = code,
-                Name = request.CompanyNameAr.Trim(),
+                Name = request.CompanyName.Trim(),
                 NameEn = request.CompanyNameEn.Trim(),
                 TaxNumber = request.TaxNumber.Trim(),
                 TaxCountryCode = request.EnableTaxSystem
@@ -2447,7 +2447,7 @@ public sealed class CoCreateSvc : ICoCreateSvc
             {
                 Success = success,
                 CompanyCode = success ? code : string.Empty,
-                CompanyNameAr = record.Name,
+                CompanyName = record.Name,
                 SavedToDatabase = savedToDb,
                 SavedLocally = savedLocally,
                 Message = message
@@ -2497,10 +2497,10 @@ public sealed class CoCreateSvc : ICoCreateSvc
 					   warehouse_name_ar, warehouse_name_en,
 					   is_default, is_active, is_deleted, created_at)
 					VALUES
-					  ($c, 0, 1, $nameAr, 'Main', 1, 1, 0, CURRENT_TIMESTAMP);";
+					  ($c, 0, 1, $name, 'Main', 1, 1, 0, CURRENT_TIMESTAMP);";
 
 				ins.Parameters.AddWithValue("$c", companyId);
-				ins.Parameters.AddWithValue("$nameAr", name);
+				ins.Parameters.AddWithValue("$name", name);
 
 				await ins.ExecuteNonQueryAsync();
 			}
@@ -2951,14 +2951,14 @@ public sealed class CoCreateSvc : ICoCreateSvc
                 {
                     await ExecuteSqliteAsync(connection, transaction, """
                         INSERT INTO chart_of_accounts
-                            (account_id, company_id, account_code, account_name, name_ar, account_type,
+                            (account_id, company_id, account_code, account_name, name, account_type,
                              parent_account_id, is_postable, is_active, is_deleted,
                              risk, cost_center_mode)
-                        VALUES (@id, @company, @code, @nameEn, @nameAr, @type,
+                        VALUES (@id, @company, @code, @nameEn, @name, @type,
                                 NULL, @postable, 1, 0, 'Low', 'Unspecified')
                         ON CONFLICT(company_id, account_code) DO NOTHING
                         """, ("id", seedIdByCode[row.Code]), ("company", record.CompanyId.ToString()),
-                        ("code", row.Code), ("nameAr", row.NameAr), ("nameEn", row.NameEn),
+                        ("code", row.Code), ("name", row.Name), ("nameEn", row.NameEn),
                         ("type", AccRepo.AccountTypeForCode(row.Code)),
                         ("postable", string.Equals(row.PostingMode, "Summary", StringComparison.OrdinalIgnoreCase) ? 0 : 1));
                 }
@@ -2989,7 +2989,7 @@ public sealed class CoCreateSvc : ICoCreateSvc
         /// 'Summary') the application reads. Duplicate template codes are
         /// seeded once.
         /// </summary>
-        private static List<(string Code, string? ParentCode, string NameAr, string NameEn, string PostingMode)>
+        private static List<(string Code, string? ParentCode, string Name, string NameEn, string PostingMode)>
             BuildCoaSeedRows(CoaTemplateV5 template)
         {
             var codeById = new Dictionary<int, string>();
@@ -3000,7 +3000,7 @@ public sealed class CoCreateSvc : ICoCreateSvc
                     codeById[account.Id] = code;
             }
 
-            var rows = new List<(string Code, string? ParentCode, string NameAr, string NameEn, string PostingMode)>();
+            var rows = new List<(string Code, string? ParentCode, string Name, string NameEn, string PostingMode)>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var account in template.Accounts)
             {
@@ -3016,10 +3016,10 @@ public sealed class CoCreateSvc : ICoCreateSvc
 
                 var nameEn = TemplateAccountName(account, "en")
                              ?? TemplateAccountName(account, "ar") ?? code;
-                var nameAr = TemplateAccountName(account, "ar")
+                var name = TemplateAccountName(account, "ar")
                              ?? TemplateAccountName(account, "en") ?? code;
 
-                rows.Add((code, parentCode, nameAr, nameEn,
+                rows.Add((code, parentCode, name, nameEn,
                     account.Posting ? "Postable" : "Summary"));
             }
 
@@ -3051,10 +3051,10 @@ public sealed class CoCreateSvc : ICoCreateSvc
 
             const string insertAccount = """
                 INSERT INTO public.chart_of_accounts
-                    (account_id, company_id, account_code, account_name, name_ar, account_type,
+                    (account_id, company_id, account_code, account_name, name, account_type,
                      parent_account_id, is_postable, is_active, is_deleted,
                      risk, cost_center_mode)
-                VALUES (@Id, @Company, @Code, @NameEn, @NameAr, @Type,
+                VALUES (@Id, @Company, @Code, @NameEn, @Name, @Type,
                         NULL, @Postable, TRUE, FALSE, 'Low', 'Unspecified')
                 ON CONFLICT (company_id, account_code) DO NOTHING;
                 """;
@@ -3065,7 +3065,7 @@ public sealed class CoCreateSvc : ICoCreateSvc
                 cmd.Parameters.Add("@Id", NpgsqlDbType.Uuid).Value = idByCode[row.Code];
                 cmd.Parameters.Add("@Company", NpgsqlDbType.Uuid).Value = record.CompanyId;
                 cmd.Parameters.Add("@Code", NpgsqlDbType.Varchar).Value = row.Code;
-                cmd.Parameters.Add("@NameAr", NpgsqlDbType.Varchar).Value = row.NameAr;
+                cmd.Parameters.Add("@Name", NpgsqlDbType.Varchar).Value = row.Name;
                 cmd.Parameters.Add("@NameEn", NpgsqlDbType.Varchar).Value = row.NameEn;
                 cmd.Parameters.Add("@Type", NpgsqlDbType.Varchar).Value = AccRepo.AccountTypeForCode(row.Code);
                 cmd.Parameters.Add("@Postable", NpgsqlDbType.Boolean).Value =

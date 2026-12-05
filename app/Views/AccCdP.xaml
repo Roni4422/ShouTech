@@ -53,7 +53,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Style="{StaticResource VisuTextBlockLabelStyle}" Grid.Row="0" Grid.Column="0" Text="Name" loc:LocProps.Key="AccCard.Name" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                    <TextBox x:Name="TxtNameAr" Grid.Row="0" Grid.Column="1" Margin="{StaticResource MarginFormField}"/>
+                    <TextBox x:Name="TxtName" Grid.Row="0" Grid.Column="1" Margin="{StaticResource MarginFormField}"/>
                     <TextBlock Style="{StaticResource VisuTextBlockLabelStyle}" Grid.Row="0" Grid.Column="2" Text="English Name" loc:LocProps.Key="AccCard.EnglishName" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     <TextBox x:Name="TxtNameEn" Grid.Row="0" Grid.Column="3" Margin="{StaticResource MarginFormField}" local:FlowAlign.LtrContent="True"/>
 
