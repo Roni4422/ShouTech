@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-test:
@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
@@ -38,6 +40,23 @@ jobs:
         run: dotnet build tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-restore -warnaserror
       - name: Run compact scaling tests
         run: dotnet test tests/Kern.Tests/Kern.Tests.csproj --configuration Release --no-build --no-restore --filter "FullyQualifiedName~UiScaleMetricsT" --logger "trx;LogFileName=ui-scaling.trx"
+      - name: Regenerate engineering index
+        run: python tools/gen_index.py
+      - name: Commit generated engineering index
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/FILE_INDEX.md docs/FILE_DEPENDENCIES.json docs/FILE_SEMANTIC_DEPENDENCIES.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "docs(index): regenerate engineering inventory [skip ci]"
+            git push "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git" "HEAD:$env:HEAD_REF"
+          }
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v6
