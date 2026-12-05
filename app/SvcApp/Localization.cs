@@ -42,6 +42,11 @@ public static class LangDirSv
         public static FlowDirection GetFlowDirection(string? languageCode)
             => IsRtl(languageCode) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
+        // The logical end edge of a paired label is always the field-facing edge.
+        // WPF mirrors this alignment together with the containing RTL grid.
+        public static TextAlignment GetFieldLabelTextAlignment()
+            => TextAlignment.Right;
+
         /// <summary>
         /// Resolves the one active language used by localization, window direction,
         /// and alignment. Live catalog state wins; the application command and
@@ -152,20 +157,16 @@ public static class LangDirSv
 			var app = System.Windows.Application.Current;
 			if (app == null) return;
 
-			// Inside a WPF FlowDirection.RightToLeft subtree, WPF mirrors
-			// horizontal coordinates automatically so Left means reading-start
-			// (visual RIGHT) and Right means reading-end (visual LEFT).
-			// Returning Right on top of RightToLeft double-mirrors Arabic text
-			// and controls onto the visual left edge. Keep reading-start = Left;
-			// elements that opt into LTR content via FlowAlign.LtrContent handle
-			// un-mirrored coordinates explicitly.
-			_ = isRtl;
+			// General text, grid cells and headers use reading-start alignment.
+			// Paired form labels use the logical end edge so they stay adjacent
+			// to their fields when the whole form is mirrored for RTL.
 			const TextAlignment alignment = TextAlignment.Left;
+			var fieldLabelAlignment = LangDirSv.GetFieldLabelTextAlignment();
 			const HorizontalAlignment contentAlignment = HorizontalAlignment.Left;
 
 			SetAlignmentResource(app.Resources, "AppFlowDirection",
 				isRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
-			SetAlignmentResource(app.Resources, "FieldTextAlignment", alignment);
+			SetAlignmentResource(app.Resources, "FieldTextAlignment", fieldLabelAlignment);
 			SetAlignmentResource(app.Resources, "GridHeaderTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "GridCellTextAlignment", alignment);
 			SetAlignmentResource(app.Resources, "FieldContentAlignment", contentAlignment);
