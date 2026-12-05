@@ -97,7 +97,6 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     /// against parties; the search button opens PartySearchWin. The
     /// resolved code/name/id live on the document.</summary>
     private readonly TextBox _txtParty = new();
-    private LookupSuggest<Party>? _partySuggest;
     private readonly TextBox _txtSalesRep = new();
     private readonly TextBox _txtWarehouse = new();
     /// <summary>Step 9: destination warehouse — StockTransfer mode only.
@@ -109,13 +108,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private readonly TextBox _txtCostCenter = new();
     private readonly TextBox _txtPartyAccount = new();
     private readonly TextBox _txtGoodsAccount = new();
-    private LookupSuggest<AccRepo.AccRec>? _partyAccountSuggest;
-    private LookupSuggest<AccRepo.AccRec>? _goodsAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
     private readonly object _lookupCacheLock = new();
-    private LookupSuggest<CardStore.LookupRec>? _salesRepSuggest;
-    private LookupSuggest<CardStore.LookupRec>? _warehouseSuggest;
-    private LookupSuggest<CardStore.LookupRec>? _costCenterSuggest;
     private IReadOnlyList<CardStore.LookupRec>? _salesRepLookupCache;
     private IReadOnlyList<CardStore.LookupRec>? _warehouseLookupCache;
     private IReadOnlyList<CardStore.LookupRec>? _costCenterLookupCache;
@@ -313,7 +307,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
 
     private void WireEvents()
     {
-        _partySuggest = new LookupSuggest<Party>(
+        _ = new LookupSuggest<Party>(
             _txtParty,
             async query =>
             {
@@ -361,18 +355,18 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                     take: 8);
             });
 
-        _partyAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+        _ = new LookupSuggest<AccRepo.AccRec>(
             _txtPartyAccount,
             SearchAccountsAsync,
             account => $"{AccountDisplayName(account)}  |  {account.Code}",
             account => _txtPartyAccount.Text = AccountDisplayName(account));
-        _goodsAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+        _ = new LookupSuggest<AccRepo.AccRec>(
             _txtGoodsAccount,
             SearchAccountsAsync,
             account => $"{AccountDisplayName(account)}  |  {account.Code}",
             account => _txtGoodsAccount.Text = AccountDisplayName(account));
 
-        _salesRepSuggest = new LookupSuggest<CardStore.LookupRec>(
+        _ = new LookupSuggest<CardStore.LookupRec>(
             _txtSalesRep,
             query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
@@ -386,7 +380,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             }),
             item => $"{item.Name}  |  {item.Code}",
             item => _txtSalesRep.Text = item.Name);
-        _warehouseSuggest = new LookupSuggest<CardStore.LookupRec>(
+        _ = new LookupSuggest<CardStore.LookupRec>(
             _txtWarehouse,
             query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
@@ -400,7 +394,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             }),
             item => $"{item.Name}  |  {item.Code}",
             item => _txtWarehouse.Text = item.Name);
-        _costCenterSuggest = new LookupSuggest<CardStore.LookupRec>(
+        _ = new LookupSuggest<CardStore.LookupRec>(
             _txtCostCenter,
             query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
