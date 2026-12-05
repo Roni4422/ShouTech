@@ -1639,6 +1639,10 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL546, "InvoiceWin.ConfigureGrid");
         }
 
+        // Stable identity keeps this grid's column layout attached to the
+        // invoice lines even if another table is added to the window later.
+        _grid.Name = "InvoiceLinesGrid";
+
         // Shared grid policy: virtualization, row numbering, keyboard/context
         // behavior and the window's table palette.
         GridEngine.ApplyStandard(_grid, "TableSurfaceBrush", "TableAlternateRowBrush");
