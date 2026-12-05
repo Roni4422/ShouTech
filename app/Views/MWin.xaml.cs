@@ -138,9 +138,14 @@ namespace ShouTech.App.Views
             catch (Exception ex)
             {
                 AppHost.Errors.Report(ErrorCodes.ShellOperationFailed, ex, "MWin.xaml.MWin");
+                var message = string.Format(
+                    System.Globalization.CultureInfo.CurrentCulture,
+                    Loc.Get("Application.StartupFailed", "The application could not start: {0}"),
+                    ex.Message);
                 MessageBox.Show(
-                    $"Error: {ex.Message}",
-                    "ShouTech ERP",
+                    this,
+                    message,
+                    Loc.Get("Application.Error", "Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
