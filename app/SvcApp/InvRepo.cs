@@ -4176,7 +4176,7 @@ public static class InvRepo
             var postable = DatabaseRuntime.IsPostgreSql() ? "is_postable = TRUE" : "is_postable = 1";
             var active = DatabaseRuntime.IsPostgreSql() ? "is_active = TRUE" : "is_active = 1";
             var notDeleted = DatabaseRuntime.IsPostgreSql() ? "is_deleted = FALSE" : "is_deleted = 0";
-            var candidates = new List<(string Code, string Name, string Name)>();
+            var candidates = new List<(string Code, string AccountName, string Name)>();
             using var cmd = connection.CreateCommand();
             cmd.Transaction = tx;
             cmd.CommandText = $"""
