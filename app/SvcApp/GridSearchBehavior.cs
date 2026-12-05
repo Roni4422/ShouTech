@@ -6,12 +6,14 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using ShouTech.App.Localization;
 
 namespace ShouTech.App.Services;
 
@@ -32,7 +34,6 @@ internal sealed class GridSearchBehavior
     private ICollectionView? _view;
     private Predicate<object>? _previousFilter;
     private string _query = string.Empty;
-    private bool _disposed;
 
     private GridSearchBehavior(DataGrid grid)
     {
@@ -44,9 +45,10 @@ internal sealed class GridSearchBehavior
             Height = 30,
             VerticalContentAlignment = VerticalAlignment.Center,
             FlowDirection = grid.FlowDirection,
-            ToolTip = "Search all visible columns"
+            ToolTip = Loc.Get("MasterCards.Search", "Search")
         };
-        _queryBox.SetResourceReference(Control.BackgroundProperty, "InputBackground");
+        AutomationProperties.SetName(_queryBox, Loc.Get("MasterCards.Search", "Search"));
+        _queryBox.SetResourceReference(Control.BackgroundProperty, "AccentLight");
         _queryBox.SetResourceReference(Control.ForegroundProperty, "TextPrimary");
         _queryBox.TextChanged += OnQueryChanged;
         _queryBox.PreviewKeyDown += OnQueryKeyDown;
@@ -71,7 +73,7 @@ internal sealed class GridSearchBehavior
             Padding = new Thickness(2),
             FlowDirection = grid.FlowDirection
         };
-        border.SetResourceReference(Border.BackgroundProperty, "CardBackground");
+        border.SetResourceReference(Border.BackgroundProperty, "AccentLight");
         border.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
 
         _popup = new Popup
@@ -293,22 +295,4 @@ internal sealed class GridSearchBehavior
 
     private void OnGridUnloaded(object sender, RoutedEventArgs e) => Dispose();
 
-    private void Dispose()
-    {
-        if (_disposed)
-            return;
-        _disposed = true;
-        _debounce.Stop();
-        _debounce.Tick -= OnDebounceTick;
-        _grid.PreviewKeyDown -= OnGridPreviewKeyDown;
-        _grid.Unloaded -= OnGridUnloaded;
-        DependencyPropertyDescriptor
-            .FromProperty(ItemsControl.ItemsSourceProperty, typeof(DataGrid))
-            ?.RemoveValueChanged(_grid, OnItemsSourceChanged);
-        _queryBox.TextChanged -= OnQueryChanged;
-        _queryBox.PreviewKeyDown -= OnQueryKeyDown;
-        _popup.IsOpen = false;
-        if (_view is not null)
-            _view.Filter = _previousFilter;
-    }
 }
