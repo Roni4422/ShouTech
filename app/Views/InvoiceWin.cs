@@ -3849,6 +3849,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                 line.MaterialCode = picked.Code;
                 line.Description = picked.Name;
                 line.LastMaterialText = picked.Name;
+                LoadLineUnitOptions(line, MatRepo.LoadById(picked.Id));
             }
             if (scanQty is decimal pickedQty)
                 line.QtyText = pickedQty.ToString("0.####", CultureInfo.InvariantCulture);
