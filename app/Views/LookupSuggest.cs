@@ -47,10 +47,14 @@ internal sealed class LookupSuggest<T> : IDisposable where T : class
             MaxHeight = 240,
             BorderThickness = new Thickness(0),
             Padding = new Thickness(2),
+            FlowDirection = _target.FlowDirection,
             DisplayMemberPath = nameof(Suggestion.Display),
             KeyboardNavigation.DirectionalNavigation = KeyboardNavigationMode.Cycle
         };
         _list.MouseLeftButtonUp += (_, _) => AcceptSelected();
+
+        _list.SetResourceReference(Control.BackgroundProperty, "AccentLight");
+        _list.SetResourceReference(Control.ForegroundProperty, "TextPrimary");
 
         var border = new Border
         {
@@ -58,8 +62,6 @@ internal sealed class LookupSuggest<T> : IDisposable where T : class
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(4),
             Padding = new Thickness(2),
-            Background = SystemColors.WindowBrush,
-            BorderBrush = SystemColors.ActiveBorderBrush,
             Effect = new System.Windows.Media.Effects.DropShadowEffect
             {
                 BlurRadius = 10,
@@ -68,15 +70,20 @@ internal sealed class LookupSuggest<T> : IDisposable where T : class
             }
         };
 
+        border.SetResourceReference(Border.BackgroundProperty, "AccentLight");
+        border.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+
         _popup = new Popup
         {
             Child = border,
             PlacementTarget = _target,
             Placement = PlacementMode.Bottom,
+            FlowDirection = _target.FlowDirection,
             StaysOpen = false,
             AllowsTransparency = true,
             PopupAnimation = PopupAnimation.Fade
         };
+        _popup.Closed += (_, _) => _requestVersion++;
 
         _debounce = new DispatcherTimer(DispatcherPriority.Background)
         {
