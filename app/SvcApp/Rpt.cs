@@ -1444,12 +1444,12 @@ public static class RptQuery
             if (values.Length >= 4)
             {
                 var code = Convert.ToString(values[1], CultureInfo.InvariantCulture) ?? "";
-                var name = Convert.ToString(values[2], CultureInfo.InvariantCulture) ?? "";
+                var primaryName = Convert.ToString(values[2], CultureInfo.InvariantCulture) ?? "";
                 var nameEn = Convert.ToString(values[3], CultureInfo.InvariantCulture) ?? "";
-                var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
-                    || string.IsNullOrWhiteSpace(nameEn)
-                    ? name
-                    : nameEn;
+                var displayName = string.Equals(App.CurrentLanguageCode, "en", StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(nameEn)
+                    ? nameEn
+                    : (string.IsNullOrWhiteSpace(primaryName) ? nameEn : primaryName);
                 list.Add(new(
                     Convert.ToString(values[0], CultureInfo.InvariantCulture) ?? "",
                     $"{code} — {name}"));
