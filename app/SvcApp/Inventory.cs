@@ -1164,6 +1164,30 @@ internal static class MatRepo
             var categoryCode = value.Category?.Trim();
             var prefix = categoryCode ?? string.Empty;
             var scopedCategory = string.IsNullOrWhiteSpace(categoryCode) ? null : categoryCode;
+            if (!string.IsNullOrWhiteSpace(categoryCode))
+            {
+                using var parentCheck = connection.CreateCommand();
+                parentCheck.Transaction = transaction;
+                var activeGroupPredicate = DatabaseRuntime.IsPostgreSql()
+                    ? "is_deleted = FALSE"
+                    : "COALESCE(is_deleted, 0)=0";
+                parentCheck.CommandText = $"""
+                    SELECT COUNT(1)
+                    FROM material_groups
+                    WHERE company_id=$company
+                      AND group_code=$categoryCode
+                      AND {activeGroupPredicate};
+                    """;
+                Add(parentCheck, "$company", company);
+                Add(parentCheck, "$categoryCode", categoryCode);
+                if (Convert.ToInt64(parentCheck.ExecuteScalar(), CultureInfo.InvariantCulture) != 1)
+                    throw new InvalidOperationException("The selected parent category is not available in the current company.");
+
+                if (!value.Code.StartsWith(categoryCode, StringComparison.Ordinal)
+                    || value.Code.Length <= categoryCode.Length
+                    || !value.Code[categoryCode.Length..].All(char.IsDigit))
+                    throw new InvalidOperationException("A categorized material code must start with its category code and end with a numeric sequence.");
+            }
             var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix, scopedCategory);
             var nextPreview = checked(Math.Max(seed,
                 SequenceAllocator.PeekMax(connection, transaction, company, $"MAT:{prefix}")) + 1);
