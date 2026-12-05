@@ -74,6 +74,7 @@ public sealed class JrnWin : BaseWin
     private DataGridTextColumn _memoColumn = null!;
     private LookupSuggest<AccRepo.AccRec>? _accountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
+    private readonly object _accountLookupLock = new();
     private readonly Button _btnColumns = new();
     private readonly ObservableCollection<JrnLineVm> _lines = new();
     private Guid? _currentJournalId;
@@ -896,18 +897,23 @@ public sealed class JrnWin : BaseWin
         _accountSuggest?.Dispose();
         _accountSuggest = new LookupSuggest<AccRepo.AccRec>(
             editor,
-            query =>
+            query => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
             {
-                _accountLookupCache ??= AccRepo.LoadAll()
-                    .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                return Task.FromResult(LookupSearch.Rank(
-                    _accountLookupCache,
+                IReadOnlyList<AccRepo.AccRec> accounts;
+                lock (_accountLookupLock)
+                {
+                    _accountLookupCache ??= AccRepo.LoadAll()
+                        .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                    accounts = _accountLookupCache;
+                }
+                return LookupSearch.Rank(
+                    accounts,
                     query,
                     account => $"{account.Code} {account.Name} {account.NameEn}",
                     account => account.Code,
-                    take: 8));
-            },
+                    take: 8);
+            }),
             account => $"{AccountDisplayName(account)}  |  {account.Code}",
             account => ApplyAccount(line, account.Code, account));
     }
