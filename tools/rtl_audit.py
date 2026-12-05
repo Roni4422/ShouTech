@@ -388,14 +388,13 @@ def invoice_layout_failures():
     if numeric_helper is None or "numericCellStyle" not in numeric_helper.group(0):
         failures.append("InvoiceWin NumericTextCol does not apply the shared numeric cell style")
     line_total = re.search(
-        r"_lineTotalColumn\\s*=\\s*new DataGridTextColumn\\s*\\{.*?\\n        \\};",
+        r"_lineTotalColumn\s*=\s*new DataGridTextColumn\s*\{.*?\n        \};",
         source, re.S)
     if line_total is None or "VisuDataGridNumericCellStyle" not in line_total.group(0):
         failures.append("InvoiceWin line total column is not centered by the shared numeric style")
-    if not re.search(
-            r"_marginColumn\\.CellStyle\\s*=\\s*TryFindResource\\(\\"VisuDataGridNumericCellStyle\\"\\)",
-            source):
+    if '_marginColumn.CellStyle = TryFindResource("VisuDataGridNumericCellStyle")' not in source:
         failures.append("InvoiceWin margin column is not centered by the shared numeric style")
+
     for binding in ("QtyText", "UnitPriceText", "DiscountPctText", "TaxRateText"):
         if f"NumericTextCol(nameof(LineVm.{binding})" not in source:
             failures.append(f"InvoiceWin numeric column {binding} is not routed through NumericTextCol")
