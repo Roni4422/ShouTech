@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "7dfa745eacedc718b1cd1f8142d8c7a1a00be774",
+  "generated_from_commit": "f676549674610282b092539b387ff76db207a5ce",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -655,10 +655,10 @@
     },
     {
       "path": "app/SvcApp/Accounting.cs",
-      "bytes": 59267,
-      "lines": 1202,
-      "sha256": "4861bbe183923e929d0446dda838ef1c2033d50977e44d5c92a075ead06d31d7",
-      "git_blob": "f593db2dd6944e5a8c8cc9b2401effcba68eca8c",
+      "bytes": 63362,
+      "lines": 1285,
+      "sha256": "d623e206f678565eae021c2213074adb23f4ea04cf8b2984809140e4b3b47fda",
+      "git_blob": "e0ff3cc6855e31e18ad53b81513ff648e459466d",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Accounting service interface (Journal entries)."
@@ -1445,20 +1445,20 @@
     },
     {
       "path": "app/Views/AccCdP.xaml",
-      "bytes": 12014,
+      "bytes": 12088,
       "lines": 116,
-      "sha256": "18597570cc6d0e8630888e85a8f6333077a07c2a70af06691b89f4c8b098b4fe",
-      "git_blob": "b4081ea401061d5a28c7501bf35a6c97cb8698c6",
+      "sha256": "5c4bb2d4fac5142c886c48261a0e59bf192686ecc223f2accd966cb72ed6f6f4",
+      "git_blob": "2c10ff53aec00ec96b6267840caaeef167d309e6",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.AccCardPanel"
     },
     {
       "path": "app/Views/AccCdP.xaml.cs",
-      "bytes": 24455,
-      "lines": 570,
-      "sha256": "03d1cb94b9939e25f2008a7361dafa030abba2fd332d1d61ae674796ec38dec8",
-      "git_blob": "80a314990bb2b5f3a4eb3b5793731b482854411c",
+      "bytes": 25740,
+      "lines": 603,
+      "sha256": "2d9c46d9e65ae6c082fd311faa9da19b16d8302072f4c2869aa5a82058179df2",
+      "git_blob": "c6a39fcb34877599d5df0be1da0c6a2edf1c4db8",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "The account card body shared by the standalone AccCard window and the chart-of-accounts window (one-window chart + card, docs/COA_ONE_WINDOW_STUDY.md). Hosts own their action buttons and navigation; this panel owns the fields, validation, l"
@@ -1745,20 +1745,20 @@
     },
     {
       "path": "app/Views/CoaWin.xaml",
-      "bytes": 20102,
+      "bytes": 20103,
       "lines": 265,
-      "sha256": "b4bb3ef551e793ea4fad81fecc1efa5cfedcaa5a2dc4534dff56ab5ea0415a7e",
-      "git_blob": "ff788e16a6dfeabb3a67412dcbb017092ccebde3",
+      "sha256": "e81f5c7741c716ed5349264d4e419b33c886695a585842bd8021ef84f71e1db3",
+      "git_blob": "3715b5e51ce94cc3c31ad0bbaf457298333e5a32",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.CoaWin"
     },
     {
       "path": "app/Views/CoaWin.xaml.cs",
-      "bytes": 57804,
-      "lines": 1458,
-      "sha256": "2c9a227cf8275ba6a04f06b20f9cccc8b0ddadc00c410578cf4c0514a6b109de",
-      "git_blob": "2714e902ad8933afc026773aecf8cf8dfc4e43ba",
+      "bytes": 58238,
+      "lines": 1471,
+      "sha256": "e6688ed5c9cc24350d7acbb86e4ee0ba9c780a3fc44441980fdbe8bde34e6c26",
+      "git_blob": "d234c78c50cfb63dc729a5e0bd634e559294ae3b",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Implementation note: UI text is provided by language resources. Implementation note: UI text is provided by language resources."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "2553065dec0e2b5c793be9d083ec145ac31cc4564c097c10ef4b88516b0a4ae0",
-      "git_blob": "4984d814ef1561fbcec048aea7eddb4f921fec83",
+      "sha256": "767d75d5b7dd012932e23c01ca2354c4cb59b63031feaf9c4a0b739f9201938b",
+      "git_blob": "501cfc5de6ef434c635e9e93848068e4bb45a234",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "45f4808f1f217f99c620240ec6b8f63871253315e3278d41e187eea7432d3a9f",
-      "git_blob": "be634a48dd4234fa1eb9680ed057ed021f9d992e",
+      "sha256": "b11730f55b4e6f09181ad2edfc172a9195f440a172fccf3ceccd5f0753e85a07",
+      "git_blob": "dbac265424b3509b9547d0f38940c3c8afd25f35",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "a890c41f9d003f0a6b3dc9e18d8dd0e77ade7d54262185f54b62647f754a96aa",
-      "git_blob": "a32678dfef4678333814fbaf69c331636d8d12e2",
+      "sha256": "66a172f884545fb218f77acfa7b872b178b00976277bfff15b677dafdeb3e37f",
+      "git_blob": "587644dcb249b1513f0669e0a2e6eda66422098d",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "15d5a011df08c48ab0a4d1a47d91bea9648798c5b91b7cc4ab7d52584e385d93",
-      "git_blob": "23eeaee829b104449c335255a31718d05024561c",
+      "sha256": "2b223fe195d133f01bba3c547d362d1e28c518320bf35a17bde104e677c040c6",
+      "git_blob": "4986500e956a2d88e9dd43472dd09915c313ea53",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6365,10 +6365,10 @@
     },
     {
       "path": "tests/Kern.Tests/CoaUnT.cs",
-      "bytes": 13834,
-      "lines": 307,
-      "sha256": "304ead1d6a4c88c772ccf0eada2448f962e3f9be5cedcfe3776325488db53dac",
-      "git_blob": "9b3e5a5ae0e8e822db38e49363374b3829db30fa",
+      "bytes": 15262,
+      "lines": 342,
+      "sha256": "4b5ec63af8cbb48aa0e922b101eab48445e05a2acc134e07c6fcd06d4f602d13",
+      "git_blob": "ba5a7709682d74bea1fcc3b0b5ed7f6ab2dc45cb",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Fix Phase Step 2 — chart-of-accounts unification regression coverage (sweep journal-coa.md J-1/C-1, C-2, C-3, R-1, R-2, R-3). Pins: * the chart the UI maintains (AccRepo over chart_of_accounts) is the chart the journal resolves against — a "
