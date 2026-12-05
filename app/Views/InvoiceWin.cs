@@ -1708,14 +1708,18 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _grid.Columns.Add(_unitFactorColumn);
         // Every other optional column starts hidden; the chooser
         // (visibility + placement) reveals them per user.
-        _codeColumn.Visibility = Visibility.Collapsed;
+        _codeColumn.Visibility = Visibility.Visible;
         _discountColumn.Visibility = Visibility.Collapsed;
-        _taxCodeColumn.Visibility = Visibility.Collapsed;
-        _taxRateColumn.Visibility = Visibility.Collapsed;
+        _taxCodeColumn.Visibility = TaxSvc.IsEnabled && _taxCodes.Count > 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        _taxRateColumn.Visibility = TaxSvc.IsEnabled
+            ? Visibility.Visible
+            : Visibility.Collapsed;
         _warehouseColumn.Visibility = Visibility.Collapsed;
         _marginColumn.Visibility = Visibility.Collapsed;
-        _barcodeColumn.Visibility = Visibility.Collapsed;
-        _unitFactorColumn.Visibility = Visibility.Collapsed;
+        _barcodeColumn.Visibility = Visibility.Visible;
+        _unitFactorColumn.Visibility = Visibility.Visible;
 
         ApplySavedColumnLayout();
 
@@ -2188,7 +2192,20 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             string.Equals(item.Unit, preferredUnit, StringComparison.OrdinalIgnoreCase));
         selected ??= line.UnitOptions.FirstOrDefault();
         if (selected is not null)
+        {
+            // A material always enters the invoice with a real unit.
+            // Prefer the current unit, then the document-side preferred
+            // unit, then the first configured material unit.
+            line.Unit = selected.Unit;
+            line.PreviousUnit = selected.Unit;
             ApplyUnitMetadata(line, selected);
+
+            // Purchase invoices can use the unit-specific purchase
+            // price immediately. Sales pricing remains with the party
+            // price resolver, which has customer and contract priority.
+            if (!_doc.IsSalesSide && currentPrice <= 0 && selected.Price > 0)
+                line.UnitPriceText = selected.Price.ToString("0.####", CultureInfo.InvariantCulture);
+        }
     }
 
     private decimal FindUnitPrice(MatRepo.MatRec material, string unit)
