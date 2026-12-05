@@ -48,6 +48,8 @@ public partial class MainWindow : Window
             var request = ActivationCore.TryVerifyRequest(File.ReadAllText(dialog.FileName));
             if (request is null)
                 throw new InvalidOperationException("The activation request signature or installation identity is invalid.");
+            if (request.RequestedModules is null || request.RequestedModules.Count == 0)
+                throw new InvalidOperationException("The verified activation request contains no module selection.");
 
             RequestBox.Text = dialog.FileName;
             ModulesBox.Text = string.Join(",", request.RequestedModules);
