@@ -398,6 +398,41 @@ def invoice_layout_failures():
     for binding in ("QtyText", "UnitPriceText", "DiscountPctText", "TaxRateText"):
         if f"NumericTextCol(nameof(LineVm.{binding})" not in source:
             failures.append(f"InvoiceWin numeric column {binding} is not routed through NumericTextCol")
+
+    material_resolver = re.search(
+        r"private void ResolveMaterialEntry\\(LineVm line, string\\? typedText\\)(.*?)(?=\\n    private void )",
+        source, re.S)
+    if material_resolver is None:
+        failures.append("InvoiceWin material entry resolver is missing")
+    else:
+        resolver = material_resolver.group(1)
+        for needle, label in (
+            ("SerWin.PickMaterial(this", "material search picker call"),
+            ("ApplyPickedMaterial(line, picked)", "selected material application"),
+            ("RefreshResolvedMaterialLine(line, moveToQuantity: true)", "selected row refresh"),
+        ):
+            if needle not in resolver:
+                failures.append(f"InvoiceWin {label} is missing")
+
+    apply_picker = re.search(
+        r"private void ApplyPickedMaterial\\(LineVm line, MatRepo\\.MatRec picked\\)(.*?)(?=\\n    private void )",
+        source, re.S)
+    if apply_picker is None:
+        failures.append("InvoiceWin selected material application method is missing")
+    else:
+        for needle, label in (
+            ("line.MaterialId = picked.Id", "material ID transfer"),
+            ("line.MaterialCode = picked.Code", "material code transfer"),
+            ("line.Description = picked.Name", "material name transfer"),
+        ):
+            if needle not in apply_picker.group(1):
+                failures.append(f"InvoiceWin {label} is missing")
+
+    refresh_picker = re.search(
+        r"private void RefreshResolvedMaterialLine\\(LineVm line, bool moveToQuantity\\)(.*?)(?=\\n    private void )",
+        source, re.S)
+    if refresh_picker is None or "_grid.Items.Refresh()" not in refresh_picker.group(1) or "_grid.SelectedItem = line" not in refresh_picker.group(1):
+        failures.append("InvoiceWin selected material does not refresh and select its invoice row")
     return failures
 
 
