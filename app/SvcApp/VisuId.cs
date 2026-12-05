@@ -129,8 +129,8 @@ namespace ShouTech.App.Services
         /// <summary>ComWin/LogWin dialog title font size (16).</summary>
         public static double StartupDialogTitleFontSize => ResolveMetric("StartupDialogTitleFontSize", 16);
 
-        /// <summary>Standard startup-window input height (32).</summary>
-        public static double StartupFieldHeight => ResolveMetric("StartupFieldHeight", 32);
+        /// <summary>Startup input fields share the 22px application field standard.</summary>
+        public static double StartupFieldHeight => ResolveMetric("StartupFieldHeight", 22);
 
         /// <summary>Standard minimum width of a command-bar button (88).</summary>
         public static double ButtonMinWidth => ResolveMetric("ButtonMinWidth", 88);
