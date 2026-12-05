@@ -446,6 +446,10 @@ public partial class SerWin : BaseWin
         }
 
         dlg._allowMultiple = true;
+        dlg.DgResults.SelectionMode = DataGridSelectionMode.Extended;
+        dlg.TxtSearch.ToolTip = Loc.Get(
+            "SerWin.MultiSelectHint",
+            "Use Ctrl+click or Shift+click to select multiple materials.");
         dlg.Title = title ?? "Search";
         dlg.Configure(items, columns, initialQuery);
         return dlg.ShowDialog() == true ? dlg.SelectedItems : Array.Empty<SerWinItem>();
