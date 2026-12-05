@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "87ca70853edfdfc12c9db33a8090abf25216e8ed",
+  "generated_from_commit": "0980fec37c8ad86b8b08dc5cca1dda763c30e029",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2155,10 +2155,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 179826,
-      "lines": 3783,
-      "sha256": "a7b781da1feaf2edaa708997ffa5cac0a6c597844e4ff4b442a123b393cd2cb2",
-      "git_blob": "2f787a0121c85a5a80434a2cef008de200f6d034",
+      "bytes": 180695,
+      "lines": 3807,
+      "sha256": "986e98a0ce9ec60a0f29837f1c788c722a80f61b1f6c25a739d9d60d95b79664",
+      "git_blob": "d0a9864b96c67977e61f87840b96d5abad6f6e9b",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 640726,
       "lines": 14989,
-      "sha256": "5f69d305f8ae9560877fb1bc99b379246296cc6ecb1cc7d365855b5b9bbc36de",
-      "git_blob": "299f9e2e5b1dfa5e68d3fe96d3a2c515f6eb69f7",
+      "sha256": "2953684abd41cbf795c5f8f5492140ac2ae3676331a1e45adbeabee30a1f902d",
+      "git_blob": "09818e1b3fbe05ab08430538a438a750b8629251",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "488ba49e4779d59f860638e7dbbf6277b2e0d535d2c7e4909cdc2b95b8f4c792",
-      "git_blob": "9e1e943d6351cefa8e5f8f3072b667059e782b93",
+      "sha256": "d0054bc2e1f175bb5b7882b9a4b14d3616211e1e4dfadc87fe3940161eee9255",
+      "git_blob": "b30b204b5cd156d643f71b96f7af4f331a7cd2e7",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222200,
       "lines": 871,
-      "sha256": "9a8213c3c3cec9b78d8101a9cf76eff67e6b91f4b0bbff8170633589b72f08c2",
-      "git_blob": "45892f6c19096b1532d92c6a6419a380c5f8ec8f",
+      "sha256": "d8e90059b54fc3ec7f48bcb2430d9310ca5d46d021a8255e6701377dc17451b0",
+      "git_blob": "520ce1194979b6e9370ee486efe324f93ac517d1",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365228,
       "lines": 11902,
-      "sha256": "0a90278fcd79490c11b2680f80881e6b2d2c399e9f0884d2590d54c5a0193373",
-      "git_blob": "6437d7ee2a4ac4bd58de94a2aa0a56eda59ccce3",
+      "sha256": "1936fe85ffc4fc94d306cdaca0355fc770bad111656b2b016e311af613945ea3",
+      "git_blob": "cba8170c8eec20bcdbe2f691a5844eea3e851834",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -7405,10 +7405,10 @@
     },
     {
       "path": "tools/rtl_audit.py",
-      "bytes": 27713,
-      "lines": 563,
-      "sha256": "1dfaaaca572aab6f92760d1ec342887c12e44d8e725d3c18b284bee4203da95e",
-      "git_blob": "da44e9d5a42ea60fb12970714b777c450d0edf3f",
+      "bytes": 29546,
+      "lines": 598,
+      "sha256": "ecc6ea8e5c18da075a6a0e373099387cf2dbc0f12cd29b68c445255f729835ec",
+      "git_blob": "0a3b32452527542d73e0530e722edf63750bd0e7",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
