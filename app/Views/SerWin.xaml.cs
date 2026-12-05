@@ -547,19 +547,28 @@ public partial class SerWin : BaseWin
             DgResults.SelectedItems.Clear();
             _view.Clear();
 
-            IEnumerable<SerWinItem> src = _all;
-
+            var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            IEnumerable<SerWinItem> candidates = _all;
             if (!string.IsNullOrEmpty(q))
             {
-                var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-                src = _all.Where(x =>
-                {
-                    if (string.IsNullOrWhiteSpace(x.SearchText))
-                        return false;
-                    return terms.All(term =>
-                        x.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase));
-                });
+                candidates = _all.Where(item =>
+                    !string.IsNullOrWhiteSpace(item.SearchText)
+                    && terms.All(term =>
+                        item.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase)));
             }
+
+            var src = LookupSearch.Rank(
+                candidates,
+                q,
+                item => string.Join(
+                    " ",
+                    new[] { item.SearchText }.Concat(
+                        item.Values.Values.Select(value =>
+                            Convert.ToString(value, CultureInfo.InvariantCulture)))),
+                item => item.Values.TryGetValue("Code", out var code)
+                    ? Convert.ToString(code, CultureInfo.InvariantCulture)
+                    : null,
+                take: 500);
 
             foreach (var it in src)
                 _view.Add(it);
