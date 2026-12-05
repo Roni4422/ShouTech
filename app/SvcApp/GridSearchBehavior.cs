@@ -168,12 +168,12 @@ internal sealed class GridSearchBehavior
         if (ReferenceEquals(next, _view))
             return;
 
-        if (_view is not null)
+        if (_view?.CanFilter == true)
             _view.Filter = _previousFilter;
 
         _view = next;
         _previousFilter = _view?.Filter;
-        if (_view is not null)
+        if (_view?.CanFilter == true)
             _view.Filter = FilterItem;
     }
 
@@ -272,7 +272,8 @@ internal sealed class GridSearchBehavior
     {
         if (_view is null)
             BindView();
-        _view?.Refresh();
+        if (_view?.CanFilter == true)
+            _view.Refresh();
         UpdateCount();
     }
 
