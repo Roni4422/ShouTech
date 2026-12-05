@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Text.Json;
+using ShouTech.App.Services;
 using System.Windows;
 using Microsoft.Win32;
 
@@ -42,121 +41,31 @@ public partial class MainWindow : Window
 
         try
         {
-            var preview = ReadRequestPreview(dialog.FileName);
+            var file = new FileInfo(dialog.FileName);
+            if (!file.Exists || file.Length > 1_048_576)
+                throw new InvalidOperationException("The activation request is missing or exceeds the 1 MB limit.");
+
+            var request = ActivationCore.TryVerifyRequest(File.ReadAllText(dialog.FileName));
+            if (request is null)
+                throw new InvalidOperationException("The activation request signature or installation identity is invalid.");
+
             RequestBox.Text = dialog.FileName;
-            ModulesBox.Text = string.Join(",", preview.Modules);
-            if (!string.IsNullOrWhiteSpace(preview.Company))
-                CompanyBox.Text = preview.Company;
+            ModulesBox.Text = string.Join(",", request.RequestedModules);
+            var company = string.IsNullOrWhiteSpace(request.CompanyName)
+                ? request.CompanyCode
+                : request.CompanyName;
+            if (!string.IsNullOrWhiteSpace(company))
+                CompanyBox.Text = company;
             else
                 CompanyBox.Clear();
-            StatusBox.Text = "Request preview loaded. The request signature and module scope are verified again before issuance.";
+
+            StatusBox.Text = "Request signature verified. The selected module scope is ready for issuance.";
         }
-        catch (Exception ex) when (ex is IOException or JsonException or InvalidOperationException)
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
         {
             RequestBox.Text = string.Empty;
-            StatusBox.Text = $"Request preview failed. Nothing issued. {ex.Message}";
+            StatusBox.Text = $"Request verification failed. Nothing issued. {ex.Message}";
         }
-    }
-
-    private static (List<string> Modules, string? Company) ReadRequestPreview(string path)
-    {
-        var file = new FileInfo(path);
-        if (!file.Exists || file.Length > 1_048_576)
-            throw new InvalidOperationException("The activation request file is missing or exceeds the 1 MB preview limit.");
-
-        using var document = JsonDocument.Parse(
-            File.ReadAllText(path),
-            new JsonDocumentOptions { MaxDepth = 32 });
-        JsonDocument? payloadDocument = null;
-        try
-        {
-            var payload = document.RootElement;
-            if (payload.TryGetProperty("payload", out var payloadElement) &&
-                payloadElement.ValueKind == JsonValueKind.String)
-            {
-                var payloadJson = payloadElement.GetString();
-                if (string.IsNullOrWhiteSpace(payloadJson))
-                    throw new InvalidOperationException("The activation request payload is empty.");
-                payloadDocument = JsonDocument.Parse(
-                    payloadJson,
-                    new JsonDocumentOptions { MaxDepth = 32 });
-                payload = payloadDocument.RootElement;
-            }
-
-            if (!TryFindStringArray(payload, "RequestedModules", out var modules) || modules.Count == 0)
-                throw new InvalidOperationException("The request does not contain a module selection.");
-
-            var company = FindString(payload, "CompanyName");
-            if (string.IsNullOrWhiteSpace(company))
-                company = FindString(payload, "CompanyCode");
-            return (modules, company);
-        }
-        finally
-        {
-            payloadDocument?.Dispose();
-        }
-    }
-
-    private static bool TryFindStringArray(JsonElement element, string propertyName, out List<string> values)
-    {
-        if (element.ValueKind == JsonValueKind.Object)
-        {
-            foreach (var property in element.EnumerateObject())
-            {
-                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase) &&
-                    property.Value.ValueKind == JsonValueKind.Array)
-                {
-                    values = property.Value.EnumerateArray()
-                        .Select(item => item.ValueKind == JsonValueKind.String ? item.GetString() : null)
-                        .Where(value => !string.IsNullOrWhiteSpace(value))
-                        .Select(value => value!.Trim())
-                        .ToList();
-                    return values.Count > 0;
-                }
-
-                if (TryFindStringArray(property.Value, propertyName, out values))
-                    return true;
-            }
-        }
-        else if (element.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var item in element.EnumerateArray())
-            {
-                if (TryFindStringArray(item, propertyName, out values))
-                    return true;
-            }
-        }
-
-        values = new List<string>();
-        return false;
-    }
-
-    private static string? FindString(JsonElement element, string propertyName)
-    {
-        if (element.ValueKind == JsonValueKind.Object)
-        {
-            foreach (var property in element.EnumerateObject())
-            {
-                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase) &&
-                    property.Value.ValueKind == JsonValueKind.String)
-                    return property.Value.GetString();
-
-                var nested = FindString(property.Value, propertyName);
-                if (!string.IsNullOrWhiteSpace(nested))
-                    return nested;
-            }
-        }
-        else if (element.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var item in element.EnumerateArray())
-            {
-                var nested = FindString(item, propertyName);
-                if (!string.IsNullOrWhiteSpace(nested))
-                    return nested;
-            }
-        }
-
-        return null;
     }
 
     private void BrowseOutput(object sender, RoutedEventArgs e)
