@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "40b70ae5441d9f46cd371db0daeba4ac7d2ff60b",
+  "generated_from_commit": "71dd2bc6bc0d08e70a7bedbbcd83b3d73271a5df",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2205,10 +2205,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 204794,
-      "lines": 4348,
-      "sha256": "89951fa5c1cc6bd66a832e7331e8ca3e3e3ecf15856f1737830ab10fa56aff1b",
-      "git_blob": "56c57597a4440042644293b1177b3fc2725297af",
+      "bytes": 206889,
+      "lines": 4395,
+      "sha256": "3c890dcdec2ff994fbff9abdd9ea561749f09e78f43cc031974238f6609ffcaf",
+      "git_blob": "51a43b98f344689c3ea905e6432e6c4f01b20693",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -3877,8 +3877,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 649056,
       "lines": 15177,
-      "sha256": "46a22ebb74cff02be52f82b7623c528a4de21dc542147a75ca0bbc492a9ffe1b",
-      "git_blob": "9ef6f4ee4c57bac5f45c3dbb415c522fd98788f3",
+      "sha256": "610ffbbe678011f16aca5c2693c3be960c09eaec02a75d5b34603e2083d3b393",
+      "git_blob": "7c41410ea5f3340f558111b84732c2da1db7c150",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3897,8 +3897,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 224843,
       "lines": 881,
-      "sha256": "da51495b46b0f10243808633ce42f7f9e17a846b82d3896ee1e2cb7a4892ff40",
-      "git_blob": "660c3ff069145284b0a8b434038c467ef739457e",
+      "sha256": "6e3018f5e400d966e2b4f522b932a1e91b9da32e2aff15b3f69105074a34e418",
+      "git_blob": "416b8ef267cdf3237611f0ff61fdcb6c08efbba9",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -6235,10 +6235,10 @@
     },
     {
       "path": "src/Infra/SalesPricing.cs",
-      "bytes": 46241,
-      "lines": 952,
-      "sha256": "fae96f3ea5f07b600b763031842c8901816083f4032383c5c72d03e32a2c2a92",
-      "git_blob": "35e179896d74c494a445b77ceddbafb737a5c5fe",
+      "bytes": 51147,
+      "lines": 1051,
+      "sha256": "fccccd65efe1c2c73f40ec2f23074dd6717926ca924cc680c67803f7e838ec66",
+      "git_blob": "53ce78411225565d2285b7ae893d4de5730f317f",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Database providers and infrastructure adapters",
       "description": "Contract-price hook (W7a step a). Since W7c the contracts module supplies (ContractRepository.cs), which reads the agreed contract lines; remains for callers that explicitly opt out. The resolver's order does not change."
@@ -6855,10 +6855,10 @@
     },
     {
       "path": "tests/Kern.Tests/SalPsT.cs",
-      "bytes": 86614,
-      "lines": 1603,
-      "sha256": "c0c06124566d2023259d4359477c6fbbf82b6ea3bd12798cc237375287ae0202",
-      "git_blob": "c75686352d9c6529e903b9a9cd168b3d5cb3be5b",
+      "bytes": 88536,
+      "lines": 1640,
+      "sha256": "5924f78b8fb4e09e0b5608477aa47e4988c95041911b5c0e07017de89b900615",
+      "git_blob": "7e80bcd6da4d7e4b96e9124b62432488eeee76ea",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Posting side-effect tests (issue #7): DLV posts stock movements and balances, SAL posts the customer party ledger, QUO/SO posts have no side effects."
