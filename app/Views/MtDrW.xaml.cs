@@ -84,6 +84,9 @@ public string StatusLabel =>
         ? Loc.Get("MatCard.StatusInactive", "Inactive")
         : Loc.Get("MatCard.StatusActive", "Active");
 
+public bool MatchesSearch(string? query) =>
+    LookupSearch.MatchScore($"{Code} {Name} {NameEn}", query, Code) > 0;
+
 
 }
 
@@ -520,9 +523,7 @@ private static string FirstNonEmpty(params string?[] values)
 // ------------------------------------------------------------------
 
 private static bool Matches(MatDirListItem item, string q)
-    => (item.Code?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
-       || (item.Name?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
-       || (item.NameEn?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false);
+    => item.MatchesSearch(q);
 
 private void ApplyFilter(bool loadSelection = true)
 {
