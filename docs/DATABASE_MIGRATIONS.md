@@ -2,6 +2,10 @@
 
 ShouTech supports SQLite and PostgreSQL. A company selects exactly one provider; migrations for the other provider are never executed against that company database.
 
+## Development schema reset: language-neutral names
+
+The repository-wide name normalization is an intentional development-stage schema reset. The historical migration bundle segments and their checksums are regenerated so fresh SQLite and PostgreSQL databases use the neutral `name` identifier instead of the Arabic-specific `name_ar` identifier. Existing demo databases created before this reset are not compatible with the regenerated migration checksums and must be recreated from the current bundles. This exception is limited to the current demo-data phase; subsequent schema changes remain append-only and must use new migrations.
+
 ## Canonical layout
 
 - SQLite bundles: `dba/mig/sqlite/`
