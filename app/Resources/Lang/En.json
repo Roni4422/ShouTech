@@ -48,6 +48,7 @@
   },
   "Application": {
     "Error": "Error",
+    "StartupFailed": "The application could not start: {0}",
     "Info": "Information",
     "Loading": "Loading...",
     "Ready": "Ready",
