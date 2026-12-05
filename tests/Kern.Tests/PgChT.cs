@@ -24,8 +24,8 @@ public class PgChoiceTests
     [InlineData("text", "integer", true)]
     [InlineData("text", "json", true)]
     [InlineData("real", "numeric", true)]
-    [InlineData("text", "integer", false)]
-    [InlineData("text", "json", false)]
+    [InlineData("text", "boolean", false)]
+    [InlineData("blob", "json", false)]
     [InlineData("uuid", "text", false)]
     public void DatabaseConversion_TypeFamilyCompatibilityIsExplicit(
         string source, string target, bool expected)
