@@ -10,6 +10,7 @@
     "Loading": "Chargement...",
     "Ready": "Prêt",
     "Error": "Erreur",
+    "StartupFailed": "L’application n’a pas pu démarrer : {0}",
     "Success": "Succès",
     "Warning": "Avertissement",
     "Info": "Information"
