@@ -1071,12 +1071,15 @@ internal static class MatRepo
             {
                 using var parentCheck = connection.CreateCommand();
                 parentCheck.Transaction = transaction;
-                parentCheck.CommandText = """
+                var activeGroupPredicate = DatabaseRuntime.IsPostgreSql()
+                    ? "is_deleted = FALSE"
+                    : "COALESCE(is_deleted, 0)=0";
+                parentCheck.CommandText = $"""
                     SELECT COUNT(1)
                     FROM material_groups
                     WHERE company_id=$company
                       AND group_code=$groupCode
-                      AND COALESCE(is_deleted, 0)=0;
+                      AND {activeGroupPredicate};
                     """;
                 Add(parentCheck, "$company", company);
                 Add(parentCheck, "$groupCode", prefix);
