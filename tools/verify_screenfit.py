@@ -39,6 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VIEWS = ROOT / "app" / "Views"
+VISU = ROOT / "app" / "Themes" / "VisuId.xaml"
 CAP_W, CAP_H = 684, 384
 
 SEQ_RE = re.compile(
@@ -136,6 +137,51 @@ def main():
 
     failures = []
     current, nomins = inventory(read)
+
+    # Startup windows use centrally defined dimensions. Keep their
+    # initial geometry inside the same work-area envelope and ensure
+    # startup inputs cannot drift away from the 22px field standard.
+    theme = read(VISU)
+    def metric(key):
+        match = re.search(
+            rf'<System:Double x:Key="{re.escape(key)}">([0-9.]+)</System:Double>',
+            theme)
+        return float(match.group(1)) if match else None
+
+    startup_dimensions = {
+        "StartupCompanyWindowWidth": CAP_W,
+        "StartupCompanyWindowHeight": CAP_H,
+        "StartupLoginWindowWidth": CAP_W,
+        "StartupLoginWindowHeight": CAP_H,
+        "StartupLanguageWindowWidth": CAP_W,
+        "StartupLanguageWindowHeight": CAP_H,
+        "StartupSplashWindowWidth": CAP_W,
+        "StartupSplashWindowHeight": CAP_H,
+    }
+    for key, limit in startup_dimensions.items():
+        value = metric(key)
+        if value is None:
+            failures.append(f"missing startup geometry token: {key}")
+        elif value > limit:
+            failures.append(f"{key}={value:g} exceeds screen-fit cap {limit}")
+
+    field_height = metric("FieldHeight")
+    startup_field_height = metric("StartupFieldHeight")
+    if field_height is None or startup_field_height != field_height:
+        failures.append(
+            f"startup field height {startup_field_height} must equal FieldHeight {field_height}")
+
+    startup_refs = {
+        "ComWin.xaml": ("StartupCompanyWindowWidth", "StartupCompanyWindowHeight"),
+        "LogWin.xaml": ("StartupLoginWindowWidth", "StartupLoginWindowHeight"),
+        "Lang.xaml": ("StartupLanguageWindowWidth", "StartupLanguageWindowHeight"),
+        "SplWin.xaml": ("StartupSplashWindowWidth", "StartupSplashWindowHeight"),
+    }
+    for filename, keys in startup_refs.items():
+        text = read(VIEWS / filename)
+        for key in keys:
+            if key not in text:
+                failures.append(f"{filename} does not consume {key}")
 
     before = {}
     if base:
