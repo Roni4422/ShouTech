@@ -946,8 +946,18 @@ internal static class MatRepo
     // Save allocates under the write transaction and may advance it if another
     // user saves the same preview first.
     public static string PreviewCode(string? groupPrefix = null)
+        => PreviewCodeCore(groupPrefix ?? string.Empty, null);
+
+    public static string PreviewCodeForCategory(string categoryCode)
     {
-        var prefix = groupPrefix ?? string.Empty;
+        var prefix = categoryCode?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(prefix))
+            return PreviewCode();
+        return PreviewCodeCore(prefix, prefix);
+    }
+
+    private static string PreviewCodeCore(string prefix, string? categoryCode)
+    {
         var cs = DatabaseRuntime.GetConnectionString();
         if (string.IsNullOrWhiteSpace(cs)) throw new InvalidOperationException("No connection to the current company database.");
         EnsureSchema();
@@ -956,7 +966,7 @@ internal static class MatRepo
         using var transaction = connection is SqliteConnection sqliteConnection
             ? sqliteConnection.BeginTransaction(deferred: false)
             : connection.BeginTransaction();
-        var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix);
+        var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix, categoryCode);
         var current = SequenceAllocator.PeekMax(connection, transaction, company, $"MAT:{prefix}");
         transaction.Commit();
         var next = checked(Math.Max(seed, current) + 1);
@@ -997,15 +1007,19 @@ internal static class MatRepo
     }
 
     private static (long Seed, int Width) ReadCodeSeed(
-        DbConnection connection, DbTransaction transaction, string company, string prefix)
+        DbConnection connection, DbTransaction transaction, string company, string prefix,
+        string? categoryCode = null)
     {
         long seed = 0;
         var width = 4;
         using var scan = connection.CreateCommand();
         scan.Transaction = transaction;
-        scan.CommandText = "SELECT code FROM materials WHERE company_id=$company AND code LIKE $p";
+        scan.CommandText = categoryCode is null
+            ? "SELECT code FROM materials WHERE company_id=$company AND code LIKE $p"
+            : "SELECT code FROM materials WHERE company_id=$company AND category=$category AND code LIKE $p";
         Add(scan, "$company", company);
         Add(scan, "$p", prefix + "%");
+        if (categoryCode is not null) Add(scan, "$category", categoryCode);
         using var reader = scan.ExecuteReader();
         while (reader.Read())
         {
@@ -1024,9 +1038,10 @@ internal static class MatRepo
     }
 
     private static string AllocateCode(
-        DbConnection connection, DbTransaction transaction, string company, string prefix)
+        DbConnection connection, DbTransaction transaction, string company, string prefix,
+        string? categoryCode = null)
     {
-        var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix);
+        var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix, categoryCode);
         var allocated = SequenceAllocator.Allocate(
             connection, transaction, DatabaseRuntime.IsPostgreSql(), company, $"MAT:{prefix}", 0, seed);
         return prefix + allocated.ToString("D" + width.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
@@ -1065,12 +1080,15 @@ internal static class MatRepo
             // transaction when it still matches the next generated value;
             // cancellation therefore never consumes a material number.
             var company = AppState.CurrentCompanyCode ?? string.Empty;
-            var (seed, width) = ReadCodeSeed(connection, transaction, company, string.Empty);
+            var categoryCode = value.Category?.Trim();
+            var prefix = categoryCode ?? string.Empty;
+            var scopedCategory = string.IsNullOrWhiteSpace(categoryCode) ? null : categoryCode;
+            var (seed, width) = ReadCodeSeed(connection, transaction, company, prefix, scopedCategory);
             var nextPreview = checked(Math.Max(seed,
-                SequenceAllocator.PeekMax(connection, transaction, company, "MAT:")) + 1);
-            var expectedPreview = nextPreview.ToString("D" + width.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+                SequenceAllocator.PeekMax(connection, transaction, company, $"MAT:{prefix}")) + 1);
+            var expectedPreview = prefix + nextPreview.ToString("D" + width.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
             if (string.Equals(value.Code, expectedPreview, StringComparison.Ordinal))
-                value.Code = AllocateCode(connection, transaction, company, string.Empty);
+                value.Code = AllocateCode(connection, transaction, company, prefix, scopedCategory);
             if (CodeExistsOn(connection, transaction, value.Code, null)) throw new InvalidOperationException("Material code already exists: " + value.Code);
             using var command = connection.CreateCommand();
             command.Transaction = transaction;
