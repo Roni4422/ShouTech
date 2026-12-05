@@ -36,6 +36,15 @@ jobs:
       - name: Audit ribbon routes and destination classes
         run: python tools/ribbon_census.py
 
+      - name: Audit Arabic RTL and language direction
+        run: python tools/rtl_audit.py
+
+      - name: Audit shared visual identity and startup metrics
+        run: python tools/audit_new_look.py
+
+      - name: Verify window screen-fit constraints
+        run: python tools/verify_screenfit.py
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
