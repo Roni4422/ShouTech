@@ -67,13 +67,34 @@ public partial class MainWindow : Window
         using var document = JsonDocument.Parse(
             File.ReadAllText(path),
             new JsonDocumentOptions { MaxDepth = 32 });
-        if (!TryFindStringArray(document.RootElement, "RequestedModules", out var modules) || modules.Count == 0)
-            throw new InvalidOperationException("The request does not contain a module selection.");
+        JsonDocument? payloadDocument = null;
+        try
+        {
+            var payload = document.RootElement;
+            if (payload.TryGetProperty("payload", out var payloadElement) &&
+                payloadElement.ValueKind == JsonValueKind.String)
+            {
+                var payloadJson = payloadElement.GetString();
+                if (string.IsNullOrWhiteSpace(payloadJson))
+                    throw new InvalidOperationException("The activation request payload is empty.");
+                payloadDocument = JsonDocument.Parse(
+                    payloadJson,
+                    new JsonDocumentOptions { MaxDepth = 32 });
+                payload = payloadDocument.RootElement;
+            }
 
-        var company = FindString(document.RootElement, "CompanyName");
-        if (string.IsNullOrWhiteSpace(company))
-            company = FindString(document.RootElement, "CompanyCode");
-        return (modules, company);
+            if (!TryFindStringArray(payload, "RequestedModules", out var modules) || modules.Count == 0)
+                throw new InvalidOperationException("The request does not contain a module selection.");
+
+            var company = FindString(payload, "CompanyName");
+            if (string.IsNullOrWhiteSpace(company))
+                company = FindString(payload, "CompanyCode");
+            return (modules, company);
+        }
+        finally
+        {
+            payloadDocument?.Dispose();
+        }
     }
 
     private static bool TryFindStringArray(JsonElement element, string propertyName, out List<string> values)
