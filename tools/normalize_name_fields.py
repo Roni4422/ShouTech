@@ -19,8 +19,8 @@ OLD_CAMEL = "name" + "Ar"
 OLD_UPPER = "NAME" + "_" + "AR"
 
 SNAKE_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_SNAKE) + r"(?![A-Za-z0-9_])")
-PASCAL_RE = re.compile(re.escape(OLD_PASCAL) + r"\\b")
-CAMEL_RE = re.compile(re.escape(OLD_CAMEL) + r"\\b")
+PASCAL_RE = re.compile(re.escape(OLD_PASCAL) + r"\b")
+CAMEL_RE = re.compile(re.escape(OLD_CAMEL) + r"\b")
 UPPER_RE = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(OLD_UPPER) + r"(?![A-Za-z0-9_])")
 
 BUNDLE_DIRS = {
@@ -49,9 +49,9 @@ def rewrite_bundle(path: Path) -> bool:
     changed = False
     for index, match in enumerate(matches):
         start = match.end()
-        if raw.startswith(b"\\r\\n", start):
+        if raw.startswith(b"\r\n", start):
             start += 2
-        elif raw.startswith(b"\\n", start):
+        elif raw.startswith(b"\n", start):
             start += 1
         end = matches[index + 1].start() if index + 1 < len(matches) else len(raw)
         segment = raw[start:end]
@@ -74,17 +74,17 @@ def tracked_files() -> list[Path]:
     )
     return [
         ROOT / item.decode("utf-8")
-        for item in result.stdout.split(b"\\0")
+        for item in result.stdout.split(b"\0")
         if item
     ]
 
 
 def rewrite_text_file(path: Path) -> bool:
     raw = path.read_bytes()
-    if b"\\0" in raw:
+    if b"\0" in raw:
         return False
 
-    bom = raw.startswith(b"\\xef\\xbb\\xbf")
+    bom = raw.startswith(b"\xef\xbb\xbf")
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -94,7 +94,7 @@ def rewrite_text_file(path: Path) -> bool:
     if updated == text:
         return False
 
-    path.write_bytes((b"\\xef\\xbb\\xbf" if bom else b"") + updated.encode("utf-8"))
+    path.write_bytes((b"\xef\xbb\xbf" if bom else b"") + updated.encode("utf-8"))
     return True
 
 
@@ -102,7 +102,7 @@ def audit_no_legacy_identifiers(paths: list[Path]) -> None:
     failures: list[str] = []
     for path in paths:
         raw = path.read_bytes()
-        if b"\\0" in raw:
+        if b"\0" in raw:
             continue
         try:
             text = raw.decode("utf-8-sig")
