@@ -43,6 +43,7 @@ jobs:
         dotnet restore ShouTech.ERP.csproj
         dotnet build ShouTech.ERP.csproj --configuration Release --no-restore
         dotnet build tools/StDbConv/StDbConv.csproj --configuration Release
+        dotnet build tools/SqlMig/SqlMigrator.csproj --configuration Release
 
     - name: Apply PostgreSQL migrations
       if: matrix.db-provider == 'postgresql'
