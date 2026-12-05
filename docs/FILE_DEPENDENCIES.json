@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "064f020875767e42845f2ae4c5838aa96a51d53d",
+  "generated_from_commit": "ab49a315f573907fac4ee68ac21d183740628f50",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -45,10 +45,10 @@
     },
     {
       "path": ".github/workflows/windows-ci.yml",
-      "bytes": 5141,
-      "lines": 122,
-      "sha256": "e4e4ea998fe9ea91076a5f3402ea2783b1f2823900c7c811a50d4d5f0dd65b16",
-      "git_blob": "5b99cc3aefcd1dfbd2effd016c442d2d653a0cab",
+      "bytes": 5450,
+      "lines": 131,
+      "sha256": "242a5b0c0340c0aa805ee2012287ad0002b29b3ad2bd8adb4ed86d2eb1c62324",
+      "git_blob": "2bd5288cc94d7b3b36b0829a8550e2fbdfdd1e4c",
       "role": "Automation workflow or YAML configuration",
       "area": "CI workflows and repository automation",
       "description": "Automation workflow or YAML configuration"
@@ -85,10 +85,10 @@
     },
     {
       "path": "App.xaml.cs",
-      "bytes": 56793,
+      "bytes": 56904,
       "lines": 1380,
-      "sha256": "0c1ba7ba899dfb741b2ebd0868fffc45c621da13dee9fc1d9002607a6932443a",
-      "git_blob": "bfd2a34b63d6e2eadc269c5d1f443fb554cffb4c",
+      "sha256": "a6e417ec45284ae6cb7c99e11ed7a481958d4c6e4c8d2b8fbe7e5a13d285e1f1",
+      "git_blob": "abc9294918496b755980686ea5b1d03f04394a47",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Repository root and build metadata",
       "description": "Applies the canonical provider-specific migration chain to the active database. The same in-process migration engine is used by company creation. The administrative CLI runner remains separate and uses the same migration files and history/c"
@@ -985,10 +985,10 @@
     },
     {
       "path": "app/SvcApp/Localization.cs",
-      "bytes": 36489,
-      "lines": 968,
-      "sha256": "3356574819b1af3277f232b09ba18eca087c6e880923ba0127e6704ebc9b9108",
-      "git_blob": "b398a763505fd985254cd25144fa6b4f7126deb2",
+      "bytes": 37052,
+      "lines": 981,
+      "sha256": "7ef0983a6744094fd5b8a1a1cbc1a79f31d8d12548c7fd82c84b4426ee93c2ad",
+      "git_blob": "e18172557d2744fd61505257620126e441aad1bc",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Resolves the one active language used by localization, window direction, and alignment. Live catalog state wins; the application command and persisted preference are bootstrap fallbacks only."
@@ -1145,10 +1145,10 @@
     },
     {
       "path": "app/SvcApp/RibbonNav.cs",
-      "bytes": 23685,
-      "lines": 370,
-      "sha256": "0bd42af4f6a99f7db0937c3ce12638707722abc1091b974fdc36b19ef2c2ae39",
-      "git_blob": "74a20ba1294f9d64143ff88dcb3ecd29005e700a",
+      "bytes": 23719,
+      "lines": 371,
+      "sha256": "166bcbf38aa2c6e69560466806af9587800e2a85cfab853e4ea8663963ed4481",
+      "git_blob": "954417cf9ad735dbc3a48082578ea70d783538eb",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Second-chance ribbon router (ribbon completion pass). MWin consults this after its named-button cases and before RptNav / the module fallback: every key listed here opens a real, data-backed window, so no ribbon button can fall through to t"
@@ -1407,18 +1407,18 @@
       "path": "app/Themes/VisuId.xaml",
       "bytes": 248921,
       "lines": 5023,
-      "sha256": "d97f7e70c61a47320457921de837b8f0102f0b682e6ea4c109a94072cd14075f",
-      "git_blob": "7bbe93bb241dc9a6f564ce24cc93034e8571883f",
+      "sha256": "1074905103ee08e387777e140337b9efbaf65988ceb1a295d063c785b07d152d",
+      "git_blob": "1de0e7cc4b49daff61e3ed4f2671f64b0b255970",
       "role": "WPF UI or resource markup",
       "area": "Shared WPF styles, templates and visual themes",
       "description": "WPF UI or resource markup"
     },
     {
       "path": "app/UsrPref.cs",
-      "bytes": 26690,
-      "lines": 802,
-      "sha256": "8f1101be27b3bf0cb19dcaf3c1d7c0f277b2ebaedfc8446f728648f61fe0abb0",
-      "git_blob": "3c988234d32396478331064e6c3309f434b87c23",
+      "bytes": 26969,
+      "lines": 807,
+      "sha256": "1eb85cf21673ef465a8a9399059da1df1fde38d654a0939c0464322518fcd786",
+      "git_blob": "52bbc5ba6470cc012fae987d2457ef35f029edd2",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Safe user preference identifying only the company and its selected database engine."
@@ -2175,23 +2175,23 @@
     },
     {
       "path": "app/Views/Lang.xaml",
-      "bytes": 12097,
-      "lines": 229,
-      "sha256": "637a1f3db64ba1653f0437d8c71debe000fab601eb4912a5132380969b2c6c33",
-      "git_blob": "2f724c3e63f7266d63524a2b99266342a842dd2d",
+      "bytes": 11940,
+      "lines": 226,
+      "sha256": "887975717834de50c13400f6eeb266ab6471c9f9a1279512cdffb5f966a01332",
+      "git_blob": "b7ab3929d81c9ef7f2dc8205525d602886874271",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.Lang"
     },
     {
       "path": "app/Views/Lang.xaml.cs",
-      "bytes": 5360,
-      "lines": 154,
-      "sha256": "dbfb21d280216763f6021063ca667c8b7ee5a05be272cfccc87ff75694b41786",
-      "git_blob": "3cebb9447d8a310b4bc223a179cca9e4b06a5941",
+      "bytes": 5986,
+      "lines": 163,
+      "sha256": "eb7800cf847b7d940d6b62dbbd712506c2c5d5bbb56c09c869ec63bde03c5875",
+      "git_blob": "2db6d9bacd5ad3b29adf6c9e92a7fe68efcb4ab5",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
-      "description": "First-run language picker. English default. Selecting Arabic previews full-window RTL; other languages use LTR."
+      "description": "First-run language picker. The configured application default is preselected. Selecting Arabic previews full-window RTL; other languages use LTR."
     },
     {
       "path": "app/Views/LangVM.cs",
@@ -3815,10 +3815,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 639697,
+      "bytes": 639725,
       "lines": 14965,
-      "sha256": "7bd7d7d0404b8d4a92f8cf2a4a9d2cdd68bebe559b272a87e2eeb3cc78f9b125",
-      "git_blob": "2b0370f1c2f7cc2c4fe0db1cdc2d638f53dc1552",
+      "sha256": "bba95d09be8a4847111019fb0ce542f3010b779b9b803848cf7a24b81f39caa1",
+      "git_blob": "1cc2edc4f2e3dff2e1261abf658080d0526d52c4",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,28 +3827,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "d6fbbc7c8befaa60d0861a50155b5e74fac27c9988b8aa41b460798d28e47350",
-      "git_blob": "9e4f62922aa3b0c01fbd5738cf07cdea1b4d24a4",
+      "sha256": "53c066228c837105ccc16a79e5207fbc42ad0b2e43aeeb4cb653dc8754ec79a4",
+      "git_blob": "d7817c67755e5d71634379e40be37d97f30ec65b",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 221932,
+      "bytes": 221960,
       "lines": 870,
-      "sha256": "e701fc6821748fc212212a07f1a9ddb1b756547af10fa294ffd8465c5d6f3664",
-      "git_blob": "433856326a7b4a11e56c9da2bca48983cfc92ff6",
+      "sha256": "5ce302fbc626294e912dc1b52462249f84348d9af536540482b8bf5a266ae959",
+      "git_blob": "333485f29b2381a55686fd90305143349c54025c",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 364650,
-      "lines": 11884,
-      "sha256": "da9017450302921177640b04bbdb3fa80894cfd25521629d418557c2e3b71d01",
-      "git_blob": "cbe09562daf940cf967a6e0c6d704444173ecb54",
+      "bytes": 364992,
+      "lines": 11894,
+      "sha256": "e9117b451aa7823fe13be6a7a6a8ef0e98cff787eb0074d43c027f95193373d0",
+      "git_blob": "989abb6d790189e246d61bee8740461aea985ccd",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -4025,10 +4025,10 @@
     },
     {
       "path": "docs/MSBench.md",
-      "bytes": 15375,
+      "bytes": 15670,
       "lines": 131,
-      "sha256": "55607be25c20d5b1a9acae08d48e1c26947dde0f1e168aaa525e3576a621e978",
-      "git_blob": "d06dbb0ef0346d48ffcd0dee5103c639fda3007f",
+      "sha256": "7d333a237d73f6dbd2a6c61d30a1382648ecfebd16fb4c1eebc16be7966cc6ab",
+      "git_blob": "68a349b278c5872c212f7423f24e40657e7eac74",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Microsoft Product Engineering Benchmark"
@@ -4315,10 +4315,10 @@
     },
     {
       "path": "docs/RTL_MIRROR_AUDIT.md",
-      "bytes": 35470,
-      "lines": 541,
-      "sha256": "09be17e7e69bcbc00897b8e3154e454a02fa81a57c22fb1890e2684e227977b0",
-      "git_blob": "5cfd75a7dc9a5e3fcf6cd0c1135d1030d2d04332",
+      "bytes": 35867,
+      "lines": 542,
+      "sha256": "1910144cdc15bc0ed21fb53c8c96feeb8895581a04d2ec3cfdee55e23d169c6b",
+      "git_blob": "0bdafe0e99e4c1bea5b22eb01413a410cdab2e14",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: RTL whole-window mirroring audit (owner directive 2026-11-24 14:55)"
@@ -6835,10 +6835,10 @@
     },
     {
       "path": "tests/Kern.Tests/UsrPfT.cs",
-      "bytes": 5314,
-      "lines": 149,
-      "sha256": "46bb8b74b889e85b081c65e09b8345de2898e2b724884b53e09d744a0b44957d",
-      "git_blob": "7f45722ff286137e5313edef7b05feb2a0a36b21",
+      "bytes": 6147,
+      "lines": 170,
+      "sha256": "dec65685f6165e13308c2eb8b007755d2c7e31e2011bafb86cccaeff053be92f",
+      "git_blob": "a775d27f402fb426770ef77cfb980fc26d10e063",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares UsrPrefTests"
@@ -6865,10 +6865,10 @@
     },
     {
       "path": "tools/audit_new_look.py",
-      "bytes": 11937,
-      "lines": 278,
-      "sha256": "69913c6afa3d79537a2d05495e29c0be5ddf241d67c3a7775e386e2e1d543865",
-      "git_blob": "3202040635ad40dfccadf80367345d6aae834413",
+      "bytes": 12901,
+      "lines": 287,
+      "sha256": "08de72c7f542e7ab59a836ac6de8cdb4de5f23412e5ee5f53d0909d25803fdbf",
+      "git_blob": "411299525abe2c82a47abc7f78e669a7c0586e43",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
@@ -7575,10 +7575,10 @@
     },
     {
       "path": "tools/verify_screenfit.py",
-      "bytes": 8732,
-      "lines": 218,
-      "sha256": "3722da49b4bc2f2cc2f7e50a41f332ed583299b4234efcab4982cb3f3c85249e",
-      "git_blob": "856ac0f801bb62b9cdaf7f0178673a44bd3acb00",
+      "bytes": 10788,
+      "lines": 264,
+      "sha256": "ca10cf1ef9bd91741215f0e78c3a0a1c80d2046b27a4e8c07f47bc8052270d20",
+      "git_blob": "0f4cf2786f66da25ca5b7dbd43b6731a09465056",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
@@ -7633,9 +7633,12 @@
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "tests/Kern.Tests/Kern.Tests.csproj",
+      "tools/audit_new_look.py",
       "tools/gen_index.py",
       "tools/ribbon_census.py",
-      "tools/StDevId/StDevId.csproj"
+      "tools/rtl_audit.py",
+      "tools/StDevId/StDevId.csproj",
+      "tools/verify_screenfit.py"
     ],
     "App.xaml.cs": [
       "docs/REDUCE_PLAN.md",
@@ -14860,6 +14863,7 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
     "tools/audit_new_look.py": [
+      ".github/workflows/windows-ci.yml",
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/NEW_LOOK_STUDY.md",
@@ -14941,6 +14945,7 @@
       "docs/RIBBON_WINDOW_CHECK.md"
     ],
     "tools/rtl_audit.py": [
+      ".github/workflows/windows-ci.yml",
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/RIBBON_WINDOW_CHECK.md",
@@ -14954,6 +14959,7 @@
       "docs/WinFieldAudit.md"
     ],
     "tools/verify_screenfit.py": [
+      ".github/workflows/windows-ci.yml",
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FIX_PHASE_STEP1.md",

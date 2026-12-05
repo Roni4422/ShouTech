@@ -1,17 +1,18 @@
 {
   "schema_version": 3,
-  "generated_from_commit": "064f020875767e42845f2ae4c5838aa96a51d53d",
+  "generated_from_commit": "ab49a315f573907fac4ee68ac21d183740628f50",
   "analyzer": "Roslyn C# semantic symbol binding, WPF XAML class/resource/source references, and local C/C\u002B\u002B include resolution",
   "scope": {
     "csharp_files": 457,
     "xaml_files": 30,
     "native_files": 25,
-    "resolved_symbol_nodes": 541594,
+    "resolved_symbol_nodes": 541668,
     "csharp_files_included": "All tracked C# source files across the repository, including app/, src/, tests/, tools/, svc/, dev/ and root entry points. Historical archive snapshots and generated build output are excluded.",
     "limitation": "Best-effort cross-project Roslyn binding plus local C/C\u002B\u002B include resolution. Unresolved external/package/WPF symbols, project-specific build constants, conditional includes and compiler include paths may prevent some bindings. Reflection, runtime DI registration, generated code, dynamic resource keys and runtime-composed paths may be absent."
   },
   "csharp_symbol_dependencies": {
     "App.xaml.cs": [
+      "app/AppConfig.cs",
       "app/LocRes/Loc.cs",
       "app/SvcApp/AppHost.cs",
       "app/SvcApp/Company.cs",
@@ -4783,6 +4784,7 @@
       "app/VwMdl/PrmWinVM.cs"
     ],
     "app/AppConfig.cs": [
+      "App.xaml.cs",
       "app/SvcApp/Activation.cs",
       "app/SvcApp/AppHost.cs",
       "app/SvcApp/Auth.cs",
@@ -9375,7 +9377,7 @@
   },
   "xaml_metrics": {
     "xaml_class_links": 27,
-    "resource_key_links": 1249,
+    "resource_key_links": 1247,
     "source_path_links": 0
   },
   "native_metrics": {
