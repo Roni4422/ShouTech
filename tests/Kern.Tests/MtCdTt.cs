@@ -407,6 +407,17 @@ namespace Kern.Tests
                     .GetMethod("EnsureSchema", BindingFlags.Public | BindingFlags.Static)!
                     .Invoke(null, null);
 
+                foreach (var categoryCode in new[] { "CAT-9", "01", "02", "1", "10" })
+                {
+                    MatRepo.SaveGroup(new MatRepo.MatGroupRec
+                    {
+                        Code = categoryCode,
+                        Name = categoryCode,
+                        NameEn = categoryCode,
+                        Status = "Active"
+                    }, isNew: true);
+                }
+
                 return new RoundTripContext(databasePath, settingsField, oldSettings, oldCompany);
             }
             catch
