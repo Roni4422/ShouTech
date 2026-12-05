@@ -263,7 +263,7 @@ def central_style_failures():
             failures.append(f"MWin shell contract missing: {label}")
     if 'QuickAccessRow.Height = pref.ShowToolBar ? GridLength.Auto : new GridLength(0);' not in mwin_cs:
         failures.append("MWin does not remove quick-access row height when hidden")
-    if 'public bool ShowToolBar { get; set; } = false;' not in user_pref:
+    if 'public bool ShowToolBar { get; set; }' not in user_pref or 'public bool ShowToolBar { get; set; } = true;' in user_pref:
         failures.append("ShowToolBar is not opt-in by default")
     if 'FlowDirection="LeftToRight"' not in visu or 'x:Name="PART_TitleBarChrome"' not in visu:
         failures.append("secondary window caption chrome is not fixed LTR")
