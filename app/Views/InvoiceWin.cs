@@ -3371,30 +3371,54 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                 FillLineFromMatch(line, match);
             if (scanQty is decimal weighedQty)
                 line.QtyText = weighedQty.ToString("0.####", CultureInfo.InvariantCulture);
+            RefreshResolvedMaterialLine(line, moveToQuantity: false);
             return;
         }
 
-        // Use the shared SerWin lookup, pre-filtered by the typed fragment
-        // or scanned code. Selection remains scoped to the current company.
+        // Commit the edited cell before opening a modal search window.
+        // The picker must return a material record, which is then applied
+        // directly to the same line object captured from the invoice row.
         var picked = SerWin.PickMaterial(this, scanQty is not null ? scanCode : text);
         if (picked is not null)
         {
-            var selected = TaxSvc.MatchMaterial(picked.Code, _doc.TaxProgramCode, _doc.DocDate);
-            if (selected is not null)
-                FillLineFromMatch(line, selected);
-            else
-            {
-                line.MaterialId = picked.Id;
-                line.MaterialCode = picked.Code;
-                line.Description = picked.Name;
-                line.LastMaterialText = picked.Name;
-            }
+            ApplyPickedMaterial(line, picked);
             if (scanQty is decimal pickedQty)
                 line.QtyText = pickedQty.ToString("0.####", CultureInfo.InvariantCulture);
+            RefreshResolvedMaterialLine(line, moveToQuantity: true);
         }
         else if (line.MaterialId is not > 0)
         {
             _lblStatus.Text = Tf("Invoice.MaterialNotMatched", "Material not matched: {0}", text);
+        }
+    }
+
+    private void ApplyPickedMaterial(LineVm line, MatRepo.MatRec picked)
+    {
+        // Apply the selected directory record first. This keeps the
+        // invoice linked even when tax matching has no active tax record.
+        line.MaterialId = picked.Id;
+        line.MaterialCode = picked.Code;
+        line.Description = picked.Name;
+        line.LastMaterialText = picked.Name;
+
+        var match = TaxSvc.MatchMaterial(picked.Code, _doc.TaxProgramCode, _doc.DocDate);
+        if (match is not null)
+            FillLineFromMatch(line, match);
+    }
+
+    private void RefreshResolvedMaterialLine(LineVm line, bool moveToQuantity)
+    {
+        line.NotifyTotals();
+        _grid.Items.Refresh();
+        if (!_lines.Contains(line))
+            return;
+
+        _grid.SelectedItem = line;
+        _grid.ScrollIntoView(line);
+        if (moveToQuantity && _qtyColumn is not null)
+        {
+            _grid.CurrentCell = new DataGridCellInfo(line, _qtyColumn);
+            _grid.BeginEdit();
         }
     }
 
