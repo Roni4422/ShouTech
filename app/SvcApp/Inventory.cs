@@ -906,7 +906,7 @@ internal static class MatRepo
         command.CommandText = $"""
             SELECT material_id, code, name, short_name, search_name, alt_code, gtin, supplier_code
             FROM materials
-            WHERE company_id=$company AND is_deleted=0 AND ({predicates})
+            WHERE company_id=$company AND CAST(is_deleted AS TEXT) IN ('0', 'false') AND ({predicates})
             ORDER BY CASE
                 WHEN {SearchColumn("code")}=$exact THEN 0
                 WHEN {SearchColumn("code")} LIKE $prefix THEN 1
