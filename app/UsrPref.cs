@@ -91,7 +91,8 @@ public sealed class UsrPref
 
  public bool CompactMode { get; set; }
 
- public bool ShowToolBar { get; set; }
+ /// <summary>Quick-access strip is opt-in; hidden on first run.</summary>
+ public bool ShowToolBar { get; set; } = false;
 
  /// <summary>Whether the user has customized the quick-access command set.</summary>
  public bool QuickAccessCustomized { get; set; }
