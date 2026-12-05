@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -96,6 +97,7 @@ public sealed class OrdWin : BaseWin, IWindowMode
     private readonly TextBlock _lblStatus = new();
 
     private readonly DataGrid _grid = new();
+    private LookupSuggest<MatRepo.MatLookupRec>? _materialSuggest;
     private readonly ObservableCollection<OrderLineVm> _lines = new();
 
     private long? _docId;
@@ -395,6 +397,7 @@ public sealed class OrdWin : BaseWin, IWindowMode
         _grid.Columns.Add(TextCol(nameof(OrderLineVm.BilledText), 80, readOnly: true, numeric: true));
         _grid.Columns.Add(TextCol(nameof(OrderLineVm.ReservedText), 80, readOnly: true, numeric: true));
 
+        _grid.PreparingCellForEdit += AttachMaterialSuggestions;
         _grid.CellEditEnding += (_, e) =>
         {
             if (e.Row.Item is OrderLineVm line
@@ -410,6 +413,30 @@ public sealed class OrdWin : BaseWin, IWindowMode
 
         root.Children.Add(body);
         Content = root;
+    }
+
+    private void AttachMaterialSuggestions(object? sender, DataGridPreparingCellForEditEventArgs e)
+    {
+        if (e.Column is not DataGridBoundColumn bound
+            || bound.Binding is not Binding binding
+            || binding.Path?.Path != nameof(OrderLineVm.ItemCode)
+            || e.EditingElement is not TextBox editor
+            || e.Row.Item is not OrderLineVm line)
+            return;
+
+        _materialSuggest?.Detach();
+        _materialSuggest = new LookupSuggest<MatRepo.MatLookupRec>(
+            editor,
+            query => Task.Run<IReadOnlyList<MatRepo.MatLookupRec>>(() => MatRepo.SearchLookup(query, 8)),
+            material => $"{material.Name}  |  {material.Code}  |  {material.Gtin}",
+            selected =>
+            {
+                line.ItemCode = selected.Code;
+                if (string.IsNullOrWhiteSpace(line.Description))
+                    line.Description = selected.Name;
+                ResolveMaterial(line);
+                RefreshTotals();
+            });
     }
 
     private bool IsEditable => _status == CommercialDocumentStatus.Draft;
