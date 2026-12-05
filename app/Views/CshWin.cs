@@ -57,6 +57,8 @@ public sealed class CshWin : BaseWin, IWindowMode
     private readonly TextBox _txtParty = new();
     private readonly TextBox _txtPartyCode = new();
     private readonly ComboBox _cbPartyKind = new();
+    private LookupSuggest<Party>? _partyNameSuggest;
+    private LookupSuggest<Party>? _partyCodeSuggest;
     private readonly TextBox _txtAmount = new() { Text = "0.00" };
     private readonly TextBox _txtCur = new() { Text = UsrPref.Load().CurrencyCode };
     private readonly TextBox _txtRate = new() { Text = "1.00" };
@@ -231,6 +233,38 @@ public sealed class CshWin : BaseWin, IWindowMode
         _cbPartyKind.SelectedIndex = _kind == CshKind.Receipt ? 0 : 1;
         AddFormField(headerForm, 3, 0, "Vouchers.PartyCode", _txtPartyCode);
         AddFormField(headerForm, 3, 1, "Vouchers.PartyKind", _cbPartyKind);
+
+        async Task<IReadOnlyList<Party>> SearchVoucherPartiesAsync(string query)
+        {
+            if (PartyKind == PartyKinds.Customer && !AppHost.Permissions.Has(PermCat.Customers.View))
+                return Array.Empty<Party>();
+            if (PartyKind == PartyKinds.Supplier
+                && !AppHost.Permissions.Has(PermCat.Purchasing.OrderView)
+                && !AppHost.Permissions.Has(PermCat.Purchasing.OrderCreate))
+                return Array.Empty<Party>();
+            var service = AppHost.MasterCards;
+            return service is null
+                ? Array.Empty<Party>()
+                : await service.SearchPartiesAsync(CurrentCompanyCode, PartyKind, query);
+        }
+
+        string PartySuggestionText(Party party)
+        {
+            var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(party.NameAr) ? party.NameAr : party.NameEn;
+            return $"{name}  |  {party.Code}  |  {party.Phone}  |  {party.Mobile}  |  {party.Address}";
+        }
+
+        void ApplyVoucherParty(Party party)
+        {
+            var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(party.NameAr) ? party.NameAr : party.NameEn;
+            _txtPartyCode.Text = party.Code;
+            _txtParty.Text = name;
+        }
+
+        _partyNameSuggest = new LookupSuggest<Party>(_txtParty, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
+        _partyCodeSuggest = new LookupSuggest<Party>(_txtPartyCode, SearchVoucherPartiesAsync, PartySuggestionText, ApplyVoucherParty);
         if (_kind == CshKind.Payment)
         {
             AddFormField(headerForm, 4, 0, "Vouchers.AdvanceForPo", _chkAdvance);
