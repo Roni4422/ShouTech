@@ -72,6 +72,8 @@ public sealed class JrnWin : BaseWin
     private DataGridTextColumn _creditColumn = null!;
     private DataGridTextColumn _costCenterColumn = null!;
     private DataGridTextColumn _memoColumn = null!;
+    private LookupSuggest<AccRepo.AccRec>? _accountSuggest;
+    private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
     private readonly Button _btnColumns = new();
     private readonly ObservableCollection<JrnLineVm> _lines = new();
     private Guid? _currentJournalId;
@@ -283,6 +285,7 @@ public sealed class JrnWin : BaseWin
         ApplySavedColumnLayout();
 
         _grid.CellEditEnding += OnCellEditEnding;
+        _grid.PreparingCellForEdit += AttachAccountSuggestions;
 
         // Column chooser at the END of the grid header strip.
         var chooserStrip = new StackPanel
@@ -882,6 +885,32 @@ public sealed class JrnWin : BaseWin
     // (AccRepo.MatchAccount over postable accounts); otherwise the
     // chart of accounts opens as the search window, pre-filtered.
     // ------------------------------------------------------------------
+
+    private void AttachAccountSuggestions(object? sender, DataGridPreparingCellForEditEventArgs e)
+    {
+        if (!ReferenceEquals(e.Column, _accountCodeColumn)
+            || e.EditingElement is not TextBox editor
+            || e.Row.Item is not JrnLineVm line)
+            return;
+
+        _accountSuggest?.Dispose();
+        _accountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            editor,
+            query =>
+            {
+                _accountLookupCache ??= AccRepo.LoadAll()
+                    .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                return Task.FromResult(LookupSearch.Rank(
+                    _accountLookupCache,
+                    query,
+                    account => $"{account.Code} {account.Name} {account.NameEn}",
+                    account => account.Code,
+                    take: 8));
+            },
+            account => $"{AccountDisplayName(account)}  |  {account.Code}",
+            account => ApplyAccount(line, account.Code, account));
+    }
 
     private void OnCellEditEnding(object? sender, DataGridCellEditEndingEventArgs e)
     {
