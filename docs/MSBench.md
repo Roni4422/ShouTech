@@ -43,6 +43,13 @@ This baseline is intentionally conservative. Some repository documents are histo
 | Security policy | **Gap — high priority** | `docs/SECURITY_ENTERPRISE.md` now records the owner-approved four-character minimum. New/default settings and existing configuration files are normalized to a floor of four; existing stored credentials remain valid for sign-in and are not forcibly reset. Four characters is still below the eight-character baseline cited by the standards commitment, so this control remains a known security limitation rather than a claim of standards compliance. |
 | Quality gates | **Unverified — release gate** | Branch protection / ruleset state could not be verified with the available GitHub connection permissions. Do not assume required checks are enforced or disabled; confirm in repository settings. |
 
+## Owner-priority remediation update — 2026-12-05
+
+- **Arabic direction conflict:** a single resolver now prefers the live localization catalog, then application bootstrap state, then the saved user preference. The main-window attached language stamp no longer overrides live language for child windows. Resolver precedence has unit tests; RTL visual behavior still requires Windows runtime evidence.
+- **Field and startup consistency:** startup single-line fields now use the same 22px token as all other input fields. Startup company/login/language/splash dimensions are centralized and enlarged. This is not a DPI or visual pass until the Windows matrix is recorded.
+- **Custom modules:** customers can now select enforced add-ons in LicenseWin and create a signed activation request for a custom scope. Core ERP modules are always included; no module activates until a vendor-signed license is imported. The app does not yet contain a payment checkout, live pricing or order-management backend.
+- **Microsoft comparison remains evidence-based:** Windows 11/Fluent is the reference for window chrome, direction, DPI and accessibility; Office/Excel for grids, keyboard and clipboard; Visual Studio for diagnostics; SQL Server for transaction/recovery discipline (while ShouTech currently supports SQLite/PostgreSQL); Defender for threat controls; Teams for offline delivery; Edge for signed distribution and rollback. No numeric Microsoft-equivalence score is published without matching runtime evidence.
+
 ## CI findings from this review
 
 - At commit `3865c660`, repository index generation and SQLite/PostgreSQL parity workflows completed successfully.
