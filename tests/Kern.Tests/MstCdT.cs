@@ -439,7 +439,7 @@ public class MasterCardServiceTests
         {
             PartyId = party.Id,
             Name = "Farwaniyah Branch",
-            Address = "Block 4",
+            Address = "Branch Road",
             Phone = "666-777"
         }, User);
 
