@@ -2297,6 +2297,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         };
         var table = new DataGrid
         {
+            Name = "InvoiceUnitPickerGrid",
             AutoGenerateColumns = false,
             ItemsSource = line.UnitOptions,
             IsReadOnly = true,
@@ -2335,6 +2336,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         AddColumn(Tf("Invoice.ColUnitPrice", "Unit price"), nameof(InvoiceUnitOption.PriceText), 105);
         AddColumn(Tf("Invoice.ColTaxCode", "Tax code"), nameof(InvoiceUnitOption.TaxCode), 95);
         AddColumn(Tf("Invoice.ColTax", "Tax %"), nameof(InvoiceUnitOption.TaxRateText), 70);
+        GridLayoutBehavior.Attach(table, this, 0);
 
         void Accept()
         {
