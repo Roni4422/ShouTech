@@ -56,6 +56,8 @@ public sealed class OrdWin : BaseWin, IWindowMode
     private readonly DatePicker _dtDeliveryDate = new() { SelectedDate = DateTime.Today.AddDays(7) };
     private readonly TextBox _txtPartyCode = new();
     private readonly TextBox _txtPartyName = new();
+    private LookupSuggest<Party>? _partyCodeSuggest;
+    private LookupSuggest<Party>? _partyNameSuggest;
     private readonly TextBox _txtWhs = new() { Text = InvDoc.DefaultWarehouseName() };
     private readonly TextBox _txtNotes = new();
     // P3 (purchase kinds only): currency + rate, payment terms, incoterm.
@@ -354,6 +356,46 @@ public sealed class OrdWin : BaseWin, IWindowMode
         var headerPanel = headerForm;
 
         _txtPartyCode.LostFocus += (_, _) => ResolveParty();
+
+        async Task<IReadOnlyList<Party>> SearchOrderPartiesAsync(string query)
+        {
+            var service = AppHost.MasterCards;
+            if (service is null)
+                return Array.Empty<Party>();
+            var kind = _kind == OrdKind.Sales ? PartyKinds.Customer : PartyKinds.Supplier;
+            return await service.SearchPartiesAsync(CurrentCompanyCode, kind, query);
+        }
+
+        string OrderPartySuggestionText(Party party)
+        {
+            var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(party.NameAr) ? party.NameAr : party.NameEn;
+            return $"{name}  |  {party.Code}  |  {party.Phone}  |  {party.Mobile}  |  {party.Email}  |  {party.Address}  |  {party.TaxNo}  |  {party.CommercialRegNo}";
+        }
+
+        void WireOrderPartySuggestions()
+        {
+            _partyCodeSuggest?.Detach();
+            _partyNameSuggest?.Detach();
+            _partyCodeSuggest = new LookupSuggest<Party>(
+                _txtPartyCode, SearchOrderPartiesAsync, OrderPartySuggestionText, ApplyOrderParty);
+            _partyNameSuggest = new LookupSuggest<Party>(
+                _txtPartyName, SearchOrderPartiesAsync, OrderPartySuggestionText, ApplyOrderParty);
+        }
+
+        void ApplyOrderParty(Party party)
+        {
+            var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(party.NameAr) ? party.NameAr : party.NameEn;
+            _partyCodeSuggest?.Detach();
+            _partyNameSuggest?.Detach();
+            _txtPartyCode.Text = party.Code;
+            _txtPartyName.Text = name;
+            ResolveParty();
+            WireOrderPartySuggestions();
+        }
+
+        WireOrderPartySuggestions();
         Grid.SetRow(headerPanel, 0);
         body.Children.Add(headerPanel);
 
