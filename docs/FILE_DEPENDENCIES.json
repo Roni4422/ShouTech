@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "a5d3b5d36ba1b3325efb62458b7d52b99d1e9235",
+  "generated_from_commit": "849ac9051cbe03cc9698d63e3f392f60b894a5ab",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -915,10 +915,10 @@
     },
     {
       "path": "app/SvcApp/GridLayoutBehavior.cs",
-      "bytes": 6215,
-      "lines": 165,
-      "sha256": "1dbcd92274b525a36a124b61e172b1405bf7a6f048e8679d4fbcd9181cc48a46",
-      "git_blob": "aceab3b2ddbb87bd78429b2ff76913f8b5c1b3f5",
+      "bytes": 7315,
+      "lines": 191,
+      "sha256": "3a8eaf7dfea55a804ccba81235b0224042183eb887bc6b4b12d8c5c628c1efe7",
+      "git_blob": "f289003fd922078b8631c24a0cbbe38d2b5d1de5",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Persists every table's column order, visibility, and user-resized width in the current company/user preference bag. The owner window supplies a stable per-window grid ordinal when no explicit grid name exists."
@@ -2185,10 +2185,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 200312,
-      "lines": 4245,
-      "sha256": "7a7c2144e79512302973cb18afd80f06f297a974d5d786a278fd30ba9d84d795",
-      "git_blob": "a489cabfab7bdefa181b8717a8253fa594797209",
+      "bytes": 201678,
+      "lines": 4271,
+      "sha256": "930055a3de23fb68c2ebc342b7bdbab984cf4fea9a98fea2447a648a63c80c82",
+      "git_blob": "95fbccc4719c0cbde3dd5224d0812cee6d919c6e",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -3855,10 +3855,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 643413,
-      "lines": 15043,
-      "sha256": "1024282662fe7489fdc9b9585232dd6b8caca7b22c6b5d903b52bb3464f47962",
-      "git_blob": "8588a6b1920346603716d4684d434ad2cd842305",
+      "bytes": 644052,
+      "lines": 15053,
+      "sha256": "169ba4b2444e73fee1c5ee544f21342c370feede6f19dcf7eba761784b8cb9d1",
+      "git_blob": "3e2163ad16ac3adf11caed09009123007516c753",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3867,28 +3867,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "91f74ea97489a6b14fdccebcb1ac15f6eae9536d0b5bdae305dc8ccb166c9ab9",
-      "git_blob": "7443421e6b8801ade513a377ca8ae70d442d0f7d",
+      "sha256": "1f335adbcb42a640f84f95b4ada54376f1078a203f57055723a1a7734e727581",
+      "git_blob": "db8c9d483b2e4b41e9462ea04b2cbec416ec63fd",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 223250,
-      "lines": 874,
-      "sha256": "b26bf7316f0e20159ca0c5c0d5f95d1a9349e5af44f00054104ba340fa529940",
-      "git_blob": "305c8fc047660b54bcc03e24389501715f82bee0",
+      "bytes": 223633,
+      "lines": 875,
+      "sha256": "7670cde6d7ffa08bb2085742cd20487342204eeb648b3043d58a024af4933bbb",
+      "git_blob": "17ee0d35440b3164d7c2f6268b9a2f56b256d7ad",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 367808,
-      "lines": 11980,
-      "sha256": "78cb7b81541f4b843029e350070029af887a57b688fb6ec035838ec71807e309",
-      "git_blob": "ee75afe52c9b0b540e50bd580d83e28606731eb1",
+      "bytes": 368434,
+      "lines": 11998,
+      "sha256": "ebeca825470d08883d7576f294503d3d7434f7bf96b0434baa8e348eb633bb1b",
+      "git_blob": "15161c86fd802f11e690e9444271334e474309d5",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -8300,6 +8300,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridLayoutBehavior.cs",
       "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
@@ -9080,6 +9081,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridLayoutBehavior.cs",
       "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
@@ -9792,6 +9794,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridLayoutBehavior.cs",
       "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
@@ -11192,6 +11195,11 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
     "app/SvcApp/GridEngine.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "app/SvcApp/GridLayoutBehavior.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
