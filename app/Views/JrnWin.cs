@@ -894,7 +894,7 @@ public sealed class JrnWin : BaseWin
             || e.Row.Item is not JrnLineVm line)
             return;
 
-        _accountSuggest?.Dispose();
+        _accountSuggest?.Detach();
         _accountSuggest = new LookupSuggest<AccRepo.AccRec>(
             editor,
             query => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
