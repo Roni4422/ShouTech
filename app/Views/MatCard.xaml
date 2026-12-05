@@ -704,7 +704,8 @@
                                       Grid.Column="1"
                                       Style="{StaticResource FieldCombo}"
                                       IsEditable="True"
-                                      Margin="0,3,12,3"/>
+                                      Margin="0,3,12,3"
+                                      SelectionChanged="Group_SelectionChanged"/>
 
 
                             <!-- Type -->
