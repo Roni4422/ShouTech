@@ -22,6 +22,7 @@ using System.Windows.Media;
 using System;
 
 using ShouTech.App.Views;
+using ShouTech.App.Configuration;
 using ShouTech.Domain;
 namespace ShouTech.App.Services
 {
