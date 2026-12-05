@@ -150,6 +150,25 @@ def audit_no_legacy_identifiers(paths: list[Path]) -> None:
         raise RuntimeError("Legacy name identifiers remain in: " + ", ".join(failures))
 
 
+def audit_material_name_schema() -> None:
+    for provider in ("sqlite", "postgresql"):
+        inventory = ROOT / "dba" / "mig" / provider / "inv.sql"
+        system = ROOT / "dba" / "mig" / provider / "sys.sql"
+        inventory_text = inventory.read_text(encoding="utf-8")
+        system_text = system.read_text(encoding="utf-8")
+
+        if not re.search(r"CREATE TABLE IF NOT EXISTS materials\\s*\\([\\s\\S]*?\\bname\\s+TEXT\\s+NOT NULL", inventory_text, re.IGNORECASE):
+            raise RuntimeError(f"{provider}: materials schema must define the canonical name column")
+
+        convergence = system_text[system_text.find("140_migration_variant_convergence.sql"):]
+        if not convergence or re.search(r"ALTER TABLE materials DROP COLUMN(?: IF EXISTS)? name\\s*;", convergence, re.IGNORECASE):
+            raise RuntimeError(f"{provider}: migration convergence must never drop materials.name")
+        if re.search(r"UPDATE materials SET name\\s*=\\s*name\\b", convergence, re.IGNORECASE):
+            raise RuntimeError(f"{provider}: migration convergence contains a destructive self-copy")
+        if "UPDATE materials SET name = code" not in convergence:
+            raise RuntimeError(f"{provider}: migration convergence must backfill empty material names from code")
+
+
 def main() -> int:
     paths = tracked_files()
     changed_files: list[str] = []
@@ -183,6 +202,7 @@ def main() -> int:
     )
 
     audit_no_legacy_identifiers(tracked_files())
+    audit_material_name_schema()
 
     print(f"normalize_name_fields: changed {len(changed_files)} tracked files")
     for path in changed_files:
