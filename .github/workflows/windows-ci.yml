@@ -16,18 +16,22 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-test:
+  normalize_name_fields:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/reduce'
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref == 'refs/heads/reduce' && 'reduce' || github.sha }}
 
       - name: Normalize locale-specific name fields
-        if: github.event_name == 'push' && github.ref == 'refs/heads/reduce'
         shell: pwsh
         run: |
           python tools/normalize_name_fields.py
@@ -44,6 +48,15 @@ jobs:
             git push origin HEAD:reduce
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+
+  build-and-test:
+    needs: normalize_name_fields
+    if: always() && (needs.normalize_name_fields.result == 'success' || needs.normalize_name_fields.result == 'skipped')
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
 
       - name: Validate repository index generator
         shell: pwsh
