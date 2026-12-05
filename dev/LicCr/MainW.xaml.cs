@@ -53,6 +53,10 @@ public partial class MainWindow : Window
 
             RequestBox.Text = dialog.FileName;
             ModulesBox.Text = string.Join(",", request.RequestedModules);
+            if (request.RequestedMaxUsers.HasValue)
+                UsersBox.Text = request.RequestedMaxUsers.Value.ToString(CultureInfo.InvariantCulture);
+            if (request.RequestedMaxCompanies.HasValue)
+                CompaniesBox.Text = request.RequestedMaxCompanies.Value.ToString(CultureInfo.InvariantCulture);
             var company = string.IsNullOrWhiteSpace(request.CompanyName)
                 ? request.CompanyCode
                 : request.CompanyName;
