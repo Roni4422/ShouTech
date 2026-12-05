@@ -1174,7 +1174,7 @@ public static class TaxSvc
 
         const string columns = """
             material_id, code,
-            COALESCE(NULLIF(pos_name,''), NULLIF(name,''), code),
+            COALESCE(NULLIF(pos_name,''), NULLIF(name_en,''), NULLIF(name_ar,''), code),
             COALESCE(default_unit, unit1, ''),
             COALESCE(price_retail, price_list, 0),
             COALESCE(tax_rate, 0),
@@ -1365,7 +1365,7 @@ public static class TaxSvc
                 cmd.CommandText = $"""
                     SELECT {columns} FROM materials
                     WHERE company_id=$c AND {activeMaterialPredicate} AND ({exactPredicate})
-                    ORDER BY name LIMIT 2
+                    ORDER BY COALESCE(NULLIF(name_en,''), name_ar, code) LIMIT 2
                     """;
                 Add(cmd, "$c", company);
                 Add(cmd, "$code", needle);
@@ -1410,7 +1410,7 @@ public static class TaxSvc
                 cmd.CommandText = $"""
                     SELECT {columns} FROM materials
                     WHERE company_id=$c AND {activeMaterialPredicate} AND ({partialPredicate})
-                    ORDER BY name LIMIT 1
+                    ORDER BY COALESCE(NULLIF(name_en,''), name_ar, code) LIMIT 1
                     """;
                 Add(cmd, "$c", company);
                 Add(cmd, "$like", wordBeginnings ? needle + "%" : "%" + needle + "%");
