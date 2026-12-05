@@ -282,9 +282,15 @@ public sealed class LicenseWin : BaseWin
     /// imported with the Import button above.</summary>
     private void InitializeModuleChoices()
     {
-        var licensed = AppHost.Entitlements?.Current.Modules;
+        var snapshot = AppHost.Entitlements?.Current;
+        var licensed = snapshot?.Modules;
+        var isTrial = snapshot?.IsTrial == true;
         foreach (var (moduleKey, control) in _moduleChoices)
-            control.IsChecked = licensed?.Contains(moduleKey) ?? false;
+        {
+            var alreadyLicensed = licensed?.Contains(moduleKey) ?? false;
+            control.IsChecked = alreadyLicensed;
+            control.IsEnabled = isTrial || !alreadyLicensed;
+        }
     }
 
     private async Task ActivationRequestAsync()
