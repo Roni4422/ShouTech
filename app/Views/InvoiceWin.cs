@@ -112,6 +112,12 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private LookupSuggest<AccRepo.AccRec>? _partyAccountSuggest;
     private LookupSuggest<AccRepo.AccRec>? _goodsAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
+    private LookupSuggest<CardStore.LookupRec>? _salesRepSuggest;
+    private LookupSuggest<CardStore.LookupRec>? _warehouseSuggest;
+    private LookupSuggest<CardStore.LookupRec>? _costCenterSuggest;
+    private IReadOnlyList<CardStore.LookupRec>? _salesRepLookupCache;
+    private IReadOnlyList<CardStore.LookupRec>? _warehouseLookupCache;
+    private IReadOnlyList<CardStore.LookupRec>? _costCenterLookupCache;
     private LookupSuggest<MatRepo.MatRec>? _materialSuggest;
     private IReadOnlyList<MatRepo.MatRec>? _materialLookupCache;
 
@@ -359,6 +365,37 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             SearchAccountsAsync,
             account => $"{AccountDisplayName(account)}  |  {account.Code}",
             account => _txtGoodsAccount.Text = AccountDisplayName(account));
+
+        _salesRepSuggest = new LookupSuggest<CardStore.LookupRec>(
+            _txtSalesRep,
+            query =>
+            {
+                _salesRepLookupCache ??= CardStore.LoadSalesReps();
+                return Task.FromResult(LookupSearch.Rank(_salesRepLookupCache, query,
+                    item => item.Name, item => item.Code, take: 8));
+            },
+            item => $"{item.Name}  |  {item.Code}",
+            item => _txtSalesRep.Text = item.Name);
+        _warehouseSuggest = new LookupSuggest<CardStore.LookupRec>(
+            _txtWarehouse,
+            query =>
+            {
+                _warehouseLookupCache ??= CardStore.LoadWarehouseLookup();
+                return Task.FromResult(LookupSearch.Rank(_warehouseLookupCache, query,
+                    item => item.Name, item => item.Code, take: 8));
+            },
+            item => $"{item.Name}  |  {item.Code}",
+            item => _txtWarehouse.Text = item.Name);
+        _costCenterSuggest = new LookupSuggest<CardStore.LookupRec>(
+            _txtCostCenter,
+            query =>
+            {
+                _costCenterLookupCache ??= CardStore.LoadCostCenters();
+                return Task.FromResult(LookupSearch.Rank(_costCenterLookupCache, query,
+                    item => item.Name, item => item.Code, take: 8));
+            },
+            item => $"{item.Code}  |  {item.Name}",
+            item => _txtCostCenter.Text = item.Code);
 
         _txtCurrency.LostFocus += (_, _) => ResolveCurrencyField(fromSearch: false);
         _txtTax.LostFocus += (_, _) => ResolveTaxField(fromSearch: false);
