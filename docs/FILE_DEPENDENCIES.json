@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "561a86afc1ba1c4e0f837fc7d6882f0f0b8651e9",
+  "generated_from_commit": "3eed29b9604f097e097e9f5feea61d1ee5ab69fc",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3875,10 +3875,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 644480,
-      "lines": 15081,
-      "sha256": "d37cf21f10055fcf4047c6c3b565be89cc8163552096f856125719784b013497",
-      "git_blob": "bb0144922d83016c631b29966c566d2f17396bae",
+      "bytes": 647398,
+      "lines": 15131,
+      "sha256": "bf2aabc0444cf27ecf51bd1dfd5e4c686789b492cf6a7743728446ddd3c07b34",
+      "git_blob": "ede2c084a2642ec7cb83f3cd4a43ac3294fb6431",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3895,10 +3895,10 @@
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222994,
-      "lines": 875,
-      "sha256": "74d38e39a87deba8fb99b19ca9ecea637f60c099fe40ab49be9869b641659e0f",
-      "git_blob": "186bbc37f107389d888724a8353ab4ab77737636",
+      "bytes": 224632,
+      "lines": 880,
+      "sha256": "562821c7e199243f45d7efc0262258be7288e89670201057d0390de8c13dc9ac",
+      "git_blob": "e118e779891c05984d098bbc5191ef9178069652",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -8368,6 +8368,8 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridLayoutBehavior.cs",
+      "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
@@ -8376,6 +8378,7 @@
       "app/SvcApp/License.cs",
       "app/SvcApp/LicenseGate.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/MatGroupRepo.cs",
       "app/SvcApp/ModuleMap.cs",
       "app/SvcApp/NumWords.cs",
@@ -8501,6 +8504,7 @@
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml",
@@ -8925,6 +8929,7 @@
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs",
       "tests/Kern.Tests/MfgBdT.cs",
       "tests/Kern.Tests/MfgOpT.cs",
       "tests/Kern.Tests/MntT.cs",
@@ -9148,6 +9153,8 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridLayoutBehavior.cs",
+      "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
@@ -9156,6 +9163,7 @@
       "app/SvcApp/License.cs",
       "app/SvcApp/LicenseGate.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/MatGroupRepo.cs",
       "app/SvcApp/ModuleMap.cs",
       "app/SvcApp/NumWords.cs",
@@ -9281,6 +9289,7 @@
       "app/Views/LicenseWin.cs",
       "app/Views/LogWin.xaml",
       "app/Views/LogWin.xaml.cs",
+      "app/Views/LookupSuggest.cs",
       "app/Views/LoyaltyWin.cs",
       "app/Views/MaintWin.cs",
       "app/Views/MatCard.xaml",
@@ -9705,6 +9714,7 @@
       "tests/Kern.Tests/LicT.cs",
       "tests/Kern.Tests/LndAlT.cs",
       "tests/Kern.Tests/LogSvT.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs",
       "tests/Kern.Tests/MfgBdT.cs",
       "tests/Kern.Tests/MfgOpT.cs",
       "tests/Kern.Tests/MntT.cs",
@@ -11261,6 +11271,14 @@
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
+    "app/SvcApp/GridLayoutBehavior.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
+    ],
+    "app/SvcApp/GridSearchBehavior.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
+    ],
     "app/SvcApp/IServices.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_IMPACT_REPORT.md",
@@ -11304,6 +11322,10 @@
       "docs/FILE_IMPACT_REPORT.md",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "app/SvcApp/LookupSearch.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
     ],
     "app/SvcApp/MatGroupRepo.cs": [
       "docs/FILE_DEPENDENCIES.json",
@@ -12042,6 +12064,10 @@
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "docs/new_look_coverage.tsv"
+    ],
+    "app/Views/LookupSuggest.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
     ],
     "app/Views/LoyaltyWin.cs": [
       "docs/FILE_DEPENDENCIES.json",
@@ -14505,6 +14531,10 @@
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "tests/Kern.Tests/LookupSearchTests.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md"
     ],
     "tests/Kern.Tests/MfgBdT.cs": [
       "docs/FILE_ABBR.md",
