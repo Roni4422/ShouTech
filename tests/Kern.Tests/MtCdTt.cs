@@ -176,6 +176,32 @@ namespace Kern.Tests
         }
 
         [Fact]
+        public void PreviewCodeForCategory_PrefixesAndAllocatesWithinTheSelectedCategory()
+        {
+            using var ctx = CreateContext();
+            var category = MatRepo.SaveGroup(new MatRepo.MatGroupRec
+            {
+                Code = "CAT-10",
+                Name = "Category ten",
+                NameEn = "Category ten",
+                Status = "Active"
+            }, isNew: true);
+
+            Assert.True(category.Id > 0);
+            var firstPreview = MatRepo.PreviewCodeForCategory("CAT-10");
+            var secondPreview = MatRepo.PreviewCodeForCategory("CAT-10");
+            Assert.Equal("CAT-100001", firstPreview);
+            Assert.Equal(firstPreview, secondPreview);
+
+            var material = FullyPopulated(firstPreview);
+            material.Category = "CAT-10";
+            var saved = MatRepo.Save(material, isNew: true);
+
+            Assert.Equal(firstPreview, saved.Code);
+            Assert.Equal("CAT-100002", MatRepo.PreviewCodeForCategory("CAT-10"));
+        }
+
+        [Fact]
         public void Update_ReplacesOwnChildren_AndNeverTouchesAnotherMaterial()
         {
             using var ctx = CreateContext();
