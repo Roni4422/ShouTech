@@ -376,27 +376,50 @@ public partial class SerWin : BaseWin
     private static string BuildMaterialSearchText(MatRepo.MatRec material)
     {
         var values = new List<string>();
-        foreach (var property in typeof(MatRepo.MatRec).GetProperties(
-            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
+        var visited = new HashSet<object>(ReferenceEqualityComparer.Instance);
+
+        void AddValue(object? value, int depth)
         {
-            if (property.GetIndexParameters().Length != 0)
-                continue;
-            try
+            if (value is null || depth > 2)
+                return;
+            if (value is string text)
             {
-                var value = property.GetValue(material);
-                if (value is null)
-                    continue;
-                if (value is string text)
+                if (!string.IsNullOrWhiteSpace(text))
                     values.Add(text);
-                else if (value.GetType().IsPrimitive || value is decimal || value is DateTime || value is Guid)
-                    values.Add(Convert.ToString(value, CultureInfo.InvariantCulture) ?? "");
+                return;
             }
-            catch (Exception ex)
+            if (value.GetType().IsPrimitive || value is decimal || value is DateTime || value is Guid)
             {
-                AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "SerWin.BuildMaterialSearchText");
+                values.Add(Convert.ToString(value, CultureInfo.InvariantCulture) ?? "");
+                return;
+            }
+            if (!visited.Add(value))
+                return;
+            if (value is System.Collections.IEnumerable sequence)
+            {
+                foreach (var item in sequence)
+                    AddValue(item, depth + 1);
+                return;
+            }
+            if (depth == 2)
+                return;
+            foreach (var property in value.GetType().GetProperties(
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
+            {
+                if (!property.CanRead || property.GetIndexParameters().Length != 0)
+                    continue;
+                try
+                {
+                    AddValue(property.GetValue(value), depth + 1);
+                }
+                catch (Exception ex)
+                {
+                    AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "SerWin.BuildMaterialSearchText");
+                }
             }
         }
 
+        AddValue(material, 0);
         return string.Join(" ", values.Where(value => !string.IsNullOrWhiteSpace(value)));
     }
 
@@ -500,9 +523,14 @@ public partial class SerWin : BaseWin
 
         if (!string.IsNullOrEmpty(q))
         {
+            var terms = q.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             src = _all.Where(x =>
-                !string.IsNullOrEmpty(x.SearchText) &&
-                x.SearchText.Contains(q, StringComparison.OrdinalIgnoreCase));
+            {
+                if (string.IsNullOrWhiteSpace(x.SearchText))
+                    return false;
+                return terms.All(term =>
+                    x.SearchText.Contains(term, StringComparison.OrdinalIgnoreCase));
+            });
         }
 
         foreach (var it in src)
