@@ -2158,22 +2158,26 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             : WarnGate.UnitEquivalent(material.Id, currentUnit);
         if (currentFactor <= 0) currentFactor = 1m;
 
-        var units = new List<(string? Name, decimal Factor, string? Barcode)>
-        {
-            (material.Unit1, material.Unit1Factor, material.Unit1Barcode),
-            (material.Unit2, material.Unit2Factor, material.Unit2Barcode),
-            (material.Unit3, material.Unit3Factor, material.Unit3Barcode),
-            (material.Unit4, material.Unit4Factor, material.Unit4Barcode),
-            (material.Unit5, material.Unit5Factor, material.Unit5Barcode)
-        };
+        var units = new List<(string? Name, decimal Factor, string? Barcode, MatUnitRow? Row)>();
+        foreach (var row in ReadMaterialUnitRows(material))
+            units.Add((row.UnitName, row.Factor ?? 0m, row.Barcode, row));
+
+        // Keep legacy columns as a fallback for older cards whose units_json
+        // has not been populated yet. JSON rows are added first so their
+        // unit-specific factor, barcode and prices remain authoritative.
+        units.Add((material.Unit1, material.Unit1Factor, material.Unit1Barcode, null));
+        units.Add((material.Unit2, material.Unit2Factor, material.Unit2Barcode, null));
+        units.Add((material.Unit3, material.Unit3Factor, material.Unit3Barcode, null));
+        units.Add((material.Unit4, material.Unit4Factor, material.Unit4Barcode, null));
+        units.Add((material.Unit5, material.Unit5Factor, material.Unit5Barcode, null));
 
         var preferredUnit = _doc.IsSalesSide ? material.SalesUnit : material.PurchaseUnit;
         if (!string.IsNullOrWhiteSpace(preferredUnit))
-            units.Add((preferredUnit, 0m, null));
+            units.Add((preferredUnit, 0m, null, null));
         if (!string.IsNullOrWhiteSpace(material.DefaultUnit))
-            units.Add((material.DefaultUnit, 0m, null));
+            units.Add((material.DefaultUnit, 0m, null, null));
         if (!string.IsNullOrWhiteSpace(currentUnit))
-            units.Add((currentUnit, 0m, line.BarcodeText));
+            units.Add((currentUnit, 0m, line.BarcodeText, null));
 
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var source in units)
@@ -2198,7 +2202,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
             var scaledPrice = currentPrice > 0
                 ? currentPrice * factor / currentFactor
                 : 0m;
-            var specificPrice = FindUnitPrice(material, name);
+            var specificPrice = FindUnitPrice(material, name, source.Row);
             var price = specificPrice > 0 ? specificPrice : scaledPrice;
             line.UnitOptions.Add(new InvoiceUnitOption
             {
@@ -2233,7 +2237,25 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         }
     }
 
-    private decimal FindUnitPrice(MatRepo.MatRec material, string unit)
+    private static IReadOnlyList<MatUnitRow> ReadMaterialUnitRows(MatRepo.MatRec material)
+    {
+        if (string.IsNullOrWhiteSpace(material.UnitsJson))
+            return Array.Empty<MatUnitRow>();
+        try
+        {
+            return System.Text.Json.JsonSerializer.Deserialize<List<MatUnitRow>>(
+                material.UnitsJson,
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                ?? new List<MatUnitRow>();
+        }
+        catch (System.Text.Json.JsonException ex)
+        {
+            AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "InvoiceWin.ReadMaterialUnitRows");
+            return Array.Empty<MatUnitRow>();
+        }
+    }
+
+    private decimal FindUnitPrice(MatRepo.MatRec material, string unit, MatUnitRow? unitRow = null)
     {
         var levels = _doc.IsSalesSide
             ? new[] { "Customer", "Sale", "Retail", "Special", "Wholesale", "HalfWholesale", "Distributor", "Export", "Online" }
@@ -2248,7 +2270,32 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
                     string.Equals(level, item.PriceLevel, StringComparison.OrdinalIgnoreCase));
                 return index < 0 ? int.MaxValue : index;
             });
-        return candidates.FirstOrDefault()?.Price ?? 0m;
+        var listedPrice = candidates.FirstOrDefault()?.Price ?? 0m;
+        if (listedPrice > 0m)
+            return listedPrice;
+
+        if (unitRow is null)
+            return 0m;
+        if (!_doc.IsSalesSide)
+            return unitRow.PricePurchase is > 0m ? unitRow.PricePurchase.Value : 0m;
+
+        // The selected-unit sales resolver replaces this display fallback
+        // with the party/contract/tier result after selection. Show the
+        // material's own unit price here rather than scaling Unit 1's price.
+        foreach (var price in new[]
+        {
+            unitRow.PriceSale,
+            unitRow.PriceRetail,
+            unitRow.PriceWholesale,
+            unitRow.PriceSpecial,
+            unitRow.PriceExport,
+            unitRow.PriceDistributor
+        })
+        {
+            if (price is > 0m)
+                return price.Value;
+        }
+        return 0m;
     }
 
     private bool IsPriceLineValid(string? validFrom, string? validTo)
