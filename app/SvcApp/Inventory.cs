@@ -898,8 +898,17 @@ internal static class MatRepo
         using var connection = Open(cs);
         using var command = connection.CreateCommand();
 
-        static string SearchColumn(string column) =>
-            $"REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(COALESCE({column}, '')), 'أ', 'ا'), 'إ', 'ا'), 'آ', 'ا'), 'ٱ', 'ا'), 'ى', 'ي'), 'ـ', '')";
+        static string SearchColumn(string column)
+        {
+            var expression = $"LOWER(COALESCE({column}, ''))";
+            var alef = '\u0627';
+            foreach (var variant in new[] { '\u0622', '\u0623', '\u0625', '\u0671' })
+                expression = $"REPLACE({expression}, '{variant}', '{alef}')";
+            expression = $"REPLACE({expression}, '\u0649', '\u064A')";
+            for (var mark = '\u064B'; mark <= '\u065F'; mark++)
+                expression = $"REPLACE({expression}, '{mark}', '')";
+            return $"REPLACE(REPLACE({expression}, '\u0670', ''), '\u0640', '')";
+        }
 
         var columns = new[]
         {
