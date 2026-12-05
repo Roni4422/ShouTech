@@ -39,6 +39,11 @@ public string? Category { get; init; }
 
 public string? GroupCode { get; init; }
 
+// The Category field is the directory parent selected on MatCard.
+// GroupCode is retained only as a compatibility fallback for older rows.
+public string? DirectoryParentCode =>
+    !string.IsNullOrWhiteSpace(Category) ? Category.Trim() : GroupCode?.Trim();
+
 public string Status { get; init; } = "Active";
 
 public string ItemType { get; init; } = "";
@@ -559,13 +564,12 @@ private void ApplyFilter(bool loadSelection = true)
             }
         }
 
-        // Category is the directory parent selected on the material card
-        // and the prefix used by category-based material numbering. GroupCode
-        // remains a fallback for older records that predate category wiring.
+        // Category is the directory parent selected on the material card;
+        // GroupCode remains a fallback for older records.
         var categorizedMaterialIds = new HashSet<long>();
         foreach (var material in materialsById.Values.OrderBy(x => x.Code, StringComparer.Ordinal))
         {
-            var parentCode = ResolveCategoryCode(FirstNonEmpty(material.Category, material.GroupCode));
+            var parentCode = ResolveCategoryCode(material.DirectoryParentCode);
             if (string.IsNullOrWhiteSpace(parentCode)
                 || !groupNodes.TryGetValue(parentCode, out var parent))
                 continue;
