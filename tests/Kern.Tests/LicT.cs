@@ -43,6 +43,54 @@ namespace Kern.Tests;
 public sealed class LicensingTests : IDisposable
 {
     [Fact]
+    public void ActivationRequest_VerifiesAndPreservesCustomModuleScope()
+    {
+        using var installationKey = RSA.Create(3072);
+        var payload = new ActivationRequestPayload
+        {
+            RequestId = "REQ-TEST-1",
+            Fingerprint = new Dictionary<string, string> { ["MachineGuid"] = new string('a', 64) },
+            CompanyCode = "C001",
+            CompanyName = "Test Company",
+            RequestedModules = new List<string> { "ACC", "INV", "SALES", "PURCH", "HR", "MFG" },
+            RequestedMaxUsers = 12,
+            RequestedMaxCompanies = 2,
+            AppVersion = "10.0.0",
+            RequestedAtUtc = DateTime.UtcNow
+        };
+
+        var requestJson = ActivationCore.CreateRequest(payload, installationKey);
+        var verified = ActivationCore.TryVerifyRequest(requestJson);
+
+        Assert.NotNull(verified);
+        Assert.Equal(payload.RequestedModules, verified!.RequestedModules);
+        Assert.Equal(payload.CompanyName, verified.CompanyName);
+        Assert.Equal(payload.RequestedMaxUsers, verified.RequestedMaxUsers);
+        Assert.Equal(ActivationCore.InstallationIdOf(installationKey), verified.InstallationId);
+    }
+
+    [Fact]
+    public void ActivationRequest_TamperedModuleScopeIsRejected()
+    {
+        using var installationKey = RSA.Create(3072);
+        var payload = new ActivationRequestPayload
+        {
+            RequestId = "REQ-TEST-2",
+            Fingerprint = new Dictionary<string, string> { ["MachineGuid"] = new string('b', 64) },
+            RequestedModules = new List<string> { "ACC", "INV", "HR" },
+            RequestedAtUtc = DateTime.UtcNow
+        };
+        var requestJson = ActivationCore.CreateRequest(payload, installationKey);
+        using var document = JsonDocument.Parse(requestJson);
+        var payloadJson = document.RootElement.GetProperty("payload").GetString()!;
+        var signature = document.RootElement.GetProperty("signature").GetString();
+        var tamperedPayload = payloadJson.Replace("\"HR\"", "\"MFG\"", StringComparison.Ordinal);
+        var tamperedRequest = JsonSerializer.Serialize(new { payload = tamperedPayload, signature });
+
+        Assert.Null(ActivationCore.TryVerifyRequest(tamperedRequest));
+    }
+
+    [Fact]
     public void CustomModuleRequest_IncludesCoreAndOnlySelectedAddOns()
     {
         var modules = ModuleMap.ResolveRequestedModules(new[] { "HR", "MFG" });
