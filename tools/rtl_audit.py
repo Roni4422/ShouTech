@@ -348,7 +348,65 @@ def central_style_failures():
             failures.append(f"{path.name} carries a local LeftToRight FlowDirection fallback")
 
     failures.extend(invoice_layout_failures())
+    failures.extend(material_search_failures())
     failures.extend(local_style_failures())
+    return failures
+
+
+def material_search_failures():
+    """Guard the full-field, multi-select material lookup used by invoices."""
+    failures = []
+    picker = (VIEWS / "SerWin.xaml.cs").read_text(encoding="utf-8", errors="ignore")
+    picker_xaml = (VIEWS / "SerWin.xaml").read_text(encoding="utf-8", errors="ignore")
+    invoice = (VIEWS / "InvoiceWin.cs").read_text(encoding="utf-8", errors="ignore")
+    tax = (ROOT / "app" / "SvcApp" / "TaxSvc.cs").read_text(
+        encoding="utf-8", errors="ignore")
+
+    for needle, label in (
+        ('SelectionMode="Extended"', "extended selection mode"),
+        ('PreviewMouseLeftButtonDown="DgResults_PreviewMouseLeftButtonDown"',
+         "click-to-toggle row selection"),
+        ('SelectionChanged="DgResults_SelectionChanged"',
+         "selection tracking"),
+    ):
+        if needle not in picker_xaml and needle not in picker:
+            failures.append(f"SerWin {label} is missing")
+
+    for needle, label in (
+        ("_multiSelection = new()", "persistent selected-row collection"),
+        ("row.IsSelected = !row.IsSelected", "click-to-toggle selection behavior"),
+        ("_multiSelection.ToList()", "multi-selection acceptance"),
+        ("terms.All(term =>", "all-terms search behavior"),
+        ("BuildMaterialSearchText(material)", "full material search text"),
+        ("BindingFlags.Instance | System.Reflection.BindingFlags.Public",
+         "search across material properties"),
+    ):
+        if needle not in picker:
+            failures.append(f"SerWin {label} is missing")
+
+    for needle, label in (
+        ("SerWin.PickMaterials(this", "multi-material invoice picker"),
+        ("ApplyPickedMaterials(line, picked)", "invoice multi-row transfer"),
+    ):
+        if needle not in invoice:
+            failures.append(f"InvoiceWin {label} is missing")
+
+    for needle, label in (
+        ("material_extra_barcodes", "alternate barcode lookup"),
+        ("material_suppliers", "supplier item-code lookup"),
+        ("material_attributes", "material attribute lookup"),
+        ("unit1_barcode", "unit barcode lookup"),
+        ("name_ar", "Arabic name lookup"),
+        ("name_en", "English name lookup"),
+        ("CAST(material_id AS TEXT)", "numeric material ID lookup"),
+    ):
+        if needle not in tax:
+            failures.append(f"TaxSvc {label} is missing")
+
+    for invalid in ("NULLIF(name,''", "ORDER BY name LIMIT", "OR name=$code"):
+        if invalid in tax:
+            failures.append(f"TaxSvc contains invalid material name column reference: {invalid}")
+
     return failures
 
 
