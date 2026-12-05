@@ -776,52 +776,54 @@ public sealed class MasterCardRepository : IMasterCardRepository
             // Search every useful party-card identity field, plus its active
             // contacts, addresses, and branches. Child rows are company-scoped
             // and soft-delete aware so stale/deleted details never create hits.
-            sql += """
+            var like = _provider == "PostgreSQL" ? "ILIKE" : "LIKE";
+            var childNotDeleted = _provider == "PostgreSQL" ? "is_deleted = false" : "is_deleted = 0";
+            sql += $"""
                  AND (
-                    code LIKE @q ESCAPE '\\'
-                    OR name_en LIKE @q ESCAPE '\\'
-                    OR name_ar LIKE @q ESCAPE '\\'
-                    OR tax_no LIKE @q ESCAPE '\\'
-                    OR commercial_reg_no LIKE @q ESCAPE '\\'
-                    OR phone LIKE @q ESCAPE '\\'
-                    OR mobile LIKE @q ESCAPE '\\'
-                    OR email LIKE @q ESCAPE '\\'
-                    OR address LIKE @q ESCAPE '\\'
-                    OR notes LIKE @q ESCAPE '\\'
+                    code {like} @q ESCAPE '\\'
+                    OR name_en {like} @q ESCAPE '\\'
+                    OR name_ar {like} @q ESCAPE '\\'
+                    OR tax_no {like} @q ESCAPE '\\'
+                    OR commercial_reg_no {like} @q ESCAPE '\\'
+                    OR phone {like} @q ESCAPE '\\'
+                    OR mobile {like} @q ESCAPE '\\'
+                    OR email {like} @q ESCAPE '\\'
+                    OR address {like} @q ESCAPE '\\'
+                    OR notes {like} @q ESCAPE '\\'
                     OR EXISTS (
                         SELECT 1 FROM party_contacts pc
                         WHERE pc.company_id = parties.company_id
                           AND pc.party_id = parties.id
-                          AND pc.is_deleted = 0
-                          AND (pc.name LIKE @q ESCAPE '\\'
-                            OR pc.role LIKE @q ESCAPE '\\'
-                            OR pc.phone LIKE @q ESCAPE '\\'
-                            OR pc.mobile LIKE @q ESCAPE '\\'
-                            OR pc.email LIKE @q ESCAPE '\\'
-                            OR pc.notes LIKE @q ESCAPE '\\')
+                          AND pc.{childNotDeleted}
+                          AND (pc.name {like} @q ESCAPE '\\'
+                            OR pc.role {like} @q ESCAPE '\\'
+                            OR pc.phone {like} @q ESCAPE '\\'
+                            OR pc.mobile {like} @q ESCAPE '\\'
+                            OR pc.email {like} @q ESCAPE '\\'
+                            OR pc.notes {like} @q ESCAPE '\\')
                     )
                     OR EXISTS (
                         SELECT 1 FROM party_addresses pa
                         WHERE pa.company_id = parties.company_id
                           AND pa.party_id = parties.id
-                          AND pa.is_deleted = 0
-                          AND (pa.city LIKE @q ESCAPE '\\'
-                            OR pa.country LIKE @q ESCAPE '\\'
-                            OR pa.postal_code LIKE @q ESCAPE '\\'
-                            OR pa.address LIKE @q ESCAPE '\\'
-                            OR pa.building_no LIKE @q ESCAPE '\\'
-                            OR pa.district LIKE @q ESCAPE '\\'
-                            OR pa.notes LIKE @q ESCAPE '\\')
+                          AND pa.{childNotDeleted}
+                          AND (pa.city {like} @q ESCAPE '\\'
+                            OR pa.country {like} @q ESCAPE '\\'
+                            OR pa.postal_code {like} @q ESCAPE '\\'
+                            OR pa.address {like} @q ESCAPE '\\'
+                            OR pa.building_no {like} @q ESCAPE '\\'
+                            OR pa.district {like} @q ESCAPE '\\'
+                            OR pa.notes {like} @q ESCAPE '\\')
                     )
                     OR EXISTS (
                         SELECT 1 FROM party_branches pb
                         WHERE pb.company_id = parties.company_id
                           AND pb.party_id = parties.id
-                          AND pb.is_deleted = 0
-                          AND (pb.name LIKE @q ESCAPE '\\'
-                            OR pb.address LIKE @q ESCAPE '\\'
-                            OR pb.phone LIKE @q ESCAPE '\\'
-                            OR pb.notes LIKE @q ESCAPE '\\')
+                          AND pb.{childNotDeleted}
+                          AND (pb.name {like} @q ESCAPE '\\'
+                            OR pb.address {like} @q ESCAPE '\\'
+                            OR pb.phone {like} @q ESCAPE '\\'
+                            OR pb.notes {like} @q ESCAPE '\\')
                     )
                  )
                 """;
@@ -829,11 +831,11 @@ public sealed class MasterCardRepository : IMasterCardRepository
             if (digits.Length >= 3)
             {
                 sql = sql.Replace(
-                    "OR phone LIKE @q ESCAPE '\\'",
-                    "OR phone LIKE @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
+                    $"OR phone {like} @q ESCAPE '\\'",
+                    $"OR phone {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
                 sql = sql.Replace(
-                    "OR mobile LIKE @q ESCAPE '\\'",
-                    "OR mobile LIKE @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(mobile, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
+                    $"OR mobile {like} @q ESCAPE '\\'",
+                    $"OR mobile {like} @q ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(mobile, ' ', ''), '-', ''), '+', ''), '(', ''), ')', ''), '.', '') LIKE @digits ESCAPE '\\'");
             }
         }
         sql += $" ORDER BY kind, code LIMIT {ListLimit}";
