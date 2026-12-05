@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "b4e3810a83e0e968c4a5822866694fb44edc8ad2",
+  "generated_from_commit": "30fa0d45dfcbcc21e73987e5c2cd2f8fe0d1d926",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -935,10 +935,10 @@
     },
     {
       "path": "app/SvcApp/Inventory.cs",
-      "bytes": 154986,
-      "lines": 3200,
-      "sha256": "f98128390b86424b8e130543f54410f8c52fda2263f809fa4044ef64f905631d",
-      "git_blob": "f24b2ce97970389b17f67449545afac73bcca58f",
+      "bytes": 156654,
+      "lines": 3233,
+      "sha256": "a00bfe63a7b4eb3c3f078b8d53ffaa2c7b4784d150e558dc8dcfb5d0a09c8abe",
+      "git_blob": "ceaeda1b0bc7d971eb90c21383c3107790672bae",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Inventory service. Protected by License (CanWrite + Module INV) and Permissions."
@@ -2275,20 +2275,20 @@
     },
     {
       "path": "app/Views/MatCard.xaml",
-      "bytes": 97699,
-      "lines": 2091,
-      "sha256": "12981db243c7f89451dd8a8d5d1f815cecf2efb1105f69256cd4ec58f68a9a49",
-      "git_blob": "ed668625ba5f60b68222c9040eea85d87446b59e",
+      "bytes": 97780,
+      "lines": 2092,
+      "sha256": "45db8adbdc148c1d20eaf5b1c5223f04fc1ef63ac447f33408ca4bfa196fc968",
+      "git_blob": "ce0819aebae474879d5277c494ef753fab6da28a",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.MatCard"
     },
     {
       "path": "app/Views/MatCard.xaml.cs",
-      "bytes": 104420,
-      "lines": 2539,
-      "sha256": "103b7dfcd941e00210f3a5a8aef1d6c7065ddce2da6c4918f40d7c797edb7eb7",
-      "git_blob": "5bec8f390fa438f7ceed420d84ed2d57026c8d2f",
+      "bytes": 105640,
+      "lines": 2574,
+      "sha256": "c0349a259a89461b61affebe849332eefbc7c5e2cb06ff23dea2c574d05e473d",
+      "git_blob": "90b3262700879be3b2e694ecf63374dcad8c4b65",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Opens the card at a specific material (used by MatDirWin's Open/double-click — previously the selection was discarded and the card always showed the first material in the cache)."
@@ -2365,20 +2365,20 @@
     },
     {
       "path": "app/Views/MtDrW.xaml",
-      "bytes": 28029,
+      "bytes": 28003,
       "lines": 413,
-      "sha256": "0baf72b4b89d3a3bf189958b3d862cefbb2061e86e57812e931db3e8b24948f6",
-      "git_blob": "540cdc96c2361a187f6c1aa5d79c12e8c6201842",
+      "sha256": "267d213ca8fdb8984bb3dd432d183b369dbe57ed38fb6ac914fd776bd88eb2b1",
+      "git_blob": "408db091d9c8fa26e26bbd4eea3a35103f713287",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.MatDirWin"
     },
     {
       "path": "app/Views/MtDrW.xaml.cs",
-      "bytes": 54536,
-      "lines": 1670,
-      "sha256": "d596ed5dec0d19dcc2325c72241efb4df624c5ecb774c93b65ba4e8d519a7c45",
-      "git_blob": "af1207e137d6af49a3dcdd5caa005013ad484c78",
+      "bytes": 54514,
+      "lines": 1671,
+      "sha256": "72fb3289fa264337abf540015e0ef73b53b84eb74b3702c0b84df3248cabd2f4",
+      "git_blob": "c7562b05e243705b1edcf4325c1e142827000fdb",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "One node of the material directory tree (owner grid spec item 6): a group (category) node carries child groups and materials; a material node is a leaf. IsExpanded binds two-way to the TreeViewItem so the template can swap the folder glyph "
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 644480,
       "lines": 15081,
-      "sha256": "fb3cf25d6547a4c40e25beec9ad4be37db3cbc6259a0c50b1c7f06a8b6301fd5",
-      "git_blob": "d9bd50343e6ff4e48710839232b2554a6c47adae",
+      "sha256": "6cdb3c34715c2d37df51874f2be8794e10efee07f908c2fe7455891808ce4756",
+      "git_blob": "c2711e147ba26e76fde2d26d16defefe8e0bbb28",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3857,8 +3857,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222994,
       "lines": 875,
-      "sha256": "8c577cb163faadcd31c6f25c70d18d0aa7a179dabab0b1a8232f7e956dd853f3",
-      "git_blob": "e9d1a3fe7d637eea2c625f139271d6970a16d1bb",
+      "sha256": "0d2da506afaa15a2252aa99f97e495d59b967240b574b4228bb8d6bd0c2bfd8f",
+      "git_blob": "e1b88876989320416d90db776b265ab71bcd7d59",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -4045,10 +4045,10 @@
     },
     {
       "path": "docs/MSBench.md",
-      "bytes": 21745,
-      "lines": 162,
-      "sha256": "029fbf8d1e0b5a4e0fbd4a182f9af98e411e7fa457999a2f303033b6fe094c93",
-      "git_blob": "c8ae4a9fd78c64c7df24a2a325608434a9c65ee3",
+      "bytes": 23850,
+      "lines": 171,
+      "sha256": "177b3226c2e22ccc7395164e9e7e8d8abcbc9151275f741f8a837298b740bf7c",
+      "git_blob": "d9c38c74e9068512e3c977d8f114925531e512f4",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Microsoft Product Engineering Benchmark"
