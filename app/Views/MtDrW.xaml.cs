@@ -559,13 +559,13 @@ private void ApplyFilter(bool loadSelection = true)
             }
         }
 
-        // A material is a child of its assigned material group. GroupCode
-        // is the authoritative parent link; Category is only a legacy
-        // fallback for records created before the group field was wired.
+        // Category is the directory parent selected on the material card
+        // and the prefix used by category-based material numbering. GroupCode
+        // remains a fallback for older records that predate category wiring.
         var categorizedMaterialIds = new HashSet<long>();
         foreach (var material in materialsById.Values.OrderBy(x => x.Code, StringComparer.Ordinal))
         {
-            var parentCode = ResolveCategoryCode(FirstNonEmpty(material.GroupCode, material.Category));
+            var parentCode = ResolveCategoryCode(FirstNonEmpty(material.Category, material.GroupCode));
             if (string.IsNullOrWhiteSpace(parentCode)
                 || !groupNodes.TryGetValue(parentCode, out var parent))
                 continue;
