@@ -3378,18 +3378,50 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         // Commit the edited cell before opening a modal search window.
         // The picker must return a material record, which is then applied
         // directly to the same line object captured from the invoice row.
-        var picked = SerWin.PickMaterial(this, scanQty is not null ? scanCode : text);
-        if (picked is not null)
+        var picked = SerWin.PickMaterials(this, scanQty is not null ? scanCode : text);
+        if (picked.Count > 0)
         {
-            ApplyPickedMaterial(line, picked);
+            ApplyPickedMaterials(line, picked);
             if (scanQty is decimal pickedQty)
                 line.QtyText = pickedQty.ToString("0.####", CultureInfo.InvariantCulture);
             RefreshResolvedMaterialLine(line, moveToQuantity: true);
+            _txtQuickSearch.Clear();
         }
         else if (line.MaterialId is not > 0)
         {
             _lblStatus.Text = Tf("Invoice.MaterialNotMatched", "Material not matched: {0}", text);
         }
+    }
+
+    private void ApplyPickedMaterials(LineVm target, IReadOnlyList<MatRepo.MatRec> picked)
+    {
+        if (picked.Count == 0 || !_lines.Contains(target))
+            return;
+
+        var insertAt = _lines.IndexOf(target);
+        ApplyPickedMaterial(target, picked[0]);
+        target.NotifyTotals();
+
+        for (var i = 1; i < picked.Count; i++)
+        {
+            var line = new LineVm
+            {
+                TaxCode = _doc.TaxCode ?? string.Empty,
+                TaxRate = _doc.DefaultTaxRate,
+                TaxCalculationMode = _taxCodes.FirstOrDefault(x =>
+                    string.Equals(x.Code, _doc.TaxCode, StringComparison.OrdinalIgnoreCase))?.CalculationMode ?? "Exclusive",
+                WarehouseName = string.IsNullOrWhiteSpace(target.WarehouseName)
+                    ? _txtWarehouse.Text.Trim()
+                    : target.WarehouseName
+            };
+            ApplyPickedMaterial(line, picked[i]);
+            line.NotifyTotals();
+            _lines.Insert(++insertAt, line);
+        }
+
+        _grid.Items.Refresh();
+        _grid.SelectedItem = target;
+        _grid.ScrollIntoView(target);
     }
 
     private void ApplyPickedMaterial(LineVm line, MatRepo.MatRec picked)
@@ -3468,18 +3500,17 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
 
     private void PickMaterial()
     {
-        // The Find Material button opens the same directory search
-        // as an unmatched typed entry (previously a focus-only stub).
         if (_grid.SelectedItem is not LineVm line)
         {
             if (_lines.Count == 0)
                 _lines.Add(new LineVm
-            {
-                TaxCode = _doc.TaxCode ?? string.Empty,
-                TaxRate = _doc.DefaultTaxRate,
-                TaxCalculationMode = _taxCodes.FirstOrDefault(x =>
-                    string.Equals(x.Code, _doc.TaxCode, StringComparison.OrdinalIgnoreCase))?.CalculationMode ?? "Exclusive"
-            });
+                {
+                    TaxCode = _doc.TaxCode ?? string.Empty,
+                    TaxRate = _doc.DefaultTaxRate,
+                    TaxCalculationMode = _taxCodes.FirstOrDefault(x =>
+                        string.Equals(x.Code, _doc.TaxCode, StringComparison.OrdinalIgnoreCase))?.CalculationMode ?? "Exclusive",
+                    WarehouseName = _txtWarehouse.Text.Trim()
+                });
             line = _lines[^1];
             _grid.SelectedItem = line;
         }
@@ -3488,19 +3519,18 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         {
             if (string.IsNullOrWhiteSpace(line.WarehouseName))
                 line.WarehouseName = _txtWarehouse.Text.Trim();
-            var pick = MatDirWin.ShowPicker(this, line.Description);
-            if (pick is not null)
+
+            var picked = SerWin.PickMaterials(this, line.Description);
+            if (picked.Count > 0)
             {
-                ApplyPick(line, pick);
-                _grid.CurrentCell = new DataGridCellInfo(line, _qtyColumn);
-                _grid.BeginEdit();
+                ApplyPickedMaterials(line, picked);
+                RefreshResolvedMaterialLine(line, moveToQuantity: true);
             }
             _grid.Focus();
         }
         catch (Exception exL922)
         {
             AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, exL922, "InvoiceWin.PickMaterial");
-            // Grid may not be ready during early load.
         }
     }
 
