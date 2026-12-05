@@ -63,6 +63,10 @@ This baseline is intentionally conservative. Some repository documents are histo
 - The password-policy validator honors configured bounds and enabled composition rules. Its regression tests are part of the Windows suite; no new claim of full security-policy compliance is made.
 
 
+- Follow-up Windows CI run [47481733280](https://github.com/Roni4422/shoutech/actions/runs/47481733280) reached the full test-project build but failed before executing the suite: `UsrPfT.cs` used LINQ `Select` without importing `System.Linq`. The missing import is fixed in commit [d3b8b74](https://github.com/Roni4422/shoutech/commit/d3b8b74603754e40bfb15ce4c9048cdbaf275eda); the new commit requires a fresh Windows CI run before the fix is considered verified.
+- Database parity run [47481733265](https://github.com/Roni4422/shoutech/actions/runs/47481733265) passed for both SQLite and PostgreSQL, including migrations, the SQLite-to-PostgreSQL conversion preflight, and the database-only test suite.
+- Engineering index run [47481733307](https://github.com/Roni4422/shoutech/actions/runs/47481733307) passed and refreshed the repository inventory on the branch.
+
 ## Ribbon completeness — clarification (2026-12-04)
 
 The latest static route census recorded **262 ribbon entries** and the
