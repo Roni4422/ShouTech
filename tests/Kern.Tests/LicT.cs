@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ShouTech.App.Configuration;
+using ShouTech.App.Navigation;
 using ShouTech.App.Services;
 using ShouTech.Domain;
 using Xunit;
@@ -41,6 +42,36 @@ namespace Kern.Tests;
 /// </summary>
 public sealed class LicensingTests : IDisposable
 {
+    [Fact]
+    public void CustomModuleRequest_IncludesCoreAndOnlySelectedAddOns()
+    {
+        var modules = ModuleMap.ResolveRequestedModules(new[] { "HR", "MFG" });
+
+        Assert.Contains("ACC", modules);
+        Assert.Contains("INV", modules);
+        Assert.Contains("SALES", modules);
+        Assert.Contains("PURCH", modules);
+        Assert.Contains("HR", modules);
+        Assert.Contains("MFG", modules);
+        Assert.DoesNotContain("CRM", modules);
+        Assert.DoesNotContain("POS", modules);
+    }
+
+    [Fact]
+    public void CustomModuleRequest_RejectsUnknownOrUnenforcedAddOns()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            ModuleMap.ResolveRequestedModules(new[] { "HR", "UNKNOWN" }));
+    }
+
+    [Fact]
+    public void DefaultModuleRequest_ContainsEveryEnforcedAddOn()
+    {
+        var modules = ModuleMap.ResolveRequestedModules(null);
+        foreach (var module in ModuleMap.PurchasableAddOnModules)
+            Assert.Contains(module, modules);
+    }
+
     private static readonly RSA Vendor = CreateVendor();
     private static readonly string VendorPrivatePem = Vendor.ExportPkcs8PrivateKeyPem();
     private static readonly string VendorPublicPem = Vendor.ExportSubjectPublicKeyInfoPem();
