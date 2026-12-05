@@ -15,7 +15,7 @@ namespace ShouTech.App.Views;
 /// Lightweight keyboard-first suggestion popup for a lookup TextBox.
 /// The caller owns data scope, permissions, and final selection validation.
 /// </summary>
-internal sealed class LookupSuggest<T> : IDisposable where T : class
+internal sealed class LookupSuggest<T> where T : class
 {
     private sealed record Suggestion(T Value, string Display);
 
@@ -198,9 +198,9 @@ internal sealed class LookupSuggest<T> : IDisposable where T : class
             _list.Width = Math.Max(240, _target.ActualWidth);
     }
 
-    private void OnTargetUnloaded(object sender, RoutedEventArgs e) => Dispose();
+    private void OnTargetUnloaded(object sender, RoutedEventArgs e) => Detach();
 
-    public void Dispose()
+    public void Detach()
     {
         if (_disposed)
             return;
