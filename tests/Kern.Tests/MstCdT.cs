@@ -412,7 +412,7 @@ public class MasterCardServiceTests
             Kind = PartyKinds.Customer,
             Code = "80",
             NameEn = "Customer A",
-            NameAr = "عميل أ",
+            NameAr = "\u0639\u0645\u064A\u0644 \u0623",
             TaxNo = "TAX-7788",
             CommercialRegNo = "CR-9900",
             Phone = "+965 234-235-235",
