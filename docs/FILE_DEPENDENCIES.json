@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "c2d8ad4eb2be09dccc45be3adaa20a680f96990c",
+  "generated_from_commit": "697a98e3c9c55dea0fa266b06da4bb3dc2fbacd7",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -915,10 +915,10 @@
     },
     {
       "path": "app/SvcApp/GridSearchBehavior.cs",
-      "bytes": 9704,
-      "lines": 302,
-      "sha256": "235280d06fb8663c230c37050a790a04729c39520ce51dfba4d7277237a64f4d",
-      "git_blob": "6e82f4ffed334060bf63fc38f11029b10e7993c7",
+      "bytes": 9760,
+      "lines": 303,
+      "sha256": "ab23df5416d5aa09a641184d38e9ccdcb958159dddc7702aa33c221f458036dd",
+      "git_blob": "5ea49031b31b4a7196d63745ca7582edff362a62",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Adds one consistent Ctrl+F table search to every grid using GridEngine. The search is applied to visible bound columns and preserves any filter already owned by the window."
@@ -3845,10 +3845,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 642517,
-      "lines": 15025,
-      "sha256": "c46cb8ded6aafb5952bec8ea17ca491a07dee97eb185dcdb400d7e929f0bd028",
-      "git_blob": "864f590b37d84c660445c01c445af57b0bbc4373",
+      "bytes": 643120,
+      "lines": 15035,
+      "sha256": "867edb589b24a5cc28434b67c3233c93123c33bbc7d999d2123f26a2646fde2e",
+      "git_blob": "9ba1c938af46e0dfaeed6f2908df141269d2faab",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3857,28 +3857,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "00ca1806e58765caabfa5fece1615bab49c0766b7271c7a928f680e4d01a39b1",
-      "git_blob": "c89f1b2c1852b0c900e03769b757b82ff730edd2",
+      "sha256": "7d77f63dc6f0ae70522ee1914f21c6e5a88a801d233754e7c22469979dbd94f8",
+      "git_blob": "e4a91897a7a61ec2ba685a0d53cf4ef8a1a2bbee",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222903,
-      "lines": 873,
-      "sha256": "b3e59304e871ba093a0e266fba98ff6382a2878ab5bef8c8258a4f7624fda931",
-      "git_blob": "d0cb2f2ffc3d5195fbb29bec8dc166f4ce578830",
+      "bytes": 223250,
+      "lines": 874,
+      "sha256": "f0f14ac39963ea012b01ea2c923b535e528af122ab27d81848221d7d18dce93e",
+      "git_blob": "ad05a7a1ee466fb309b973d8b2a7d3c9bb9763bc",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 366543,
-      "lines": 11942,
-      "sha256": "10e55631fdeb682a84223c8d185195cc57cbb0631310bd46a950ef43f795ea42",
-      "git_blob": "d78348ecd0d1e72c86061bd5b9bbc84d44135ba9",
+      "bytes": 367808,
+      "lines": 11980,
+      "sha256": "2d3fa1f890ba5034b1fff054406f041a400c34c1bdf3039bedad6596fb28eb79",
+      "git_blob": "046805176e994db60efd6600d206975d7a5deea8",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6055,10 +6055,10 @@
     },
     {
       "path": "src/Infra/MstCdR.cs",
-      "bytes": 137854,
-      "lines": 2228,
-      "sha256": "116d99e63a1e061bbab86d54ef3f613c4df79434c9d33f1d44c5ed8415d5623b",
-      "git_blob": "a5c2e46fd12e5b95c399b476257dbfb0e4a37fbb",
+      "bytes": 138219,
+      "lines": 2233,
+      "sha256": "c3677817fb5b4e5e9d119a02529970177159956e1e0cf587f646ed03302daee6",
+      "git_blob": "f8ed7c568fed8cd66782f3b398a9b7f56ad99109",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Database providers and infrastructure adapters",
       "description": "Provider-neutral MasterCard persistence (SQLite + PostgreSQL), following the ProjectRepository patterns: parameterized SQL only, company scoping on every statement, soft deletes, and single-transaction writes with an in-transaction uniquene"
@@ -6705,10 +6705,10 @@
     },
     {
       "path": "tests/Kern.Tests/PosBdT.cs",
-      "bytes": 50382,
-      "lines": 948,
-      "sha256": "ff1645d7b443ec44cc9ee8c521db274924f20ae6fc9024f22e1b178b9a3994a4",
-      "git_blob": "ce6914791f20f3e137dbeb0d689febf5cb056b8a",
+      "bytes": 52068,
+      "lines": 980,
+      "sha256": "a23d00e3575c51fab48985d7e43265b44bd0cde292a719c742fdd1cbe74b018a",
+      "git_blob": "0b57409c016da979fd0092616524e5af9f53d6d8",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "BUILD POS (migration 066) — pins, against real migrated SQLite databases: * the pure tender math: a 60 cash / 40 card split settles a 100 bill with no change; cash tendered 70 applied 60 gives 10 change; a mismatch is POS-1004; on-account f"
@@ -8290,6 +8290,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
@@ -9069,6 +9070,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
@@ -9780,6 +9782,7 @@
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Fingerprint.cs",
       "app/SvcApp/GridEngine.cs",
+      "app/SvcApp/GridSearchBehavior.cs",
       "app/SvcApp/InfoSvc.cs",
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
@@ -11179,6 +11182,11 @@
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
     ],
     "app/SvcApp/GridEngine.cs": [
+      "docs/FILE_DEPENDENCIES.json",
+      "docs/FILE_INDEX.md",
+      "docs/FILE_SEMANTIC_DEPENDENCIES.json"
+    ],
+    "app/SvcApp/GridSearchBehavior.cs": [
       "docs/FILE_DEPENDENCIES.json",
       "docs/FILE_INDEX.md",
       "docs/FILE_SEMANTIC_DEPENDENCIES.json"
