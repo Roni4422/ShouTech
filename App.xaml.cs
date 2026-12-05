@@ -1009,9 +1009,7 @@ namespace ShouTech.App
 
                 try
                 {
-                    var langWin =
-                        _serviceProvider?.GetService<Lang>()
-                        ?? new Lang(pref.Lang);
+                    var langWin = new Lang(pref.Lang);
 
                     accepted = langWin.ShowDialog() == true;
 
