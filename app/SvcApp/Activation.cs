@@ -82,13 +82,31 @@ namespace ShouTech.App.Services
             }
 
             var snapshot = AppHost.Entitlements?.Current;
+            IEnumerable<string> moduleScope = requestedAddOnModules is null
+                ? DevModeProvider.AllModules
+                : ModuleMap.ResolveRequestedModules(requestedAddOnModules);
+            var requestedModules = new HashSet<string>(
+                moduleScope,
+                StringComparer.OrdinalIgnoreCase);
+
+            // Upgrades retain every module from an existing non-trial license.
+            // Trial scope is selectable and does not become a purchased entitlement.
+            if (snapshot is { IsTrial: false })
+            {
+                foreach (var existingModule in snapshot.Modules)
+                {
+                    if (DevModeProvider.AllModules.Contains(existingModule))
+                        requestedModules.Add(existingModule);
+                }
+            }
+
             var payload = new ActivationRequestPayload
             {
                 RequestId = Guid.NewGuid().ToString("N"),
                 Fingerprint = new Dictionary<string, string>(_fingerprint.Collect().Components),
                 CompanyCode = companyCode,
                 CompanyName = companyName,
-                RequestedModules = ModuleMap.ResolveRequestedModules(requestedAddOnModules).ToList(),
+                RequestedModules = requestedModules.OrderBy(module => module, StringComparer.Ordinal).ToList(),
                 RequestedMaxUsers = snapshot?.MaxUsers,
                 RequestedMaxCompanies = snapshot?.MaxCompanies,
                 AppVersion = AppHost.DeviceInfo?.Current.AppVersion ?? string.Empty,
