@@ -449,6 +449,21 @@ Completion pass (feat/rtl-complete, base reduce 4eafea21):
 Runtime visual proof of mirroring is Windows-owed — it has NOT
 been run; nothing in this document claims it.
 
+## Single language source and startup sizing pass 2026-12-05
+
+The active language is now resolved through one ordered contract:
+1. The live localization catalog language (the strings currently displayed).
+2. The application language command/current-language state during bootstrap.
+3. The persisted user preference as a last-resort bootstrap fallback.
+4. English when none is available.
+
+Language resource JSON files provide translated text only; they do not independently set RTL/LTR. ShellContext.LanguageCode, LangDirSv.ApplyToWindow, and the RTL sense pass now use the same resolver. A stale language stamp on the main window no longer overrides the live catalog when another window opens. Language changes apply immediately when already on the UI dispatcher; cross-thread changes are dispatched to it.
+
+Regression tests cover source precedence and culture-code normalization. This proves resolver behavior, not visual RTL correctness; Windows runtime screenshots and control-by-control verification remain required.
+
+The startup single-line field token now matches the application-wide 22px standard. Startup window dimensions are centralized: company selection 900x620, login 520x460 (410 when the username row is hidden), language selection 560x420, and splash 720x420. These are source-level geometry changes; verify them at 100%, 125%, 150% and 200% DPI on Windows before calling the startup experience proven.
+
+
 ## Direction/alignment conflict pass 2026-12-04
 
 Owner defect (2026-12-04 screenshots and clarifications): most
