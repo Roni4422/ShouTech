@@ -213,7 +213,6 @@
 				<ComboBox x:Name="cmbLanguage"
 						  Style="{StaticResource LanguageComboStyle}"
 						  IsEditable="False"
-						  SelectedIndex="0"
 						  SelectionChanged="OnLanguageSelectionChanged">
 
 					<ComboBoxItem Tag="en" Content="English"/>
