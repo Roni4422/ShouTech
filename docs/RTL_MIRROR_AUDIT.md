@@ -540,3 +540,5 @@ no geometry token changed); `tools/audit_window_context.py` exit 0
 with 124 window classes, 0 window-level pins, 1 justified
 control-level pin, and 0 language-switch direction problems.
 Runtime Arabic/English visual proof remains Windows-owed.
+
+Legacy preference migration note: older ribbon language switches saved a non-default Lang value without setting LangSet. UsrPref.Normalize now promotes such a value to an explicit choice, and RibbonNav sets LangSet for all new switches.
