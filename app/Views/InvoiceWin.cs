@@ -112,6 +112,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     private LookupSuggest<AccRepo.AccRec>? _partyAccountSuggest;
     private LookupSuggest<AccRepo.AccRec>? _goodsAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
+    private readonly object _lookupCacheLock = new();
     private LookupSuggest<CardStore.LookupRec>? _salesRepSuggest;
     private LookupSuggest<CardStore.LookupRec>? _warehouseSuggest;
     private LookupSuggest<CardStore.LookupRec>? _costCenterSuggest;
@@ -342,17 +343,23 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _txtParty.LostFocus += (_, _) => ResolveParty();
 
         Task<IReadOnlyList<AccRepo.AccRec>> SearchAccountsAsync(string query)
-        {
-            _accountLookupCache ??= AccRepo.LoadAll()
-                .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
-                .ToList();
-            return Task.FromResult(LookupSearch.Rank(
-                _accountLookupCache,
-                query,
-                account => $"{account.Code} {account.Name} {account.NameEn}",
-                account => account.Code,
-                take: 8));
-        }
+            => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
+            {
+                IReadOnlyList<AccRepo.AccRec> accounts;
+                lock (_lookupCacheLock)
+                {
+                    _accountLookupCache ??= AccRepo.LoadAll()
+                        .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                    accounts = _accountLookupCache;
+                }
+                return LookupSearch.Rank(
+                    accounts,
+                    query,
+                    account => $"{account.Code} {account.Name} {account.NameEn}",
+                    account => account.Code,
+                    take: 8);
+            });
 
         _partyAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
             _txtPartyAccount,
@@ -367,32 +374,44 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
 
         _salesRepSuggest = new LookupSuggest<CardStore.LookupRec>(
             _txtSalesRep,
-            query =>
+            query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
-                _salesRepLookupCache ??= CardStore.LoadSalesReps();
-                return Task.FromResult(LookupSearch.Rank(_salesRepLookupCache, query,
-                    item => item.Name, item => item.Code, take: 8));
-            },
+                IReadOnlyList<CardStore.LookupRec> items;
+                lock (_lookupCacheLock)
+                {
+                    _salesRepLookupCache ??= CardStore.LoadSalesReps();
+                    items = _salesRepLookupCache;
+                }
+                return LookupSearch.Rank(items, query, item => item.Name, item => item.Code, take: 8);
+            }),
             item => $"{item.Name}  |  {item.Code}",
             item => _txtSalesRep.Text = item.Name);
         _warehouseSuggest = new LookupSuggest<CardStore.LookupRec>(
             _txtWarehouse,
-            query =>
+            query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
-                _warehouseLookupCache ??= CardStore.LoadWarehouseLookup();
-                return Task.FromResult(LookupSearch.Rank(_warehouseLookupCache, query,
-                    item => item.Name, item => item.Code, take: 8));
-            },
+                IReadOnlyList<CardStore.LookupRec> items;
+                lock (_lookupCacheLock)
+                {
+                    _warehouseLookupCache ??= CardStore.LoadWarehouseLookup();
+                    items = _warehouseLookupCache;
+                }
+                return LookupSearch.Rank(items, query, item => item.Name, item => item.Code, take: 8);
+            }),
             item => $"{item.Name}  |  {item.Code}",
             item => _txtWarehouse.Text = item.Name);
         _costCenterSuggest = new LookupSuggest<CardStore.LookupRec>(
             _txtCostCenter,
-            query =>
+            query => Task.Run<IReadOnlyList<CardStore.LookupRec>>(() =>
             {
-                _costCenterLookupCache ??= CardStore.LoadCostCenters();
-                return Task.FromResult(LookupSearch.Rank(_costCenterLookupCache, query,
-                    item => item.Name, item => item.Code, take: 8));
-            },
+                IReadOnlyList<CardStore.LookupRec> items;
+                lock (_lookupCacheLock)
+                {
+                    _costCenterLookupCache ??= CardStore.LoadCostCenters();
+                    items = _costCenterLookupCache;
+                }
+                return LookupSearch.Rank(items, query, item => item.Name, item => item.Code, take: 8);
+            }),
             item => $"{item.Code}  |  {item.Name}",
             item => _txtCostCenter.Text = item.Code);
 
@@ -2063,8 +2082,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _materialSuggest?.Dispose();
         _materialSuggest = new LookupSuggest<MatRepo.MatLookupRec>(
             editor,
-            query => Task.FromResult<IReadOnlyList<MatRepo.MatLookupRec>>(
-                MatRepo.SearchLookup(query, 8)),
+            query => Task.Run<IReadOnlyList<MatRepo.MatLookupRec>>(
+                () => MatRepo.SearchLookup(query, 8)),
             material => $"{material.Name}  |  {material.Code}",
             selected =>
             {
