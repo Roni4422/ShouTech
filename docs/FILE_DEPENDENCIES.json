@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "9fd6074ed6a77a857e3e05fedaf9de73f95a339f",
+  "generated_from_commit": "d4aa40a6734e52c7b828a02eb824f702cae275b6",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -3257,8 +3257,8 @@
       "path": "dba/mig/postgresql/sys.sql",
       "bytes": 336250,
       "lines": 2074,
-      "sha256": "240598fe66ece205da76c59da4708b214055509c3fb1349e31596a7e07d47c8a",
-      "git_blob": "f44d9af4f0e3c1f66e7119e3cb05ac2d56cb86bf",
+      "sha256": "f7e513e16db7a8aaa03b14bb16d96ee959742955ef7299293f3bc69b4092cdec",
+      "git_blob": "0a086a32f45ef2b48cad0305379c09832d8ceb90",
       "role": "Database schema or migration SQL",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Database schema or migration SQL"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "9317272f7564661116375c4f5c3556762a7345f272d4b66d112963e6eb3de827",
-      "git_blob": "f96af62a731a136d8dd3cced5ea20c805f31cf14",
+      "sha256": "5e30a3903230b517da11926dfb1cbc6d2e2db8666e3a8b0f625423178af981f0",
+      "git_blob": "1163be3e9e27635a2680f58d327aecb8a1f0fca3",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "a257fbfe6f726108c303c8933edba15413a5b1c5eefdbddf46a68482e5af687d",
-      "git_blob": "b95a319430aef33aba3a87e43a9b99dfef83d559",
+      "sha256": "6e26182e5a832503a6c9294212932eada7662dc94804bcf206e302836c5272d4",
+      "git_blob": "59ea6272e00aefa79e692092f3d5c7ef896b59ec",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "f963cdf1db5361c0909503eb6037d7ec830221c6ce8fdde2d020fae2c4cbb123",
-      "git_blob": "3931df319691884f3e2637fff538705d7b9fc9fb",
+      "sha256": "1d4063398203712d9b8b07d53d8aebb07e501c7f7d562643d3da5db455312c63",
+      "git_blob": "1f719117cfb9d2d28e53209196a3955c57b3ee5a",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365297,
       "lines": 11904,
-      "sha256": "2511c31710253284cb88ef33d6e56ffd1ffbaaa7b7691395f687cac22186b739",
-      "git_blob": "2a7fcd0dfddff48251640feed6463ea630f8fca6",
+      "sha256": "c07185273625b3b205e59839cd4829064f4423f72e5e4630313ff075803e32e1",
+      "git_blob": "70a5ff94a3b5faa74d08940ffa0a10b7e3a1a34e",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -7215,10 +7215,10 @@
     },
     {
       "path": "tools/normalize_name_fields.py",
-      "bytes": 7846,
+      "bytes": 7836,
       "lines": 219,
-      "sha256": "0775e91f748fecccfc2c6fef2c9ad1e2c5a290787228be701aab5f7ef86bbbd3",
-      "git_blob": "46ed9982e258fe15c842499d6d112f7ba5152f56",
+      "sha256": "84ab26f3a83db1acea081971e84bdcc429731b5b1f482f2eafa5e208c287b907",
+      "git_blob": "6a2981d2c37a1a30f63bd0e8d070507663f66d52",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
