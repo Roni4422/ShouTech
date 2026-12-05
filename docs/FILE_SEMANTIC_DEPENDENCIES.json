@@ -1,12 +1,12 @@
 {
   "schema_version": 3,
-  "generated_from_commit": "577a259fe3102afbd6accbd57ae9b6e59baf7d5d",
+  "generated_from_commit": "3920936cbf7549d1c6bfce606df96074da1d30ba",
   "analyzer": "Roslyn C# semantic symbol binding, WPF XAML class/resource/source references, and local C/C\u002B\u002B include resolution",
   "scope": {
-    "csharp_files": 457,
+    "csharp_files": 459,
     "xaml_files": 30,
     "native_files": 25,
-    "resolved_symbol_nodes": 542181,
+    "resolved_symbol_nodes": 542538,
     "csharp_files_included": "All tracked C# source files across the repository, including app/, src/, tests/, tools/, svc/, dev/ and root entry points. Historical archive snapshots and generated build output are excluded.",
     "limitation": "Best-effort cross-project Roslyn binding plus local C/C\u002B\u002B include resolution. Unresolved external/package/WPF symbols, project-specific build constants, conditional includes and compiler include paths may prevent some bindings. Reflection, runtime DI registration, generated code, dynamic resource keys and runtime-composed paths may be absent."
   },
@@ -140,6 +140,7 @@
       "app/SvcApp/Data.cs",
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/License.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/Permissions.cs",
       "app/Views/AppState.cs",
       "src/Dom/ErrorCodes.cs"
@@ -1793,6 +1794,7 @@
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/InvPrn.cs",
       "app/SvcApp/InvRepo.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/Permissions.cs",
       "app/SvcApp/ShellContext.cs",
       "app/SvcApp/StkPost.cs",
@@ -2184,6 +2186,7 @@
     ],
     "app/Views/PickWin.cs": [
       "app/SvcApp/CardStore.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/Views/BaseWin.cs",
       "app/Views/F2WinUi.cs"
     ],
@@ -2637,6 +2640,7 @@
       "app/SvcApp/Inventory.cs",
       "app/SvcApp/IServices.cs",
       "app/SvcApp/Localization.cs",
+      "app/SvcApp/LookupSearch.cs",
       "app/SvcApp/PrefReset.cs",
       "app/SvcApp/VisuId.cs",
       "app/UsrPref.cs",
@@ -3690,6 +3694,9 @@
     ],
     "tests/Kern.Tests/LogSvT.cs": [
       "app/SvcApp/Data.cs"
+    ],
+    "tests/Kern.Tests/LookupSearchTests.cs": [
+      "app/SvcApp/LookupSearch.cs"
     ],
     "tests/Kern.Tests/MfgBdT.cs": [
       "app/AppConfig.cs",
@@ -5906,6 +5913,13 @@
       "tests/Kern.Tests/Unt1.cs",
       "tests/Kern.Tests/UsrPfT.cs",
       "tools/PerfT/Program.cs"
+    ],
+    "app/SvcApp/LookupSearch.cs": [
+      "app/SvcApp/Accounting.cs",
+      "app/Views/InvoiceWin.cs",
+      "app/Views/PickWin.cs",
+      "app/Views/SerWin.xaml.cs",
+      "tests/Kern.Tests/LookupSearchTests.cs"
     ],
     "app/SvcApp/MatGroupRepo.cs": [
       "app/Views/MtGrW.xaml.cs"

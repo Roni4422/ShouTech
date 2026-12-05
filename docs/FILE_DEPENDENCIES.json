@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "577a259fe3102afbd6accbd57ae9b6e59baf7d5d",
+  "generated_from_commit": "3920936cbf7549d1c6bfce606df96074da1d30ba",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -655,10 +655,10 @@
     },
     {
       "path": "app/SvcApp/Accounting.cs",
-      "bytes": 59276,
-      "lines": 1202,
-      "sha256": "c2dfea6190f5fd6734abe8854a4a45bad842c71d6468ce385890090359bb9b2f",
-      "git_blob": "db6964660dda0b2c416eca19205566dc874ad4ce",
+      "bytes": 59485,
+      "lines": 1212,
+      "sha256": "e0c3d80cb935dfd2a1b40a5a9f0a38cc14bff242c3df8fd1b23857d1e9cdb7fb",
+      "git_blob": "71ad0da5a30c0852f4d788d3da88bdeeb0a96bef",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Accounting service interface (Journal entries)."
@@ -992,6 +992,16 @@
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Resolves the one active language used by localization, window direction, and alignment. Live catalog state wins; the application command and persisted preference are bootstrap fallbacks only."
+    },
+    {
+      "path": "app/SvcApp/LookupSearch.cs",
+      "bytes": 4914,
+      "lines": 142,
+      "sha256": "18f54a15cbf15a00686bf48363292d47c1c7c4dd4778e0b686501786c7201d2f",
+      "git_blob": "af60963c82d754f5a8ba7226ce14e4f59d18caa8",
+      "role": "C# source; inspect declarations and callers for semantic impact",
+      "area": "Desktop presentation layer and user interaction",
+      "description": "Shared, culture-aware matching rules for lookup fields and search grids. Search is accent-insensitive for Arabic diacritics and tolerant of common Arabic alef/ya variants without changing the stored display text."
     },
     {
       "path": "app/SvcApp/MatGroupRepo.cs",
@@ -2155,10 +2165,10 @@
     },
     {
       "path": "app/Views/InvoiceWin.cs",
-      "bytes": 178715,
-      "lines": 3762,
-      "sha256": "d8433d16517938e32768d3f41409ac799c72f0252685dc91101ae2963ee32f54",
-      "git_blob": "b8778b4864ca403f81f7262d01be883caa49fb62",
+      "bytes": 178681,
+      "lines": 3764,
+      "sha256": "79b4757f2e3661958f5296d161337b94ed83a4179e2fd0c494dffd9173324dc6",
+      "git_blob": "8418d06f558be4f0df8e3bc5c14858b25512f592",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Shared editor for sales, purchase, return, and related commercial documents. Header / footer layout follows Phoenix-style invoice windows: right payment & document fields, middle party/rep/warehouse, left cost centre & accounts, footer tota"
@@ -2465,10 +2475,10 @@
     },
     {
       "path": "app/Views/PickWin.cs",
-      "bytes": 4853,
+      "bytes": 4722,
       "lines": 130,
-      "sha256": "4c48b9eecbfd2eea2799ef40097b8e1e5a48fb680f85a379034f5f00ae2298db",
-      "git_blob": "19e49c266f4a6ed552d70e8fbf483fe45d7b9853",
+      "sha256": "84d26b625c790a6ef25e70b39984ccf89bd7afebd12abc5e977b33d9dbe49cdb",
+      "git_blob": "10833b43242fb6a3801f8803e35478dfcada6940",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Generic code+name picker for header lookup fields whose schedule has no dedicated search window (currencies, sales reps, cost centers, warehouses, tax codes). The caller supplies the rows from the field's real table; typing filters by code "
@@ -2865,10 +2875,10 @@
     },
     {
       "path": "app/Views/SerWin.xaml.cs",
-      "bytes": 21599,
-      "lines": 649,
-      "sha256": "23d200580e1db72d5f4255032f44cf3e04d4dc3ec4adedad23671d0c99bdf591",
-      "git_blob": "82459d94f271f05d8a5e8e4c713f465106b1897b",
+      "bytes": 21608,
+      "lines": 648,
+      "sha256": "83ea190fbd7202bda42863976933c8a00c897f128f6bb9c80fe6e2835553eb68",
+      "git_blob": "23f987a810e57d34bf7872f1a20859d9e0615120",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Column definition for the search dialog."
@@ -3817,8 +3827,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 639988,
       "lines": 14971,
-      "sha256": "958053b0caa1c6e12ead46314d1cc2275d179adf33ca3f424d5ccc7fa2beed62",
-      "git_blob": "1557f315f2ffe5332242f57395b6423a1acc351c",
+      "sha256": "007443c43f93de257b28b83ba91a4b8a8dc16a361002eea5e91037abb43f84ef",
+      "git_blob": "444edd0cae2cbb002f7de3bcc6d49c1f9fce4afb",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3837,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "f6354f2a7ea4da42ca58846c39694cd385239ed0f50d762d5f9f79f952331543",
-      "git_blob": "dd8d30d8768ee5aff5f9a43bd3ee7bf572f79878",
+      "sha256": "6ca280c4d1f2b4c0bf0c075badf4427d83999f0c25baa4ed809146fd3c32c513",
+      "git_blob": "49386ad90e2c63fa9a96855258c001c4c7ad0e3b",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3847,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 221995,
       "lines": 870,
-      "sha256": "59a28b1460cff0e14080d884bd75f37a1b2aaa4c6d333bb2f4b5e24f78a0dab4",
-      "git_blob": "3a7ed7c5d8d8f57f0744271030d8091f7200aca0",
+      "sha256": "ec8032fd4798dcf11c8473c3cd194fd3ffb37a870bc51f0da6010620a013722c",
+      "git_blob": "18a33bd45dee8f7fb868575c6b44cd533460f4be",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3857,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365106,
       "lines": 11898,
-      "sha256": "e3b26d0ff75ed939131539e36e2b0a89c9b5b580e2c1549f5fc4d1cafdfd595c",
-      "git_blob": "5f2ef40a9d887a6c185792e540035b39a9abd505",
+      "sha256": "da9104bb3cef556442fdb93eb9c89f8a6ac4195781341b12e5a016a45537a66b",
+      "git_blob": "3f1797fdb52f3b048b31f84c1c353d7a8ab25aa4",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6542,6 +6552,16 @@
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares LogServTests"
+    },
+    {
+      "path": "tests/Kern.Tests/LookupSearchTests.cs",
+      "bytes": 2180,
+      "lines": 65,
+      "sha256": "8e43c0e39b355e9fc662592759822ef27835caed890d66aeb051e0271f9d6d2b",
+      "git_blob": "855261ddef721e7d6b0503b5e334c0e64238593b",
+      "role": "Automated test coverage; C# source; inspect declarations and callers for semantic impact",
+      "area": "Automated regression, contract and integration tests",
+      "description": "Declares LookupSearchTests"
     },
     {
       "path": "tests/Kern.Tests/MfgBdT.cs",
