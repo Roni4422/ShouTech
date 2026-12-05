@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-test:
@@ -25,6 +25,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Normalize locale-specific name fields
+        if: github.event_name == 'push' && github.ref == 'refs/heads/reduce'
+        shell: pwsh
+        run: |
+          python tools/normalize_name_fields.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/gen_index.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "refactor: normalize name fields across project"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git push origin HEAD:reduce
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Validate repository index generator
         shell: pwsh
