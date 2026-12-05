@@ -103,6 +103,8 @@ public partial class SerWin : BaseWin
 
     // ---------- Result ----------
     public SerWinItem? SelectedItem { get; private set; }
+    public IReadOnlyList<SerWinItem> SelectedItems { get; private set; } = Array.Empty<SerWinItem>();
+    private bool _allowMultiple;
 
     // ================================================================
     //  Constructor
@@ -313,21 +315,16 @@ public partial class SerWin : BaseWin
     }
 
     internal static MatRepo.MatRec? PickMaterial(Window? owner, string initialQuery = "")
+        => PickMaterials(owner, initialQuery).FirstOrDefault();
+
+    internal static IReadOnlyList<MatRepo.MatRec> PickMaterials(Window? owner, string initialQuery = "")
     {
         var materials = MatRepo.LoadAll();
         var items = materials.Select(material => new SerWinItem
         {
             Payload = material,
             Id = material.Id,
-            SearchText = string.Join(
-                " ",
-                material.Code,
-                material.Name,
-                material.ShortName,
-                material.SearchName,
-                material.AltCode,
-                material.Gtin,
-                material.SupplierCode),
+            SearchText = BuildMaterialSearchText(material),
             Values = new Dictionary<string, object?>
             {
                 ["Code"] = material.Code,
@@ -365,12 +362,70 @@ public partial class SerWin : BaseWin
             }
         };
 
-        return Pick(
+        return PickMany(
             owner,
             Loc.Get("Inventory.SearchMaterial", "Search Material"),
             items,
             columns,
-            initialQuery)?.Payload as MatRepo.MatRec;
+            initialQuery)
+            .Select(item => item.Payload)
+            .OfType<MatRepo.MatRec>()
+            .ToList();
+    }
+
+    private static string BuildMaterialSearchText(MatRepo.MatRec material)
+    {
+        var values = new List<string>();
+        foreach (var property in typeof(MatRepo.MatRec).GetProperties(
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
+        {
+            if (property.GetIndexParameters().Length != 0)
+                continue;
+            try
+            {
+                var value = property.GetValue(material);
+                if (value is null)
+                    continue;
+                if (value is string text)
+                    values.Add(text);
+                else if (value.GetType().IsPrimitive || value is decimal || value is DateTime || value is Guid)
+                    values.Add(Convert.ToString(value, CultureInfo.InvariantCulture) ?? "");
+            }
+            catch (Exception ex)
+            {
+                AppHost.Errors.Report(ErrorCodes.NonFatalInternalFailure, ex, "SerWin.BuildMaterialSearchText");
+            }
+        }
+
+        return string.Join(" ", values.Where(value => !string.IsNullOrWhiteSpace(value)));
+    }
+
+    /// <summary>
+    /// Shows the reusable search dialog and returns every selected row.
+    /// The dialog remains scoped to the items supplied by the caller.
+    /// </summary>
+    public static IReadOnlyList<SerWinItem> PickMany(
+        Window? owner,
+        string title,
+        IEnumerable<SerWinItem> items,
+        IEnumerable<SerWinColumn> columns,
+        string initialQuery = "")
+    {
+        var dlg = new SerWin();
+        var effectiveOwner = owner
+            ?? System.Windows.Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
+            ?? System.Windows.Application.Current?.MainWindow;
+
+        if (effectiveOwner != null && effectiveOwner != dlg)
+        {
+            dlg.Owner = effectiveOwner;
+            dlg.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        }
+
+        dlg._allowMultiple = true;
+        dlg.Title = title ?? "Search";
+        dlg.Configure(items, columns, initialQuery);
+        return dlg.ShowDialog() == true ? dlg.SelectedItems : Array.Empty<SerWinItem>();
     }
 
     public void Configure(
@@ -543,9 +598,22 @@ public partial class SerWin : BaseWin
 
     private void Accept()
     {
-        if (DgResults.SelectedItem is not SerWinItem item) return;
+        if (_allowMultiple)
+        {
+            var selected = DgResults.SelectedItems
+                .OfType<SerWinItem>()
+                .ToList();
+            if (selected.Count == 0) return;
+            SelectedItems = selected;
+            SelectedItem = selected[0];
+        }
+        else
+        {
+            if (DgResults.SelectedItem is not SerWinItem item) return;
+            SelectedItem = item;
+            SelectedItems = new[] { item };
+        }
 
-        SelectedItem = item;
         DialogResult = true;
         Close();
     }
