@@ -3775,6 +3775,19 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         _grid.ContextMenu = BuildInvoiceLineContextMenu();
     }
 
+    private sealed class InvoiceUnitOption
+    {
+        public string Unit { get; init; } = string.Empty;
+        public decimal Factor { get; init; } = 1m;
+        public string Barcode { get; init; } = string.Empty;
+        public decimal Price { get; init; }
+        public string TaxCode { get; init; } = string.Empty;
+        public decimal TaxRate { get; init; }
+        public string FactorText => Factor.ToString("0.####", CultureInfo.CurrentCulture);
+        public string PriceText => Price.ToString("N4", CultureInfo.CurrentCulture);
+        public string TaxRateText => TaxRate.ToString("0.##", CultureInfo.CurrentCulture);
+    }
+
     // ---- Line view-model ----
     private sealed class LineVm : INotifyPropertyChanged
     {
@@ -3788,7 +3801,10 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         private string _taxCode = string.Empty;
         private string _warehouseName = string.Empty;
         private string _notes = string.Empty;
+        private string _barcodeText = string.Empty;
+        private string _unitFactorText = "1";
 
+        public ObservableCollection<InvoiceUnitOption> UnitOptions { get; } = new();
         public long? MaterialId { get; set; }
 
         /// <summary>UI state only (never persisted): the unit
@@ -3812,6 +3828,8 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         public string TaxCalculationMode { get; set; } = "Exclusive";
         public string WarehouseName { get => _warehouseName; set { _warehouseName = value; OnPropertyChanged(); } }
         public string Notes { get => _notes; set { _notes = value; OnPropertyChanged(); } }
+        public string BarcodeText { get => _barcodeText; set { _barcodeText = value ?? string.Empty; OnPropertyChanged(); } }
+        public string UnitFactorText { get => _unitFactorText; set { _unitFactorText = value ?? "1"; OnPropertyChanged(); } }
         // Return workflow state rides along untouched: the grid does not
         // edit it, but dropping it on save reset damaged/quarantine lines
         // to Good and let them re-enter stock.
