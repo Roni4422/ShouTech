@@ -17,7 +17,9 @@ namespace ShouTech.App.Views
         private readonly string _initialLanguageCode;
         public string Selected { get; private set; }
 
-        public Lang(string? initialLanguageCode = null)
+        public Lang() : this(null) { }
+
+        public Lang(string? initialLanguageCode)
         {
             var normalized = LangDirSv.NormalizeLanguageCode(initialLanguageCode);
             _initialLanguageCode = normalized is "ar" or "en" or "fr" or "tr" ? normalized : "en";
