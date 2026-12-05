@@ -179,6 +179,19 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
         Loaded += (_, _) => PositionOnRightWithPadding();
     }
 
+    protected override void OnRestoreWindowState()
+    {
+        base.OnRestoreWindowState();
+        if (Width > Height)
+            return;
+
+        var area = SystemParameters.WorkArea;
+        Width = Math.Min(1500, Math.Max(1080, area.Width * 0.9));
+        Height = Math.Min(820, Math.Max(600, area.Height * 0.82));
+        if (Width <= Height)
+            Width = Math.Min(area.Width * 0.94, Height * 1.4);
+    }
+
     private void PositionOnRightWithPadding()
     {
         const double padding = 20;
