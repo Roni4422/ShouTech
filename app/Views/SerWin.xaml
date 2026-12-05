@@ -47,6 +47,8 @@
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
                   IsReadOnly="True"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow"
                   Language="en-US"
                   MouseDoubleClick="DgResults_MouseDoubleClick"
                   KeyDown="DgResults_KeyDown">
