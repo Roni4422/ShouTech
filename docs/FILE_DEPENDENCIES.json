@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "004f0215a950f0cda46bc92e6c04a81adfd86dc1",
+  "generated_from_commit": "a22727ee5531c09c66c29896a951d823e52ca400",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -535,9 +535,9 @@
     },
     {
       "path": "app/Resources/Lang/Ar.json",
-      "bytes": 321936,
+      "bytes": 327940,
       "lines": 6004,
-      "sha256": "e44db68a790a2ac02541e4bfe15d0c8103d3cee905e733327605c96bc30c17fd",
+      "sha256": "83b4b2229c5bbf6fd20df0b75ab2edb645c6ad17aac947aa0778adcaa7eabfe2",
       "git_blob": "668d9e8a474369c6b4f3e6d3e0edc8c0c1cbae9d",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
@@ -545,9 +545,9 @@
     },
     {
       "path": "app/Resources/Lang/En.json",
-      "bytes": 240429,
+      "bytes": 246303,
       "lines": 5874,
-      "sha256": "590118f58ab3d3c259bccfcb2d478ebbb699e11e8cc4fb5f652dbd28942de640",
+      "sha256": "ce25f6f465d7c45a2f2ab401842c6df6f3fb130d32b9014858f68694d80d026a",
       "git_blob": "559d0bae0b2411fe1a74166a40e913166b61dcf0",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
@@ -555,9 +555,9 @@
     },
     {
       "path": "app/Resources/Lang/Fr.json",
-      "bytes": 262329,
+      "bytes": 268134,
       "lines": 5805,
-      "sha256": "0278f1519cd9ff5ba8e39031e4479ea810960a05f9a8a7ac6958c89002ceeeb1",
+      "sha256": "e066ac9db60a461a3f04ade69e8a09768a44c96b045b4fa99b4c220ee49a2cdf",
       "git_blob": "033f3b068b4466b06ddf85c0080eb2d816b024af",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
@@ -565,9 +565,9 @@
     },
     {
       "path": "app/Resources/Lang/Tr.json",
-      "bytes": 246906,
+      "bytes": 252711,
       "lines": 5805,
-      "sha256": "a5037d8b8d0ef8ed9821518ba6af3078c08e2b8108720153ad78e534a009ee95",
+      "sha256": "dd24479d2b6dfb390136b93a5fc7b80ff1166c66bffa43ef32858891035618f0",
       "git_blob": "9dd08201b106cd179fe04483d155a3d276ed3f11",
       "role": "Structured configuration, localization, or data",
       "area": "Localized resources, templates, icons and error catalogs",
@@ -3255,10 +3255,10 @@
     },
     {
       "path": "dba/mig/postgresql/sys.sql",
-      "bytes": 336433,
-      "lines": 2078,
-      "sha256": "4cce784036aa6064a8d31b2f1d0f7a20de6718a725f06003e23f82f2995b3a1e",
-      "git_blob": "8cce99b29d7318c222c1c4656606f36ac4679905",
+      "bytes": 336120,
+      "lines": 2074,
+      "sha256": "e6789860ce205c5ecaedb336722e15c6439282a4a6b0951eb2a97c42696eef34",
+      "git_blob": "3be52726b4a36b88187ca9c94574358d6e9c40b8",
       "role": "Database schema or migration SQL",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Database schema or migration SQL"
@@ -3355,10 +3355,10 @@
     },
     {
       "path": "dba/mig/sqlite/sys.sql",
-      "bytes": 308991,
-      "lines": 2325,
-      "sha256": "10c18c1691a0a57440c1dbca3a514102652be6883185472e46eb5bfa000eb909",
-      "git_blob": "18560b7a4659bf48568f37daff3c1707ef26a49b",
+      "bytes": 308774,
+      "lines": 2321,
+      "sha256": "db8faa178c82269e22df156eb4e70731b7fb8abe1c06f2377a1fc9ff39a94cca",
+      "git_blob": "de41a003fb824c6a24720ad4284e9c616dd8f3e3",
       "role": "Database schema or migration SQL",
       "area": "Canonical database definitions and forward-only migrations",
       "description": "Database schema or migration SQL"
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 641474,
       "lines": 15007,
-      "sha256": "e4d164a50e7854f352d48255c58fe330c8ed0cbc7faefd8e992621e1fb623a84",
-      "git_blob": "e0c0b771fb014ba9caa52a73fcae64156cf4894a",
+      "sha256": "d52f4c18f5994722ee95d5c997c7141ef77464d3cacf18e2f98784d521bf500b",
+      "git_blob": "ee987f76186995710cc0cdd449b3662ea6635b6d",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222411,
       "lines": 872,
-      "sha256": "a780b83f8d52b8d6ba869071f0e6faf733f1a9550282646785da82029b7da974",
-      "git_blob": "43745884ce6997a1be1077eec0c1463454eac027",
+      "sha256": "3e253967a207df1fb3eea613716e540b19df14f0e1d4931367579742bbbefa80",
+      "git_blob": "ec42f4bc0825bc829c8b74aaa61650e392248a1f",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -7215,10 +7215,10 @@
     },
     {
       "path": "tools/normalize_name_fields.py",
-      "bytes": 6508,
-      "lines": 199,
-      "sha256": "f5e47f2c23105203c3ae1c414ce2dffdb5451ccdf60b8426dd74595c0c3eeb29",
-      "git_blob": "3521d7b37a9494ad72128f14bda727f338b2b06d",
+      "bytes": 7846,
+      "lines": 219,
+      "sha256": "0775e91f748fecccfc2c6fef2c9ad1e2c5a290787228be701aab5f7ef86bbbd3",
+      "git_blob": "46ed9982e258fe15c842499d6d112f7ba5152f56",
       "role": "Developer automation or verification script",
       "area": "Developer tooling, migration runner and verification harnesses",
       "description": "Developer automation or verification script"
