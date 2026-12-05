@@ -380,7 +380,7 @@ public partial class SerWin : BaseWin
 
         void AddValue(object? value, int depth)
         {
-            if (value is null || depth > 2)
+            if (value is null || depth > 4)
                 return;
             if (value is string text)
             {
@@ -401,7 +401,7 @@ public partial class SerWin : BaseWin
                     AddValue(item, depth + 1);
                 return;
             }
-            if (depth == 2)
+            if (depth >= 4)
                 return;
             foreach (var property in value.GetType().GetProperties(
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
