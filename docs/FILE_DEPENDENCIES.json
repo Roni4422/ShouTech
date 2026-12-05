@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "5e7f6648f9821590f97385cc27c037b518fb35b0",
+  "generated_from_commit": "ca8074562285421bc6eb16c41d5c9cf15b763d07",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -2415,10 +2415,10 @@
     },
     {
       "path": "app/Views/MtDrW.xaml.cs",
-      "bytes": 54577,
+      "bytes": 54572,
       "lines": 1676,
-      "sha256": "d303403207848bb142dc8bfd7c80618a7d199f40f7e8f7455258c8338f1a0d49",
-      "git_blob": "63b0f61c38c20269713bc798340041576ff5cb11",
+      "sha256": "25f4d0d6c9481ec0e5c6ad8e405298e0f2ecf4557e9f862590c4425f74431d66",
+      "git_blob": "ecc8c242442e231d529ea46688c8240ee1c73119",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "One node of the material directory tree (owner grid spec item 6): a group (category) node carries child groups and materials; a material node is a leaf. IsExpanded binds two-way to the TreeViewItem so the template can swap the folder glyph "
@@ -2925,10 +2925,10 @@
     },
     {
       "path": "app/Views/SerWin.xaml.cs",
-      "bytes": 28277,
-      "lines": 822,
-      "sha256": "201163dbbfc15ad44c54bd586f6023c71443e13a5f6a480f850a8a06381b0d4a",
-      "git_blob": "0e37b8ebf4e341732e107c9fd78bc14fb61efe0a",
+      "bytes": 28116,
+      "lines": 816,
+      "sha256": "3046936e972faa1808f62e5f85f7a6028a1e3d4ce877184398fd5c6c6d10e563",
+      "git_blob": "995c244a2b00ae10f8461e9aa266a5f64daee321",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Column definition for the search dialog."
@@ -3877,8 +3877,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 649056,
       "lines": 15177,
-      "sha256": "1d7ef383388e9c0ccef3282e6fc56c5e6dc817d89a1e4d5454545f1b36f23919",
-      "git_blob": "90eaf00bd1c5978efc8abb574adcefdc8d287f6f",
+      "sha256": "16673bb9e86843ae6eb45b7273a995b223915ce2b24e8a5014195ade20a0732d",
+      "git_blob": "0d028c2823ea87e85f947a593cc0bdf4d585cafc",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3897,8 +3897,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 224843,
       "lines": 881,
-      "sha256": "51cbeb31088ac84f114590fb77b17a4c633b81c12577134cb0e4ece4035dd548",
-      "git_blob": "b3aac2dcc2e77e9a7eab67421f2fa8a8902e8009",
+      "sha256": "ca3ad5e8f6bac64ace991f946ce39cf41e8d43b3fb04cac53de421f3509123b1",
+      "git_blob": "76fcc9f114687b8ac46533396a651414f0677941",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -6615,10 +6615,10 @@
     },
     {
       "path": "tests/Kern.Tests/LookupSearchTests.cs",
-      "bytes": 2340,
-      "lines": 65,
-      "sha256": "62938747fc13d46b9642107a049541316b407dc8cf95a4ec83855655732dfe39",
-      "git_blob": "6283ad3643e8753ba7b704975386e3c686deb330",
+      "bytes": 2986,
+      "lines": 84,
+      "sha256": "2e5456ab868ada8c384130201e72be4266d9bfe6a9a1e25919f8847c0c6b4f45",
+      "git_blob": "ecc9afdda72f5e6f2c4888d3ef15ef50f82400f9",
       "role": "Automated test coverage; C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares LookupSearchTests"
