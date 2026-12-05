@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "691cc296c512661faa3fc69ec04f08f9cef9e10f",
+  "generated_from_commit": "9c99b72f715787f955778e14f5ee0e6154e0c5b5",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -985,10 +985,10 @@
     },
     {
       "path": "app/SvcApp/Localization.cs",
-      "bytes": 37052,
-      "lines": 981,
-      "sha256": "7ef0983a6744094fd5b8a1a1cbc1a79f31d8d12548c7fd82c84b4426ee93c2ad",
-      "git_blob": "e18172557d2744fd61505257620126e441aad1bc",
+      "bytes": 37207,
+      "lines": 982,
+      "sha256": "4795787aa7d98ee74bf6036603b1f3da69cdd13d85f33b1e12b77650fc762887",
+      "git_blob": "09a9be2b6583f445f6cf00a4962251116fe5d884",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Resolves the one active language used by localization, window direction, and alignment. Live catalog state wins; the application command and persisted preference are bootstrap fallbacks only."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 639988,
       "lines": 14971,
-      "sha256": "259ef8b2d150f7bac484940d55c4a9109356ce190a6f7a8a6ee270d9adac1159",
-      "git_blob": "3082dbb9b88028bc2be6e020140e38611ccc0685",
+      "sha256": "b0c7e1ebe7442d350dd8789474f3dccc7fa428f0a49519beb45d05bdf9fbdd50",
+      "git_blob": "90cb3964710e18e2f90e33f752bc4fb6aa8a98fb",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "e718b8727667ec32201d6fd45e136326b18452398c2f546dd6744a5195cce242",
-      "git_blob": "6e19a720621f539ba2a2af864c7fb134a91b2e51",
+      "sha256": "5d0bef99b55b5a81054ab32d386db1276cfa7fc00f8f5dfd4cb86a7e32f273d8",
+      "git_blob": "58e6042cf77f23a0f6530760fbed33c03b837154",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 221995,
       "lines": 870,
-      "sha256": "a1b15d97aecdfa684bd14a928d9106403c69bd5064dd7425bb1edb484da2bc92",
-      "git_blob": "71f3fe78d0bd1d87e4f4ca44826f425706bd88c1",
+      "sha256": "0727183d72316b7f0d48599ed6a840c00add189c9b2ce6e17b8522a113aafb64",
+      "git_blob": "de25ce804682b92ee855c1f61d60275a9ae67677",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365106,
       "lines": 11898,
-      "sha256": "6a2008f0ca1733579e18868118a40c6e3a5d80fd4cf320fb65a05dedf5102c3e",
-      "git_blob": "901961140b4ee5dac12f3715f88b71f0972f88b4",
+      "sha256": "6ce36d85bce4e0e6adf136e798247ce9b85876a9bfdd7e185da412edeadf974a",
+      "git_blob": "529c36c7e55104c1b7f6c7e74be1013fa5a9f8b5",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -4025,10 +4025,10 @@
     },
     {
       "path": "docs/MSBench.md",
-      "bytes": 16955,
-      "lines": 136,
-      "sha256": "046b5ac7d7ee58c989939f9cdf05c70ce493807bab90662b8a837c4e3dbe783a",
-      "git_blob": "78d5ab9ec52b3f7a3694f7116c6a6c1fc50579d1",
+      "bytes": 17876,
+      "lines": 140,
+      "sha256": "df6db1b27342eb678cb93768b47aeb09f08ab0ef873cad1df03c35d93ac65b65",
+      "git_blob": "f9d988d673f5322451c28df3441f69e6b5ebfde6",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Microsoft Product Engineering Benchmark"
@@ -6514,6 +6514,16 @@
       "description": ".NET project/build configuration"
     },
     {
+      "path": "tests/Kern.Tests/LangDirT.cs",
+      "bytes": 2480,
+      "lines": 81,
+      "sha256": "ea69a068dc39198fdb4dc6b3ffd24580691f62eb1c28c923a90924f2e6a8988a",
+      "git_blob": "32239d5c9a9299d79839ea34c22d7ab76d7b1584",
+      "role": "C# source; inspect declarations and callers for semantic impact",
+      "area": "Automated regression, contract and integration tests",
+      "description": "Declares LanguageDirectionTests"
+    },
+    {
       "path": "tests/Kern.Tests/LicT.cs",
       "bytes": 23627,
       "lines": 567,
@@ -6835,10 +6845,10 @@
     },
     {
       "path": "tests/Kern.Tests/UsrPfT.cs",
-      "bytes": 6301,
-      "lines": 174,
-      "sha256": "73ae60091dc9ca26a1f351b8c5bd953312b09982d4aaa5e1bfea086fbc82575e",
-      "git_blob": "a733472b028059b8a4db0de4b0275463e5f5b8ee",
+      "bytes": 6321,
+      "lines": 175,
+      "sha256": "962b6f13877de1f57917c0d62a4435e5109bb78f1e5c9372103cec0562bd2f6c",
+      "git_blob": "5c136a8d6415302a782d9df5d1dcc923eaf44ff8",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares UsrPrefTests"
