@@ -1,12 +1,12 @@
 {
   "schema_version": 3,
-  "generated_from_commit": "d6283e4df8b816d17724af687447d65067e3e9e6",
+  "generated_from_commit": "8092c18c64b354020775cf329de5e741011fee77",
   "analyzer": "Roslyn C# semantic symbol binding, WPF XAML class/resource/source references, and local C/C\u002B\u002B include resolution",
   "scope": {
     "csharp_files": 457,
     "xaml_files": 30,
     "native_files": 25,
-    "resolved_symbol_nodes": 540103,
+    "resolved_symbol_nodes": 541247,
     "csharp_files_included": "All tracked C# source files across the repository, including app/, src/, tests/, tools/, svc/, dev/ and root entry points. Historical archive snapshots and generated build output are excluded.",
     "limitation": "Best-effort cross-project Roslyn binding plus local C/C\u002B\u002B include resolution. Unresolved external/package/WPF symbols, project-specific build constants, conditional includes and compiler include paths may prevent some bindings. Reflection, runtime DI registration, generated code, dynamic resource keys and runtime-composed paths may be absent."
   },
@@ -569,6 +569,8 @@
       "App.xaml.cs",
       "app/SvcApp/AppHost.cs",
       "app/SvcApp/ErrorCatalog.cs",
+      "app/SvcApp/IServices.cs",
+      "app/Views/F2WinUi.cs",
       "src/Dom/ErrorCodes.cs"
     ],
     "app/SvcApp/MatGroupRepo.cs": [
@@ -1115,6 +1117,7 @@
       "app/Views/AppState.cs",
       "app/Views/CoaWin.xaml.cs",
       "app/Views/CstCard.cs",
+      "app/Views/F2WinUi.cs",
       "app/Views/HelpWin.cs",
       "app/Views/InfoWin.cs",
       "app/Views/JrnWin.cs",
@@ -4495,6 +4498,9 @@
       "app/Themes/ShMenu.xaml",
       "app/Themes/VisuId.xaml"
     ],
+    "app/Themes/VisuId.xaml": [
+      "App.xaml"
+    ],
     "app/Views/AccCard.xaml": [
       "app/Themes/VisuId.xaml",
       "app/Views/AccCard.xaml.cs"
@@ -4543,6 +4549,7 @@
       "app/Views/DatWin.xaml.cs"
     ],
     "app/Views/Lang.xaml": [
+      "App.xaml",
       "app/Themes/VisuId.xaml",
       "app/Views/Lang.xaml.cs"
     ],
@@ -4596,6 +4603,7 @@
       "app/Views/SerWin.xaml.cs"
     ],
     "app/Views/SplWin.xaml": [
+      "App.xaml",
       "app/Themes/VisuId.xaml",
       "app/Views/SplWin.xaml.cs"
     ],
@@ -4717,14 +4725,17 @@
   },
   "reverse_dependents": {
     "App.xaml": [
+      "app/Themes/VisuId.xaml",
       "app/Views/BkpWin.xaml",
       "app/Views/CatWin.xaml",
       "app/Views/ColChW.xaml",
       "app/Views/ComWin.xaml",
+      "app/Views/Lang.xaml",
       "app/Views/LogWin.xaml",
       "app/Views/MatCard.xaml",
       "app/Views/MWin.xaml",
       "app/Views/RstCoW.xaml",
+      "app/Views/SplWin.xaml",
       "app/Views/StpWiz.xaml"
     ],
     "App.xaml.cs": [
@@ -5801,6 +5812,7 @@
       "app/SvcApp/Entitlements.cs",
       "app/SvcApp/ErrorCatalog.cs",
       "app/SvcApp/Inventory.cs",
+      "app/SvcApp/Localization.cs",
       "app/SvcApp/Online.cs",
       "app/SvcApp/PrefReset.cs",
       "app/SvcApp/RcyBnS.cs",
@@ -6918,12 +6930,14 @@
       "app/SvcApp/RibbonNav.cs"
     ],
     "app/Views/F2WinUi.cs": [
+      "app/SvcApp/Localization.cs",
       "app/SvcApp/VisuId.cs",
       "app/Views/ActLgW.cs",
       "app/Views/AddonsWin.cs",
       "app/Views/AssetWin.cs",
       "app/Views/BankRecWin.cs",
       "app/Views/BarWin.cs",
+      "app/Views/BaseWin.cs",
       "app/Views/BatSrW.cs",
       "app/Views/BcdDesWin.cs",
       "app/Views/BcdGenWin.cs",
@@ -9351,7 +9365,7 @@
   },
   "xaml_metrics": {
     "xaml_class_links": 27,
-    "resource_key_links": 1194,
+    "resource_key_links": 1236,
     "source_path_links": 0
   },
   "native_metrics": {
