@@ -1,5 +1,6 @@
 using System.Data.Common;
 using System.Globalization;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using Npgsql;
 using ShouTech.Domain;
@@ -379,11 +380,71 @@ public sealed class PosRepository : IPosRepository
         RequireCompany(companyId);
         if (limit <= 0) limit = 60;
         if (limit > 500) limit = 500;
-        var text = (term ?? string.Empty).Trim();
+        var text = NormalizeSearchTerm(term ?? string.Empty);
         await using var connection = CreateConnection();
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         var deleted = _provider == "PostgreSQL" ? "COALESCE(is_deleted, false) = false" : "COALESCE(is_deleted, 0) = 0";
         var activeStockBalance = _provider == "PostgreSQL" ? "sb.is_deleted = FALSE" : "COALESCE(sb.is_deleted, 0) = 0";
+
+        static string NormalizeSearchTerm(string value)
+        {
+            var source = value.Trim().Normalize(NormalizationForm.FormD);
+            var result = new StringBuilder(source.Length);
+            foreach (var character in source)
+            {
+                var category = CharUnicodeInfo.GetUnicodeCategory(character);
+                if (category is UnicodeCategory.NonSpacingMark
+                    or UnicodeCategory.SpacingCombiningMark
+                    or UnicodeCategory.EnclosingMark
+                    || character == '\u0640')
+                    continue;
+
+                var normalized = character switch
+                {
+                    '\u0622' or '\u0623' or '\u0625' or '\u0671' => '\u0627',
+                    '\u0649' => '\u064A',
+                    _ => char.ToLowerInvariant(character)
+                };
+                result.Append(normalized);
+            }
+            return result.ToString().Normalize(NormalizationForm.FormC);
+        }
+
+        static string SearchColumn(string column)
+        {
+            var expression = $"LOWER(COALESCE({column}, ''))";
+            var alef = '\u0627';
+            foreach (var variant in new[] { '\u0622', '\u0623', '\u0625', '\u0671' })
+                expression = $"REPLACE({expression}, '{variant}', '{alef}')";
+            expression = $"REPLACE({expression}, '\u0649', '\u064A')";
+            for (var mark = '\u064B'; mark <= '\u065F'; mark++)
+                expression = $"REPLACE({expression}, '{mark}', '')";
+            expression = $"REPLACE(REPLACE({expression}, '\u0670', ''), '\u0640', '')";
+            return expression;
+        }
+
+        var searchColumns = new[]
+        {
+            "code", "name", "pos_name", "short_name", "search_name",
+            "alt_code", "old_code", "supplier_code", "customer_code",
+            "manufacturer_code", "hs_code", "gtin", "sku_external",
+            "unit1_barcode", "unit2_barcode", "unit3_barcode", "unit4_barcode", "unit5_barcode",
+            "group_code", "category", "sub_category", "brand", "model", "color",
+            "size_spec", "grade", "class1", "class2", "class3", "class4", "class5",
+            "product_line", "abc_class", "season", "item_type", "manufacturer",
+            "brand_owner", "catalogue_ref", "origin_country", "tags"
+        };
+        var predicates = string.Join(" OR ", searchColumns.Select(column => $"{SearchColumn(column)} LIKE @like"));
+        var exactColumns = new[]
+        {
+            "code", "alt_code", "old_code", "gtin", "sku_external",
+            "unit1_barcode", "unit2_barcode", "unit3_barcode", "unit4_barcode", "unit5_barcode"
+        };
+        var exactPredicates = string.Join(" OR ", exactColumns.Select(column => $"{SearchColumn(column)} = @term"));
+        var orderBy = text.Length == 0
+            ? "code"
+            : $"CASE WHEN ({exactPredicates}) THEN 0 ELSE 1 END, code";
+
         var sql = $"""
             SELECT material_id, code,
                    COALESCE(NULLIF(pos_name,''), NULLIF(name,''), code),
@@ -401,17 +462,8 @@ public sealed class PosRepository : IPosRepository
                          AND {activeStockBalance}), 0)
             FROM materials
             WHERE company_id = @company AND {deleted}
-            """ + (text.Length == 0 ? "" : """
-              AND (code LIKE @like OR alt_code LIKE @like OR gtin LIKE @like
-                   OR unit1_barcode LIKE @like OR unit2_barcode LIKE @like OR unit3_barcode LIKE @like
-                   OR name LIKE @like OR pos_name LIKE @like
-                   OR short_name LIKE @like OR search_name LIKE @like)
-            """) + $"""
-            ORDER BY {(text.Length == 0 ? "code" : """
-                CASE WHEN code = @term OR alt_code = @term OR gtin = @term
-                      OR unit1_barcode = @term OR unit2_barcode = @term OR unit3_barcode = @term
-                     THEN 0 ELSE 1 END, code
-                """)}
+            """ + (text.Length == 0 ? string.Empty : $" AND ({predicates})") + $"""
+            ORDER BY {orderBy}
             LIMIT {limit}
             """;
         await using var command = CreateCommand(connection, null, sql);
@@ -419,7 +471,7 @@ public sealed class PosRepository : IPosRepository
         Add(command, "@warehouse", warehouseId.HasValue ? warehouseId.Value : DBNull.Value);
         if (text.Length > 0)
         {
-            Add(command, "@like", "%" + text + "%");
+            Add(command, "@like", $"%{text}%");
             Add(command, "@term", text);
         }
         var result = new List<PosProduct>();
@@ -898,7 +950,7 @@ public sealed class PosRepository : IPosRepository
         // payment_methods company_id '' = global shape).
         var byCode = new Dictionary<string, PosPaymentMethod>(StringComparer.OrdinalIgnoreCase);
         await using var command = CreateCommand(connection, transaction, $"""
-            SELECT code, name_en, name, kind, gl_account_code, settlement_bank_code,
+            SELECT code, name_en, name_ar, kind, gl_account_code, settlement_bank_code,
                    commission_pct, commission_cap, commission_account_code, requires_reference,
                    shortcut, pos_sort_order, company_id
             FROM payment_methods
@@ -914,7 +966,7 @@ public sealed class PosRepository : IPosRepository
             {
                 Code = ReadString(reader, 0) ?? string.Empty,
                 NameEn = ReadString(reader, 1) ?? string.Empty,
-                Name = ReadString(reader, 2),
+                NameAr = ReadString(reader, 2),
                 Kind = ReadString(reader, 3) ?? "Other",
                 GlAccountCode = ReadString(reader, 4),
                 SettlementBankCode = ReadString(reader, 5),
