@@ -115,7 +115,7 @@ public sealed class PickWin : BaseWin
         _grid.ItemsSource = LookupSearch.Rank(
             _items,
             filter,
-            item => item.Name,
+            item => $"{item.Name} {item.SearchText}",
             item => item.Code);
     }
 
