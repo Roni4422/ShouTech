@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "77d5b07b9891b56ec9ab53c495c8ce7123820d98",
+  "generated_from_commit": "3f6a7f90693202911e1e559b192f0eb335f436bd",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -735,10 +735,10 @@
     },
     {
       "path": "app/SvcApp/CardStore.cs",
-      "bytes": 31128,
-      "lines": 643,
-      "sha256": "7fc144df65a3796d16a109479ba6868f97fd80f48a41fc5935d7289d7133e80c",
-      "git_blob": "5fed3169ef7e5a7ed673cb52d3a963e376f4a075",
+      "bytes": 31419,
+      "lines": 646,
+      "sha256": "ed71ef4c1a5fb6240a7aeb9b7087d9f5d4faeba50b6bf0714605f5173eb8227a",
+      "git_blob": "457a026841bbd8910629f38d5d0b5954ecec47b3",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Persistence for the master-data card windows (CurCard, RepCard) and the manufacturing order window (MfgWin), backed by the tables created in migration 050 (currencies, currency_rates, sales_reps, sales_rep_targets, manufacturing_orders, man"
@@ -2485,10 +2485,10 @@
     },
     {
       "path": "app/Views/PickWin.cs",
-      "bytes": 4722,
+      "bytes": 4745,
       "lines": 130,
-      "sha256": "84d26b625c790a6ef25e70b39984ccf89bd7afebd12abc5e977b33d9dbe49cdb",
-      "git_blob": "10833b43242fb6a3801f8803e35478dfcada6940",
+      "sha256": "9b492fe6718c101e41c98bdf7de87137aec9af40dd69b7ed860ac27a43b219e3",
+      "git_blob": "309393ba4c97352799f1f181bc32dc274f147f29",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Generic code+name picker for header lookup fields whose schedule has no dedicated search window (currencies, sales reps, cost centers, warehouses, tax codes). The caller supplies the rows from the field's real table; typing filters by code "
@@ -3835,10 +3835,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 642246,
-      "lines": 15017,
-      "sha256": "8755cda98b9c51afae03c4f9930f2e4b442fe4a75c590f52cd3c54f3c8c43d90",
-      "git_blob": "52e0eae943199cf83e65e50d5a9733aa49edfad9",
+      "bytes": 642517,
+      "lines": 15025,
+      "sha256": "42507f05926bb4ced3f590f0b19c4475fa847fa52a2601caebb60e962e098657",
+      "git_blob": "74244bf46276115beca4d158a03974f7c2d7f860",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2662,
       "lines": 59,
-      "sha256": "1c00a632ab57d9428cb94a27b25717da84afd437df5de9c91469b242df49c061",
-      "git_blob": "760f3cbbce4d48d75d2a35e001c92c03bcc33cf1",
+      "sha256": "079a8d4d84275e05b7255b4cc4590b98626943170281ade55c0d368578d9ccb8",
+      "git_blob": "30e1f0427a4fa16c62f003a9e95c6e58fbfe6e05",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3857,8 +3857,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 222903,
       "lines": 873,
-      "sha256": "8f4e4f5f2bd65a91c722df848ca6f0c9ac44bdf926d7f8c2de61cead3dd20fde",
-      "git_blob": "8cdc3b434b98de01a440892bb672cdf2d5a5873d",
+      "sha256": "3494218a86a1096b01894148bf223705bce729016fc49d7f7ac4591ff4ad3df3",
+      "git_blob": "234da196f9f7c132d22c9ef46903c3751cf6508b",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3867,8 +3867,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 366543,
       "lines": 11942,
-      "sha256": "b46df844b1f24777b176f34e9dc142a3977f78376c25415d9f0c71ce06ef0156",
-      "git_blob": "a4f3c4837a97849e34afeac5be9016f148bbe256",
+      "sha256": "8186fd1eca8717649ccb419794aa093c47e331d74eeb3499f3223b8cfcc7041c",
+      "git_blob": "af1f1f0ffc2c46f93b51259ef616f737d926dfe9",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -6045,10 +6045,10 @@
     },
     {
       "path": "src/Infra/MstCdR.cs",
-      "bytes": 132475,
-      "lines": 2137,
-      "sha256": "2c991c655d6b9da289d44deb9ad41fa7b89edad440416c26123da51ec0a2dcde",
-      "git_blob": "78f9844d9f47b8d6a251e8d5b3ab35b7371fad12",
+      "bytes": 136253,
+      "lines": 2207,
+      "sha256": "7cfd92b9934edb3fb1f0bc2adb7e7787fe19065bb04191deaa3f03e8997210ae",
+      "git_blob": "220747f218cf7096fbfaebd1a989fa127989098f",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Database providers and infrastructure adapters",
       "description": "Provider-neutral MasterCard persistence (SQLite + PostgreSQL), following the ProjectRepository patterns: parameterized SQL only, company scoping on every statement, soft deletes, and single-transaction writes with an in-transaction uniquene"
@@ -6605,10 +6605,10 @@
     },
     {
       "path": "tests/Kern.Tests/MstCdT.cs",
-      "bytes": 40615,
-      "lines": 657,
-      "sha256": "d765853831654be5b3152fa20a5a8cbb022ef097a958994c1f3a333333125565",
-      "git_blob": "58cdfc7f1b20a73dab28b7917ffb9a51198c91e7",
+      "bytes": 43076,
+      "lines": 711,
+      "sha256": "407c44eb55f984f5ea2967ffd45a3936d5922a9f0933afae228b091fd1dab468",
+      "git_blob": "42c80d3f3703e67126c433dc41b4a95dfdfa5d65",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Chunk B (master cards) coverage: service-layer validation with a fake repository (following Phase3ServiceTests), plus real SQLite repository tests against a temp-file database whose schema comes from migration 031 and the core journal/party"
