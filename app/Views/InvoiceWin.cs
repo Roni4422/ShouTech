@@ -97,6 +97,7 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
     /// against parties; the search button opens PartySearchWin. The
     /// resolved code/name/id live on the document.</summary>
     private readonly TextBox _txtParty = new();
+    private LookupSuggest<Party>? _partySuggest;
     private readonly TextBox _txtSalesRep = new();
     private readonly TextBox _txtWarehouse = new();
     /// <summary>Step 9: destination warehouse — StockTransfer mode only.
@@ -301,6 +302,33 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
 
     private void WireEvents()
     {
+        _partySuggest = new LookupSuggest<Party>(
+            _txtParty,
+            async query =>
+            {
+                var service = AppHost.MasterCards;
+                if (service is null)
+                    return Array.Empty<Party>();
+                var kind = _doc.IsSalesSide ? PartyKinds.Customer : PartyKinds.Supplier;
+                return await service.SearchPartiesAsync(CurrentCompanyCode, kind, query);
+            },
+            party =>
+            {
+                var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(party.NameAr)
+                    ? party.NameAr
+                    : party.NameEn;
+                return $"{name}  |  {party.Code}  |  {party.Phone}";
+            },
+            party =>
+            {
+                var name = string.Equals(App.CurrentLanguageCode, "ar", StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(party.NameAr)
+                    ? party.NameAr
+                    : party.NameEn;
+                ApplyParty(party.LedgerId > 0 ? party.LedgerId : null, party.Code, name);
+            });
+
         _txtParty.LostFocus += (_, _) => ResolveParty();
         _txtCurrency.LostFocus += (_, _) => ResolveCurrencyField(fromSearch: false);
         _txtTax.LostFocus += (_, _) => ResolveTaxField(fromSearch: false);
