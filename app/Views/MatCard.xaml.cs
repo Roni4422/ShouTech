@@ -1872,6 +1872,30 @@ public partial class MatCard : BaseWin, IInfoContextProvider
         TxtName.Focus();
     }
 
+    private void Category_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_isNew || !_isEditing
+            || !ShouTech.App.Configuration.UsrPref.Load().CardCodeIncrement)
+            return;
+
+        try
+        {
+            var categoryCode = GetComboKey(CmbCategory)?.Trim() ?? string.Empty;
+            TxtCode.Text = ToWesternDigits(
+                string.IsNullOrWhiteSpace(categoryCode)
+                    ? MatRepo.PreviewCode()
+                    : MatRepo.PreviewCodeForCategory(categoryCode));
+        }
+        catch (Exception ex)
+        {
+            AppHost.Errors.Report(ErrorCodes.WindowOperationFailed, ex, "MatCard.xaml.Category_SelectionChanged");
+            TxtCode.Clear();
+            MessageBox.Show(this,
+                L("MatCard.ErrNumberGeneration", "A new material number could not be generated. Check the company database and numbering configuration, then try again."),
+                Title, MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
         if (_currentId == 0) return;
