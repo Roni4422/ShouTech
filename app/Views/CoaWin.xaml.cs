@@ -182,7 +182,7 @@ public partial class CoaWin : BaseWin, IInfoContextProvider
     protected override void OnRestoreWindowState()
     {
         base.OnRestoreWindowState();
-        if (Width > Height)
+        if (_pickerMode || _directoryMode || Width > Height)
             return;
 
         var area = SystemParameters.WorkArea;
