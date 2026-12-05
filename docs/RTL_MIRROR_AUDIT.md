@@ -454,10 +454,11 @@ been run; nothing in this document claims it.
 The active language is now resolved through one ordered contract:
 1. The live localization catalog language (the strings currently displayed).
 2. The application language command/current-language state during bootstrap.
-3. The persisted user preference as a last-resort bootstrap fallback.
-4. English when none is available.
+3. At startup, an explicitly selected user language (UsrPref.Lang when LangSet is true).
+4. If the user has not selected a language, AppCfgSvc.Languages.Default.
+5. English when none is available or the configured value is unsupported.
 
-Language resource JSON files provide translated text only; they do not independently set RTL/LTR. ShellContext.LanguageCode, LangDirSv.ApplyToWindow, and the RTL sense pass now use the same resolver. A stale language stamp on the main window no longer overrides the live catalog when another window opens. Language changes apply immediately when already on the UI dispatcher; cross-thread changes are dispatched to it.
+The company metadata field Company.DefaultLanguage is not the global UI language. Language resource JSON files provide translated text only; they do not independently set RTL/LTR. The first-run language picker now preselects the configured default, and ribbon language changes persist LangSet=true so the application default cannot overwrite a later user choice. ShellContext.LanguageCode, LangDirSv.ApplyToWindow, and the RTL sense pass now use the same resolver. A stale language stamp on the main window no longer overrides the live catalog when another window opens. Language changes apply immediately when already on the UI dispatcher; cross-thread changes are dispatched to it.
 
 Regression tests cover source precedence and culture-code normalization. This proves resolver behavior, not visual RTL correctness; Windows runtime screenshots and control-by-control verification remain required.
 
