@@ -793,6 +793,10 @@ internal static class MatRepo
     internal sealed class MatSupplier { public long Id { get; set; } public string SupplierCode { get; set; } = ""; public string? SupplierItemCode { get; set; } public int LeadTimeDays { get; set; } public decimal MinOrderQty { get; set; } public bool IsPreferred { get; set; } }
 
 
+    internal sealed record MatLookupRec(
+        long Id, string Code, string Name, string ShortName,
+        string SearchName, string AltCode, string Gtin, string SupplierCode);
+
     public static void EnsureSchema()
     {
         var cs = DatabaseRuntime.GetConnectionString();
@@ -872,6 +876,64 @@ internal static class MatRepo
                 Quantity = Convert.ToDecimal(reader.GetValue(5), CultureInfo.InvariantCulture),
                 AverageCost = Convert.ToDecimal(reader.GetValue(6), CultureInfo.InvariantCulture)
             });
+        }
+        return rows;
+    }
+
+    /// <summary>
+    /// Searches only the current company's live material rows and returns
+    /// a small lookup projection. Full material data is loaded only after
+    /// the user selects a result.
+    /// </summary>
+    public static List<MatLookupRec> SearchLookup(string query, int limit = 8)
+    {
+        var normalized = LookupSearch.Normalize(query);
+        if (normalized.Length == 0)
+            return new();
+        var cs = DatabaseRuntime.GetConnectionString();
+        if (string.IsNullOrWhiteSpace(cs))
+            return new();
+
+        EnsureSchema();
+        using var connection = Open(cs);
+        using var command = connection.CreateCommand();
+
+        static string SearchColumn(string column) =>
+            $"REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(COALESCE({column}, '')), 'أ', 'ا'), 'إ', 'ا'), 'آ', 'ا'), 'ٱ', 'ا'), 'ى', 'ي'), 'ـ', '')";
+
+        var columns = new[] { "code", "name", "short_name", "search_name", "alt_code", "gtin", "supplier_code" };
+        var predicates = string.Join(" OR ", columns.Select(column => $"{SearchColumn(column)} LIKE $query"));
+        command.CommandText = $"""
+            SELECT material_id, code, name, short_name, search_name, alt_code, gtin, supplier_code
+            FROM materials
+            WHERE company_id=$company AND is_deleted=0 AND ({predicates})
+            ORDER BY CASE
+                WHEN {SearchColumn("code")}=$exact THEN 0
+                WHEN {SearchColumn("code")} LIKE $prefix THEN 1
+                WHEN {SearchColumn("name")} LIKE $prefix THEN 2
+                ELSE 3 END,
+                code
+            LIMIT $limit;
+            """;
+        Add(command, "$company", AppState.CurrentCompanyCode ?? string.Empty);
+        Add(command, "$query", $"%{normalized}%");
+        Add(command, "$exact", normalized);
+        Add(command, "$prefix", $"{normalized}%");
+        Add(command, "$limit", Math.Clamp(limit, 1, 50));
+
+        var rows = new List<MatLookupRec>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            rows.Add(new MatLookupRec(
+                Convert.ToInt64(reader.GetValue(0), CultureInfo.InvariantCulture),
+                Convert.ToString(reader.GetValue(1), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(2), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(3), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(4), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(5), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(6), CultureInfo.InvariantCulture) ?? string.Empty,
+                Convert.ToString(reader.GetValue(7), CultureInfo.InvariantCulture) ?? string.Empty));
         }
         return rows;
     }
