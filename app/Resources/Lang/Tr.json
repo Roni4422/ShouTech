@@ -3881,7 +3881,7 @@
     "TrialEnds": "Deneme bitişi",
     "ActivationRequest":"Özel paket iste",
     "CustomPackage": "Özel modül paketi",
-    "CustomPackageHint": "Temel ERP modülleri otomatik olarak dahildir. Özel paket istemek için ek modülleri seçin. Tedarikçi ticari siparişi onaylar ve imzalı lisans oluşturur; lisans içe aktarılana kadar hiçbir modül etkinleştirilmez.",
+    "CustomPackageHint": "Temel ERP modülleri otomatik olarak dahildir. Mevcut lisanslı modüller yükseltme isteklerinde korunur. Özel paket istemek için ek modülleri seçin. Tedarikçi ticari siparişi onaylar ve imzalı lisans oluşturur; lisans içe aktarılana kadar hiçbir modül etkinleştirilmez.",
     "Module": {"CRM":"CRM","HR":"İnsan kaynakları","MFG":"Üretim","POS":"Satış noktası","AI":"Yapay zeka desteği","ADV_RPT":"Gelişmiş raporlar"},
     "ActivationRequestAskOnline": "Etkinleştirme isteği şimdi sunucuya gönderilsin mi? Dosya olarak kaydetmek için Hayır'ı seçin.",
     "ActivationRequestSaved": "Etkinleştirme isteği kaydedildi. Dosyayı tedarikçinize gönderin; gelen etkinleştirme dosyasını içe aktarın.",
