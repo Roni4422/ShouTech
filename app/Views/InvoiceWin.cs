@@ -2274,7 +2274,9 @@ public sealed class InvoiceWin : BaseWin, IWindowMode, IInfoContextProvider
         var actions = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Right,
+            HorizontalAlignment = FlowDirection == FlowDirection.RightToLeft
+                ? HorizontalAlignment.Left // FlowAlign
+                : HorizontalAlignment.Right, // FlowAlign
             Margin = new Thickness(0, 8, 0, 0)
         };
         var choose = new Button
