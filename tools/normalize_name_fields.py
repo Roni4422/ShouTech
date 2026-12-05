@@ -34,6 +34,7 @@ def replace_identifiers(text: str) -> str:
     text = SNAKE_RE.sub("name", text)
     text = PASCAL_RE.sub("Name", text)
     text = CAMEL_RE.sub("name", text)
+    text = CONTROL_RE.sub("_txtName", text)
     text = UPPER_RE.sub("NAME", text)
     return text
 
@@ -141,7 +142,7 @@ def audit_no_legacy_identifiers(paths: list[Path]) -> None:
             text = raw.decode("utf-8-sig")
         except UnicodeDecodeError:
             continue
-        if SNAKE_RE.search(text) or PASCAL_RE.search(text) or CAMEL_RE.search(text) or UPPER_RE.search(text):
+        if SNAKE_RE.search(text) or PASCAL_RE.search(text) or CAMEL_RE.search(text) or CONTROL_RE.search(text) or UPPER_RE.search(text):
             failures.append(str(path.relative_to(ROOT)))
 
     if failures:
