@@ -82,6 +82,7 @@ public sealed class ChqWin : BaseWin, IWindowMode
     private DataGridTextColumn _statusColumn = null!;
     private DataGridTextColumn _memoColumn = null!;
     private LookupSuggest<AccRepo.AccRec>? _accountSuggest;
+    private LookupSuggest<AccRepo.AccRec>? _boxAccountSuggest;
     private IReadOnlyList<AccRepo.AccRec>? _accountLookupCache;
     private readonly ObservableCollection<ChqVm> _cheques = new();
     private bool _saved;
@@ -222,6 +223,22 @@ public sealed class ChqWin : BaseWin, IWindowMode
         AddFormField(headerForm, 0, 0, "Vouchers.VoucherNo", _txtDocNo);
         AddFormField(headerForm, 0, 1, "Vouchers.Date", _dtDate);
         AddFormField(headerForm, 0, 2, "Vouchers.Treasury", _txtBox);
+        _boxAccountSuggest = new LookupSuggest<AccRepo.AccRec>(
+            _txtBox,
+            query => Task.Run<IReadOnlyList<AccRepo.AccRec>>(() =>
+            {
+                _accountLookupCache ??= AccRepo.LoadAll()
+                    .Where(account => string.Equals(account.PostingMode, "Postable", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                return LookupSearch.Rank(
+                    _accountLookupCache,
+                    query,
+                    account => $"{account.Code} {account.Name} {account.NameEn}",
+                    account => account.Code,
+                    take: 8);
+            }),
+            account => $"{account.Name}  |  {account.Code}",
+            account => _txtBox.Text = account.Code);
         AddFormField(headerForm, 0, 3, "Vouchers.Currency", _txtCur);
         AddFormField(headerForm, 1, 0, "Vouchers.Memo", _txtMemo, spanPairs: 2);
         AddFormField(headerForm, 1, 2, "Cheques.DepositBankAccount", _txtDepositBank);
