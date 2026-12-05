@@ -293,6 +293,10 @@ internal sealed class GridSearchBehavior
         _grid.Focus();
     }
 
-    private void OnGridUnloaded(object sender, RoutedEventArgs e) => Dispose();
+    private void OnGridUnloaded(object sender, RoutedEventArgs e)
+    {
+        _debounce.Stop();
+        _popup.IsOpen = false;
+    }
 
 }
