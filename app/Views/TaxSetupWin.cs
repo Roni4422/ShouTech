@@ -3,6 +3,7 @@ using System.Collections;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using WpfApp = System.Windows.Application;
 using System.Windows.Controls;
 using System.Windows.Data;
 using ShouTech.App.Services;
@@ -151,7 +152,7 @@ public sealed class TaxSetupWin : BaseWin
             var propType = Nullable.GetUnderlyingType(e.PropertyType) ?? e.PropertyType;
             if ((propType == typeof(decimal) || propType == typeof(double) || propType == typeof(int) || propType == typeof(long))
                 && e.Column is DataGridBoundColumn bound
-                && Application.Current?.TryFindResource("VisuDataGridNumericCellStyle") is Style numericStyle)
+                && WpfApp.Current?.TryFindResource("VisuDataGridNumericCellStyle") is Style numericStyle)
             {
                 bound.CellStyle = numericStyle;
             }
