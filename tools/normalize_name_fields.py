@@ -7,7 +7,6 @@ regenerated, so databases created with the previous migration set must be rebuil
 
 from __future__ import annotations
 
-import hashlib
 import re
 import subprocess
 import sys
@@ -146,8 +145,7 @@ def main() -> int:
         check=True,
     )
 
-    current_paths = tracked_files()
-    audit_no_legacy_identifiers(current_paths)
+    audit_no_legacy_identifiers(tracked_files())
 
     print(f"normalize_name_fields: changed {len(changed_files)} tracked files")
     for path in changed_files:
