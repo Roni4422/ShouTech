@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "ae3ba019721bc6ac50c4110c3f92f678c5c04011",
+  "generated_from_commit": "4875a80945999b2f2a59396d4f249e4b4ad9423c",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -925,10 +925,10 @@
     },
     {
       "path": "app/SvcApp/Inventory.cs",
-      "bytes": 154986,
-      "lines": 3200,
-      "sha256": "f98128390b86424b8e130543f54410f8c52fda2263f809fa4044ef64f905631d",
-      "git_blob": "f24b2ce97970389b17f67449545afac73bcca58f",
+      "bytes": 155933,
+      "lines": 3218,
+      "sha256": "4d85fef2ebf49c294f73d344f58ba02a9a6629acc4af59f755732851fb34acd9",
+      "git_blob": "8cd11724e8a2965a54aad7bd824d960f13924468",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Enterprise Inventory service. Protected by License (CanWrite + Module INV) and Permissions."
@@ -2255,20 +2255,20 @@
     },
     {
       "path": "app/Views/MatCard.xaml",
-      "bytes": 97699,
-      "lines": 2091,
-      "sha256": "12981db243c7f89451dd8a8d5d1f815cecf2efb1105f69256cd4ec58f68a9a49",
-      "git_blob": "ed668625ba5f60b68222c9040eea85d87446b59e",
+      "bytes": 97783,
+      "lines": 2092,
+      "sha256": "209e9ee99ebd4e2943407a6eb7e8d262df7b2b39cb6904dbbc952a61696c415f",
+      "git_blob": "ee8cf992dc75c02577ecfae1c4df9fc0e4fb20f7",
       "role": "WPF UI or resource markup",
       "area": "WPF windows, pages and module views",
       "description": "WPF markup for ShouTech.App.Views.MatCard"
     },
     {
       "path": "app/Views/MatCard.xaml.cs",
-      "bytes": 104424,
-      "lines": 2539,
-      "sha256": "8e7f504813911aaeb086b51b38c0795441b5e19a29eee9feca1e8a50467e105d",
-      "git_blob": "f3ecfa4913e02b6a22bea9a2eb16522ebadf624f",
+      "bytes": 105473,
+      "lines": 2563,
+      "sha256": "e20964535717225250d41aaed9f78e5815f292f1e1b3d4340d57a076f875560e",
+      "git_blob": "1c00f021753e5d6d616a1fbd1da2264cabf83204",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "WPF windows, pages and module views",
       "description": "Opens the card at a specific material (used by MatDirWin's Open/double-click — previously the selection was discarded and the card always showed the first material in the cache)."
@@ -3817,8 +3817,8 @@
       "path": "docs/FILE_DEPENDENCIES.json",
       "bytes": 639988,
       "lines": 14971,
-      "sha256": "1bd2fdf2d4256483df89c2b9bd7713a880b62b7c5bf1952ba5e200929ab1f9c2",
-      "git_blob": "3a8010fb1d95a6ba9bb190eded8d412f656aa889",
+      "sha256": "259ef8b2d150f7bac484940d55c4a9109356ce190a6f7a8a6ee270d9adac1159",
+      "git_blob": "3082dbb9b88028bc2be6e020140e38611ccc0685",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,8 +3827,8 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "73598fd8aba370c8c6988282e365b09126e069616864ff429082de60044c27e6",
-      "git_blob": "14fd75f3845974d02de12146e559d5949dc20ac4",
+      "sha256": "e718b8727667ec32201d6fd45e136326b18452398c2f546dd6744a5195cce242",
+      "git_blob": "6e19a720621f539ba2a2af864c7fb134a91b2e51",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
@@ -3837,8 +3837,8 @@
       "path": "docs/FILE_INDEX.md",
       "bytes": 221995,
       "lines": 870,
-      "sha256": "e380eb8cd777bd975a4132940e5a376b50f84e18e3e7121085a8ba54d0f64031",
-      "git_blob": "d772561e49b3e481b31bbbf4d590565f96fce32c",
+      "sha256": "a1b15d97aecdfa684bd14a928d9106403c69bd5064dd7425bb1edb484da2bc92",
+      "git_blob": "71f3fe78d0bd1d87e4f4ca44826f425706bd88c1",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
@@ -3847,8 +3847,8 @@
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
       "bytes": 365106,
       "lines": 11898,
-      "sha256": "a84496fbf2ed44d19bfa59929bae1e9168feb7a4552d44b2a4fc5f4cf04596ce",
-      "git_blob": "efe412a8764bfcb72fa2995547a83e875f4ebb1d",
+      "sha256": "6a2008f0ca1733579e18868118a40c6e3a5d80fd4cf320fb65a05dedf5102c3e",
+      "git_blob": "901961140b4ee5dac12f3715f88b71f0972f88b4",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3965,10 +3965,10 @@
     },
     {
       "path": "docs/LICENSING_BUILD.md",
-      "bytes": 16459,
-      "lines": 292,
-      "sha256": "4143d97d2cce82b8fad6a1cc851257cc872a7834bee5e0b39f8ec45f509c40f1",
-      "git_blob": "9096cdc7d2bb4e5fb63cfa42e17efcd732268699",
+      "bytes": 17473,
+      "lines": 301,
+      "sha256": "87fd10f528b558196d42fa0c9011317716b50b14256977d40841de9c6708ac60",
+      "git_blob": "5c465b78ffe8564b789a9ac307704392de7b14e7",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Licensing & protection build (feat/licensing)"
@@ -4015,20 +4015,20 @@
     },
     {
       "path": "docs/MODULE_CATALOG.md",
-      "bytes": 10321,
-      "lines": 106,
-      "sha256": "dc05cafd98a19f4614d5eec092ed8613801022bd2a7b3baca673b6b1cf75d1bf",
-      "git_blob": "b19f61058c51ff8aa868024fea879a6c4ec7bec4",
+      "bytes": 10743,
+      "lines": 108,
+      "sha256": "e43a6e1f9ad3166541e02cabff5a5dc5783adfa9674529591efa3d084ff1ebba",
+      "git_blob": "fc9049187afe7319ec2aacc16a27b3524a6599aa",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech Module Catalog"
     },
     {
       "path": "docs/MSBench.md",
-      "bytes": 15670,
-      "lines": 131,
-      "sha256": "7d333a237d73f6dbd2a6c61d30a1382648ecfebd16fb4c1eebc16be7966cc6ab",
-      "git_blob": "68a349b278c5872c212f7423f24e40657e7eac74",
+      "bytes": 16955,
+      "lines": 136,
+      "sha256": "046b5ac7d7ee58c989939f9cdf05c70ce493807bab90662b8a837c4e3dbe783a",
+      "git_blob": "78d5ab9ec52b3f7a3694f7116c6a6c1fc50579d1",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: Microsoft Product Engineering Benchmark"
@@ -4315,10 +4315,10 @@
     },
     {
       "path": "docs/RTL_MIRROR_AUDIT.md",
-      "bytes": 35867,
-      "lines": 542,
-      "sha256": "1910144cdc15bc0ed21fb53c8c96feeb8895581a04d2ec3cfdee55e23d169c6b",
-      "git_blob": "0bdafe0e99e4c1bea5b22eb01413a410cdab2e14",
+      "bytes": 36107,
+      "lines": 544,
+      "sha256": "1b35ebff4daa85a7d46b64656880bed5b46b6023bfdc7a18d5a135c5e87dc5a6",
+      "git_blob": "e1e1765b249dbcb027a550e68daab45acd01aa07",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: RTL whole-window mirroring audit (owner directive 2026-11-24 14:55)"
@@ -6585,10 +6585,10 @@
     },
     {
       "path": "tests/Kern.Tests/MtCdTt.cs",
-      "bytes": 20319,
-      "lines": 460,
-      "sha256": "be0173704fd6726d4a902e4d0fb91e495f6e4485691770bb43730141d8035725",
-      "git_blob": "80542bad1b66bdd36a09fdc62677677709ed9632",
+      "bytes": 21936,
+      "lines": 502,
+      "sha256": "aac25bbd0c3c9fa86a3358677854764625d5dcb21054996b3a4ecef237b86083",
+      "git_blob": "c54dd8fef5339e98be3f1830f7ed38531249bd91",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Material-card persistence round-trip facts (owner audit, 2026-11-17): every field the card collects must come back from MatRepo.LoadById unchanged, and one material's child rows (specifications, extra barcodes, price lines, suppliers) must "
@@ -6637,8 +6637,8 @@
       "path": "tests/Kern.Tests/PgChT.cs",
       "bytes": 20200,
       "lines": 491,
-      "sha256": "13315c6d13e3eafddec7d62413157650ff7c2db61c5546a7725b693787d06f49",
-      "git_blob": "74026bd1201638f59b8b3f88b5f2eb10cb173065",
+      "sha256": "adaabaea978da2942b0a4dc5d013710a09d6ad6f90471f79a3fa5be93784bfe8",
+      "git_blob": "96be7e8b8042bbb35ac300938e339d6daf9431fe",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares PgChoiceTests"
@@ -6835,10 +6835,10 @@
     },
     {
       "path": "tests/Kern.Tests/UsrPfT.cs",
-      "bytes": 6147,
-      "lines": 170,
-      "sha256": "dec65685f6165e13308c2eb8b007755d2c7e31e2011bafb86cccaeff053be92f",
-      "git_blob": "a775d27f402fb426770ef77cfb980fc26d10e063",
+      "bytes": 6301,
+      "lines": 174,
+      "sha256": "73ae60091dc9ca26a1f351b8c5bd953312b09982d4aaa5e1bfea086fbc82575e",
+      "git_blob": "a733472b028059b8a4db0de4b0275463e5f5b8ee",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Automated regression, contract and integration tests",
       "description": "Declares UsrPrefTests"
