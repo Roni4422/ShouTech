@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from_commit": "8092c18c64b354020775cf329de5e741011fee77",
+  "generated_from_commit": "0b44147d77a06a3fa3b209efc8c861a32cc9c963",
   "dependency_method": "Exact repository-relative path literals in tracked UTF-8 text files; not a semantic call graph.",
   "files": [
     {
@@ -25,10 +25,10 @@
     },
     {
       "path": ".github/workflows/db-parity.yml",
-      "bytes": 2899,
-      "lines": 70,
-      "sha256": "bb2e5a02f3d5850c448047ad766f3313096c9c113fb9b287598090a03a966c4c",
-      "git_blob": "6593e116aafd605a0713a6e88396b77d8b48b548",
+      "bytes": 2977,
+      "lines": 71,
+      "sha256": "4c0011cbe33df1d072e026754768dfeca1a2c03b2d12cfa34c2cf40dc32f375a",
+      "git_blob": "4a14228a68e6ec11d85d4e1af3ca210f4ba92f38",
       "role": "Automation workflow or YAML configuration",
       "area": "CI workflows and repository automation",
       "description": "Automation workflow or YAML configuration"
@@ -1415,10 +1415,10 @@
     },
     {
       "path": "app/UsrPref.cs",
-      "bytes": 26699,
+      "bytes": 26690,
       "lines": 802,
-      "sha256": "3728e8cddf376981c4e8c0506b6bd38303a0ba746d798e9647dcae7bb3b93a2f",
-      "git_blob": "124bab1c352a9081a0146b6e71a9686dd786559b",
+      "sha256": "8f1101be27b3bf0cb19dcaf3c1d7c0f277b2ebaedfc8446f728648f61fe0abb0",
+      "git_blob": "3c988234d32396478331064e6c3309f434b87c23",
       "role": "C# source; inspect declarations and callers for semantic impact",
       "area": "Desktop presentation layer and user interaction",
       "description": "Safe user preference identifying only the company and its selected database engine."
@@ -3815,10 +3815,10 @@
     },
     {
       "path": "docs/FILE_DEPENDENCIES.json",
-      "bytes": 641536,
-      "lines": 15019,
-      "sha256": "a3ebc50f296f362df0d60f73114b3f6af2a2b437f041924d710083c8e6c434ca",
-      "git_blob": "a1956421bc801ce2a2cb6536b17ff727573c500c",
+      "bytes": 639697,
+      "lines": 14965,
+      "sha256": "ca3a2abed712a1fbbc02d8517a8229ce2cee0471ca9460eba27705985dcb2793",
+      "git_blob": "65664522c3731e99ce4bb6603a6494dbabc9d0d2",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
@@ -3827,28 +3827,28 @@
       "path": "docs/FILE_IMPACT_REPORT.md",
       "bytes": 2660,
       "lines": 59,
-      "sha256": "5d08e3ebf6a2936de5ff573e3155b50f55f853baab04cbea2514f7678fed6943",
-      "git_blob": "4d867e193b500fd5bffafa6895d7b22f31543471",
+      "sha256": "8cda424860a073c8fe0a03bd11a80fe699a9e8729b8bdc02246cc1a7ec0ba1e9",
+      "git_blob": "a500e54950782ef77748645ae268e7b71b81a5b2",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: File Impact Report"
     },
     {
       "path": "docs/FILE_INDEX.md",
-      "bytes": 222323,
-      "lines": 873,
-      "sha256": "5bfc1799a282c94a879707115f37feb77947ab29a44eae847f82ed0fc9632ef4",
-      "git_blob": "91a1eda48435cc0e7cb820926604cab6ea3dad5a",
+      "bytes": 221932,
+      "lines": 870,
+      "sha256": "68ddc86d701218aa13e9494c83a329f7476f603cffd4e1911b3261c62b2059a6",
+      "git_blob": "4195f499d65c926cdcccd1e465bca9d67634b403",
       "role": "Engineering or product documentation",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Documentation: ShouTech ERP — Engineering File Index"
     },
     {
       "path": "docs/FILE_SEMANTIC_DEPENDENCIES.json",
-      "bytes": 364257,
-      "lines": 11870,
-      "sha256": "79187a4d20f8e5efeadb18a755ee705f2e647b22d6c8f6d2c9b4fb32a0f07b5d",
-      "git_blob": "568cb09685cfdd22c42ddc644c36b69d0f9a6424",
+      "bytes": 364650,
+      "lines": 11884,
+      "sha256": "a4c259df088943426132168994da7e7b8f2e1a4ac9a980c4beba65fb4da19f70",
+      "git_blob": "5224da82140cc71b6ac61a36213a04917141ea8a",
       "role": "Structured configuration, localization, or data",
       "area": "Architecture, engineering, product and user documentation",
       "description": "Structured configuration, localization, or data"
