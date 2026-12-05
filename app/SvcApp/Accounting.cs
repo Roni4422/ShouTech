@@ -393,12 +393,12 @@ internal static class AccRepo
     private static void RepairMissingParentLinks(DbConnection connection, string companyGuid)
     {
         using var transaction = connection.BeginTransaction();
-        var accounts = new List<(string Id, string Code)>();
+        var accounts = new List<(string Id, string Code, bool MissingParent)>();
         using (var select = connection.CreateCommand())
         {
             select.Transaction = transaction;
             select.CommandText = $"""
-                SELECT CAST(account_id AS TEXT), account_code
+                SELECT CAST(account_id AS TEXT), account_code, parent_account_id IS NULL
                 FROM chart_of_accounts
                 WHERE company_id=$company AND is_deleted={FalseLiteral}
                 ORDER BY LENGTH(account_code), account_code;
@@ -406,19 +406,12 @@ internal static class AccRepo
             Add(select, "$company", CompanyValue(companyGuid));
             using var reader = select.ExecuteReader();
             while (reader.Read())
-                accounts.Add((Convert.ToString(reader.GetValue(0), CultureInfo.InvariantCulture)!, reader.GetString(1)));
+                accounts.Add((Convert.ToString(reader.GetValue(0), CultureInfo.InvariantCulture)!, reader.GetString(1), Convert.ToBoolean(reader.GetValue(2), CultureInfo.InvariantCulture)));
         }
 
         var byCode = accounts.ToDictionary(x => x.Code, x => x.Id, StringComparer.OrdinalIgnoreCase);
-        foreach (var account in accounts)
+        foreach (var account in accounts.Where(x => x.MissingParent))
         {
-            using var exists = connection.CreateCommand();
-            exists.Transaction = transaction;
-            exists.CommandText = "SELECT parent_account_id IS NOT NULL FROM chart_of_accounts WHERE account_id=$id;";
-            Add(exists, "$id", AccountValue(account.Id));
-            if (Convert.ToBoolean(exists.ExecuteScalar(), CultureInfo.InvariantCulture))
-                continue;
-
             var parent = byCode.Keys
                 .Where(code => code.Length < account.Code.Length &&
                     account.Code.StartsWith(code, StringComparison.OrdinalIgnoreCase))
@@ -448,6 +441,7 @@ internal static class AccRepo
                 UPDATE chart_of_accounts AS parent
                 SET is_postable={FalseLiteral}, updated_at=CURRENT_TIMESTAMP
                 WHERE parent.company_id=$company AND parent.is_deleted={FalseLiteral}
+                  AND parent.is_postable <> {FalseLiteral}
                   AND EXISTS (
                       SELECT 1 FROM chart_of_accounts child
                       WHERE child.company_id=parent.company_id
