@@ -235,6 +235,40 @@ def central_style_failures():
     numeric = by_key.get("VisuDataGridNumericCellStyle", "")
     if 'TextAlignment" Value="Center"' not in numeric:
         failures.append("VisuDataGridNumericCellStyle lost its numeric Center alignment")
+    if 'HorizontalContentAlignment" Value="Center"' not in numeric:
+        failures.append("VisuDataGridNumericCellStyle lost centered cell content")
+    numeric_editor = re.search(r'<Style TargetType="{x:Type TextBox}".*?</Style>', numeric, re.S)
+    if numeric_editor is None or 'TextAlignment" Value="Center"' not in numeric_editor.group(0):
+        failures.append("numeric DataGrid editor is not centered")
+
+    # Owner Arabic UI contract: the caption strip is physically LTR so
+    # title remains left and caption buttons remain right in every language.
+    mwin_xaml = (VIEWS / "MWin.xaml").read_text(encoding="utf-8", errors="ignore")
+    mwin_cs = (VIEWS / "MWin.xaml.cs").read_text(encoding="utf-8", errors="ignore")
+    user_pref = (ROOT / "app" / "UsrPref.cs").read_text(encoding="utf-8", errors="ignore")
+    for needle, label in (
+        ('x:Name="WindowChromeBar"', "main caption bar"),
+        ('FlowDirection="LeftToRight"', "main caption fixed direction"),
+        ('x:Name="WindowChromeTitleText"', "main caption title"),
+        ('Grid.Column="0"', "main caption title left column"),
+        ('x:Name="MinimizeButton"', "main minimize button"),
+        ('x:Name="MaximizeButton"', "main maximize button"),
+        ('x:Name="CloseButton"', "main close button"),
+        ('x:Name="QuickAccessRow" Height="0"', "zero-height default quick-access row"),
+        ('x:Name="QuickAccessBar" Grid.Row="2" Visibility="Collapsed"', "hidden quick-access strip"),
+        ('IsMinimized="True"', "collapsed ribbon default"),
+        ('RibbonQuickAccessToolBar Visibility="Collapsed"', "hidden Ribbon QAT"),
+    ):
+        if needle not in mwin_xaml:
+            failures.append(f"MWin shell contract missing: {label}")
+    if 'QuickAccessRow.Height = pref.ShowToolBar ? GridLength.Auto : new GridLength(0);' not in mwin_cs:
+        failures.append("MWin does not remove quick-access row height when hidden")
+    if 'public bool ShowToolBar { get; set; } = false;' not in user_pref:
+        failures.append("ShowToolBar is not opt-in by default")
+    if 'FlowDirection="LeftToRight"' not in visu or 'x:Name="PART_TitleBarChrome"' not in visu:
+        failures.append("secondary window caption chrome is not fixed LTR")
+    if 'new Thickness(0, 0, 0, 2)' not in basewin or 'm.Left > 0 ? 2 : 0' not in basewin:
+        failures.append("BaseWin form spacing is not centrally normalized to 2px")
 
     site = re.search(r'x:Name="ContentSite"[^>]*', visu)
     if site and 'HorizontalAlignment="Left"' in site.group(0):
