@@ -329,8 +329,11 @@ public partial class SerWin : BaseWin
             SearchText = BuildMaterialSearchText(material),
             Values = new Dictionary<string, object?>
             {
+                ["ID"] = material.Id,
                 ["Code"] = material.Code,
                 ["Name"] = material.Name,
+                ["Barcode"] = material.Gtin ?? material.Unit1Barcode ?? material.Unit2Barcode
+                    ?? material.Unit3Barcode ?? material.Unit4Barcode ?? material.Unit5Barcode ?? "",
                 ["Group"] = material.GroupCode,
                 ["Status"] = material.Status
             }
@@ -338,6 +341,12 @@ public partial class SerWin : BaseWin
 
         var columns = new[]
         {
+            new SerWinColumn
+            {
+                Key = "ID",
+                Header = Loc.Get("Common.ID", "ID"),
+                Width = 64
+            },
             new SerWinColumn
             {
                 Key = "Code",
@@ -349,6 +358,12 @@ public partial class SerWin : BaseWin
                 Key = "Name",
                 Header = Loc.Get("Reports.Col.MaterialName", "Material Name"),
                 Fill = true
+            },
+            new SerWinColumn
+            {
+                Key = "Barcode",
+                Header = Loc.Get("Inventory.Barcode", "Barcode"),
+                Width = 140
             },
             new SerWinColumn
             {
