@@ -37,6 +37,8 @@ public string NameEn { get; init; } = "";
 
 public string? Category { get; init; }
 
+public string? GroupCode { get; init; }
+
 public string Status { get; init; } = "Active";
 
 public string ItemType { get; init; } = "";
@@ -434,6 +436,7 @@ private void Reload(long? selectGroupId = null, long? selectMaterialId = null)
                 Code = m.Code,
                 Name = m.Name,
                 Category = m.Category,
+                GroupCode = m.GroupCode,
                 Status = m.Status,
                 ItemType = m.ItemType,
                 IsService = m.IsService,
@@ -556,31 +559,19 @@ private void ApplyFilter(bool loadSelection = true)
             }
         }
 
-        // A material belongs beneath its category through materials.category.
-        // material_group_items is a separate, optional many-to-many grouping
-        // feature and must not be used to build the category hierarchy.
-        var categoryNodesById = _groupRecords
-            .Where(g => groupNodes.ContainsKey(g.Code))
-            .ToDictionary(
-                group => group.Id.ToString(CultureInfo.InvariantCulture),
-                group => groupNodes[group.Code],
-                StringComparer.OrdinalIgnoreCase);
+        // A material is a child of its assigned material group. GroupCode
+        // is the authoritative parent link; Category is only a legacy
+        // fallback for records created before the group field was wired.
         var categorizedMaterialIds = new HashSet<long>();
         foreach (var material in materialsById.Values.OrderBy(x => x.Code, StringComparer.Ordinal))
         {
-            var category = material.Category?.Trim();
-            if (string.IsNullOrWhiteSpace(category))
+            var parentCode = ResolveCategoryCode(FirstNonEmpty(material.GroupCode, material.Category));
+            if (string.IsNullOrWhiteSpace(parentCode)
+                || !groupNodes.TryGetValue(parentCode, out var parent))
                 continue;
 
-            MatDirNode? categoryNode = null;
-            if (!groupNodes.TryGetValue(category, out categoryNode))
-                categoryNodesById.TryGetValue(category, out categoryNode);
-
-            if (categoryNode is null)
-                continue;
-
-            var node = new MatDirNode(material) { Parent = categoryNode };
-            categoryNode.Children.Add(node);
+            var node = new MatDirNode(material) { Parent = parent };
+            parent.Children.Add(node);
             categorizedMaterialIds.Add(material.Id);
         }
 
@@ -1287,14 +1278,14 @@ private void NewCategory_Click(object sender, RoutedEventArgs e)
 
 private string ResolveCategoryDisplay(MatDirListItem item)
 {
-    var category = item.Category?.Trim();
-    if (string.IsNullOrWhiteSpace(category))
+    var groupCode = FirstNonEmpty(item.GroupCode, item.Category);
+    if (string.IsNullOrWhiteSpace(groupCode))
         return "-";
-    var code = ResolveCategoryCode(category);
+    var code = ResolveCategoryCode(groupCode);
     var record = code is null
         ? null
         : _groupRecords.FirstOrDefault(x => string.Equals(x.Code, code, StringComparison.OrdinalIgnoreCase));
-    return record is null ? category : $"{record.Code}  {DisplayGroupName(record)}";
+    return record is null ? groupCode : $"{record.Code}  {DisplayGroupName(record)}";
 }
 
 private void ShowMaterialSummary(MatDirListItem item)
@@ -1344,11 +1335,21 @@ private void NewMaterial_Click(object sender, RoutedEventArgs e)
     if (!RequirePermission(PermCat.Inventory.ItemCreate))
         return;
 
+    var selected = SelectedNode ?? _loadedNode;
+    var parentGroupCode = selected is null
+        ? null
+        : selected.IsGroup
+            ? selected.Item.Code
+            : selected.Parent is { IsGroup: true } parent
+                ? parent.Item.Code
+                : null;
+
     var window = new MatCard
     {
         Owner = this,
         WindowStartupLocation = WindowStartupLocation.CenterOwner
     };
+    window.SetNewGroup(parentGroupCode);
     window.Closed += (_, _) => Reload();
     window.Show();
 }
